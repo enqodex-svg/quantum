@@ -7,7 +7,7 @@ Phase 1–2 static prototype for an interactive quantum physics learning and res
 This build includes:
 
 - **Phase 1:** homepage, learning hub, 6 core lessons, 10 encyclopedia terms, 9 scientist profiles, 6 peer-reviewed research seed entries, universal search, applications, and static legal/about pages.
-- **Phase 2:** 6 interactive simulations, 3 learning paths, 4 quizzes with instant feedback, and an interactive 10-node knowledge map.
+- **Phase 2:** 7 interactive simulations, 3 learning paths, 6 quizzes with instant feedback, and an interactive 14-node knowledge map with kind filters and an accessible list view.
 
 The site is fully static. The build step generates HTML from Python content modules and copies assets into `dist/`.
 
@@ -59,11 +59,11 @@ quantum/
 
 ## Verification performed
 
-- 57 HTML pages generated.
+- 60 HTML pages generated.
 - No missing local links/scripts/styles in the audit.
 - All JavaScript files pass `node --check`.
-- Browser checks confirmed: homepage renders, quiz scoring works, knowledge-map node selection works, search returns results, and all six simulation pages render canvases and readouts.
+- Browser checks confirmed: homepage renders, quiz scoring works on all 6 quizzes, the knowledge map has 14 nodes and 20 edges with kind filters and list view, search returns results, and all seven simulation pages render canvases and readouts.
 
-## Git
+## Git / deployment
 
-The local Git repository is initialized on branch `main`. No remote is configured. If you create the remote manually, add it and push from this directory; do not commit secrets or local-only notes.
+The project is published at <https://github.com/enqodex-svg/quantum>. Pushes to `main` run a GitHub Actions workflow that builds the site and deploys it to GitHub Pages.

@@ -117,34 +117,94 @@
     }
 
     // Knowledge map interactions
-    var mapInfo = document.getElementById("map-info");
-    if (mapInfo && window.MAP_DATA) {
-      var nodes = window.MAP_DATA;
-      var showNode = function (name) {
-        var node = nodes[name];
-        if (!node) return;
-        mapInfo.innerHTML =
-          "<span class=\"badge " + (node.tone || "blue") + "\">" + node.kind + "</span>" +
-          "<h2>" + node.name + "</h2>" +
-          "<p>" + node.description + "</p>" +
-          '<div class="badge-row">' +
-          (node.links || []).map(function (link) {
-            return '<a class="badge" href="' + link.url + '">' + link.label + "</a>";
-          }).join("") +
-          "</div>";
-      };
+        var mapInfo = document.getElementById("map-info");
+        if (mapInfo && window.MAP_DATA) {
+          var nodes = window.MAP_DATA;
+          var nodeIds = Object.keys(nodes).filter(function (key) {
+            return nodes[key] && nodes[key].kind;
+          });
 
-      document.querySelectorAll("[data-map-node]").forEach(function (nodeEl) {
-        var name = nodeEl.getAttribute("data-map-node");
-        nodeEl.addEventListener("click", function () { showNode(name); });
-        nodeEl.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            showNode(name);
+          var showNode = function (name) {
+                      var node = nodes[name];
+                      if (!node) return;
+                      var badgeClass = node.tone || "blue";
+                      mapInfo.innerHTML =
+                        '<span class="badge ' + badgeClass + '">' + node.kind + '</span>' +
+                        '<h2>' + node.name + '</h2>' +
+                        '<p>' + node.description + '</p>' +
+                        '<div class="badge-row">' +
+                        (node.links || []).map(function (link) {
+                          return '<a class="badge" href="' + link.url + '">' + link.label + '</a>';
+                        }).join("") +
+                        '</div>';
+                    };
+
+          document.querySelectorAll("[data-map-node]").forEach(function (nodeEl) {
+            var name = nodeEl.getAttribute("data-map-node");
+            nodeEl.addEventListener("click", function () { showNode(name); });
+            nodeEl.addEventListener("keydown", function (event) {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                showNode(name);
+              }
+            });
+          });
+          if (nodes.default) showNode(nodes.default);
+
+          var filterButtons = document.querySelectorAll("[data-map-filter]");
+          function applyFilter(kind) {
+            filterButtons.forEach(function (button) {
+              var active = button.getAttribute("data-map-filter") === kind;
+              button.classList.toggle("is-active", active);
+              button.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+
+            document.querySelectorAll("[data-map-node]").forEach(function (nodeEl) {
+              var node = nodes[nodeEl.getAttribute("data-map-node")];
+              var visible = kind === "all" || (node && node.kind === kind);
+              nodeEl.style.display = visible ? "" : "none";
+            });
+
+            document.querySelectorAll(".map-edge").forEach(function (edge) {
+              var from = nodes[edge.getAttribute("data-from")];
+              var to = nodes[edge.getAttribute("data-to")];
+              var visible = kind === "all" || (from && from.kind === kind) || (to && to.kind === kind);
+              edge.style.display = visible ? "" : "none";
+            });
           }
-        });
-        if (name === nodes.default) showNode(name);
-      });
-    }
+
+          filterButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+              applyFilter(button.getAttribute("data-map-filter"));
+            });
+          });
+          applyFilter("all");
+
+          var listToggle = document.querySelector("[data-map-list-toggle]");
+          var mapList = document.getElementById("map-list");
+          if (listToggle && mapList) {
+            mapList.innerHTML = nodeIds.map(function (key) {
+              var node = nodes[key];
+              return '<button type="button" class="map-list-item" data-map-node="' + key + '">' +
+                "<span>" + node.kind + "</span>" + node.name + "</button>";
+            }).join("");
+
+            mapList.addEventListener("click", function (event) {
+              var button = event.target.closest("[data-map-node]");
+              if (!button) return;
+              showNode(button.getAttribute("data-map-node"));
+              mapList.hidden = true;
+              listToggle.setAttribute("aria-expanded", "false");
+              listToggle.textContent = "List view";
+            });
+
+            listToggle.addEventListener("click", function () {
+              var open = mapList.hidden;
+              mapList.hidden = !open;
+              listToggle.setAttribute("aria-expanded", open ? "true" : "false");
+              listToggle.textContent = open ? "Hide list" : "List view";
+            });
+          }
+        }
   });
 })();

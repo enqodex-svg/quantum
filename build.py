@@ -513,10 +513,10 @@ def learn_page() -> str:
     <h1>Quantum physics, structured for understanding.</h1>
     <p class="lead">Explore core lessons, learning paths, quizzes, and simulations. Each lesson pairs a plain-language explanation with a more technical view, so you can choose the depth that fits you.</p>
     <div class="page-hero-meta">
-      {badge("6 core lessons", "green")}
+      {badge(str(len(LESSONS)) + " core lessons", "green")}
       {badge("3 learning paths", "blue")}
-      {badge("4 self-check quizzes", "cyan")}
-      {badge("Interactive simulations", "violet")}
+      {badge(str(len(QUIZZES)) + " self-check quizzes", "cyan")}
+      {badge(str(len(SIMULATIONS)) + " interactive simulations", "violet")}
     </div>
   </div>
 </section>
@@ -1030,6 +1030,10 @@ def knowledge_map_page() -> str:
         "decoherence": (300, 370),
         "cat": (110, 370),
         "teleportation": (500, 380),
+        "tunneling": (600, 140),
+        "qkd": (600, 250),
+        "sensing": (600, 360),
+        "errorcorrection": (600, 460),
     }
     tones = {
         "blue": "#4f8cff",
@@ -1038,13 +1042,14 @@ def knowledge_map_page() -> str:
         "green": "#34d399",
         "amber": "#fbbf24",
         "rose": "#fb7185",
+        "technology": "#f472b6",
     }
     edges = []
     for a, b in MAP_EDGES:
         if a in positions and b in positions:
             x1, y1 = positions[a]
             x2, y2 = positions[b]
-            edges.append(f'<line class="map-edge" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
+            edges.append(f'<line class="map-edge" data-from="{esc(a)}" data-to="{esc(b)}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
     nodes = []
     for key, node in MAP_NODES.items():
         if key not in positions:
@@ -1052,9 +1057,9 @@ def knowledge_map_page() -> str:
         x, y = positions[key]
         color = tones.get(node.get("tone", "blue"), "#4f8cff")
         nodes.append(
-            f'<g class="map-node" data-map-node="{esc(key)}" tabindex="0" role="button" aria-label="{esc(node["name"])}">'
+            f'<g class="map-node" data-map-node="{esc(key)}" data-kind="{esc(str(node.get("kind", "")))}" tabindex="0" role="button" aria-label="{esc(str(node["name"]))}">'
             f'<circle cx="{x}" cy="{y}" r="30" fill="#08162e" stroke="{color}" stroke-width="2"/>'
-            f'<text x="{x}" y="{y + 4}" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">{esc(node["name"])}</text>'
+            f'<text x="{x}" y="{y + 4}" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">{esc(str(node["name"]))}</text>'
             f"</g>"
         )
     map_data = json.dumps(MAP_NODES, ensure_ascii=False)
@@ -1067,8 +1072,8 @@ def knowledge_map_page() -> str:
     <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Knowledge map</span></div>
     <span class="eyebrow">Knowledge map</span>
     <h1>Connect the ideas</h1>
-    <p class="lead">A curated network of concepts, experiments, applications, and historical ideas. Click a node to see what it is and where it leads. The graph is designed to make relationships visible without pretending that every connection is a direct causal claim.</p>
-    <div class="page-hero-meta">{badge("Curated", "green")}{badge("10 nodes", "blue")}{badge("Phase 2 interactive", "cyan")}</div>
+    <p class="lead">A curated network of concepts, experiments, applications, and historical ideas. Click a node to see what it is and where it leads. Use the kind filters or the accessible list view to explore the graph.</p>
+    <div class="page-hero-meta">{badge("Curated", "green")}{badge("14 nodes", "blue")}{badge("Phase 2 interactive", "cyan")}</div>
   </div>
 </section>
 
@@ -1083,22 +1088,36 @@ def knowledge_map_page() -> str:
           <span><i style="background:#34d399;"></i> Application</span>
           <span><i style="background:#fbbf24;"></i> Principle</span>
           <span><i style="background:#fb7185;"></i> Thought experiment</span>
+          <span><i style="background:#f472b6;"></i> Technology</span>
         </div>
-        <span class="badge">Click / focus a node</span>
+        <div class="map-controls">
+          <div class="map-filters" role="group" aria-label="Filter map by kind">
+            <button type="button" class="map-filter is-active" data-map-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="map-filter" data-map-filter="Concept" aria-pressed="false">Concept</button>
+            <button type="button" class="map-filter" data-map-filter="Experiment" aria-pressed="false">Experiment</button>
+            <button type="button" class="map-filter" data-map-filter="Process" aria-pressed="false">Process</button>
+            <button type="button" class="map-filter" data-map-filter="Application" aria-pressed="false">Application</button>
+            <button type="button" class="map-filter" data-map-filter="Principle" aria-pressed="false">Principle</button>
+            <button type="button" class="map-filter" data-map-filter="Thought Experiment" aria-pressed="false">Thought experiment</button>
+            <button type="button" class="map-filter" data-map-filter="Technology" aria-pressed="false">Technology</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-map-list-toggle aria-expanded="false">List view</button>
+        </div>
       </div>
       <div class="map-stage">
-        <svg viewBox="0 0 620 450" role="img" aria-label="Curated quantum knowledge map">
+        <svg viewBox="0 0 700 540" role="img" aria-label="Curated quantum knowledge map">
           <defs>
             <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
               <path d="M40 0H0V40" fill="none" stroke="rgba(130,175,255,0.06)" stroke-width="1"/>
             </pattern>
           </defs>
-          <rect width="620" height="450" fill="#050d20"/>
-          <rect width="620" height="450" fill="url(#mapGrid)"/>
+          <rect width="700" height="540" fill="#050d20"/>
+          <rect width="700" height="540" fill="url(#mapGrid)"/>
           {"".join(edges)}
           {"".join(nodes)}
         </svg>
       </div>
+      <div class="map-list" id="map-list" hidden></div>
     </div>
     <div class="map-panel">
       <div class="map-info" id="map-info"></div>
@@ -1115,8 +1134,8 @@ def knowledge_map_page() -> str:
         </div>
         <div class="card">
           <div class="badge-row" style="margin-bottom:0.5rem;">{badge("Roadmap", "violet")}</div>
-          <h3>Full graph</h3>
-          <p>Phase 2 expands the graph, adds filters by field/era/level, and improves accessibility with a list view.</p>
+          <h3>Filters + list view</h3>
+          <p>The prototype includes kind filters and a keyboard-friendly list index. A full graph will add field/era/level filters, source and confidence metadata, and editorial approval.</p>
         </div>
       </div>
     </div>
@@ -1142,7 +1161,7 @@ def simulations_page() -> str:
         """
     return layout(
         "Interactive Quantum Simulations",
-        "Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, and decoherence.",
+        "Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, and wave–particle duality.",
         f"""
 <section class="page-hero">
   <div class="container">
@@ -1150,7 +1169,7 @@ def simulations_page() -> str:
     <span class="eyebrow">Interactive visualizations</span>
     <h1>Quantum simulations</h1>
     <p class="lead">Adjust parameters and observe idealized models. These are educational tools, not experimental predictions; each page states the model limits and the main assumptions.</p>
-    <div class="page-hero-meta">{badge("6 simulations", "green")}{badge("Canvas 2D", "blue")}{badge("Phase 2", "cyan")}</div>
+    <div class="page-hero-meta">{badge(str(len(SIMULATIONS)) + " simulations", "green")}{badge("Canvas 2D", "blue")}{badge("Phase 2", "cyan")}</div>
   </div>
 </section>
 
@@ -1244,7 +1263,7 @@ def quizzes_page() -> str:
         """
     return layout(
         "Quantum Quizzes",
-        "Short self-check quizzes on superposition, the double slit, tunneling, and qubits.",
+        "Short self-check quizzes on superposition, the double slit, tunneling, qubits, wave–particle duality, and decoherence.",
         f"""
 <section class="page-hero">
   <div class="container">
@@ -1252,7 +1271,7 @@ def quizzes_page() -> str:
     <span class="eyebrow">Self-assessment</span>
     <h1>Quizzes</h1>
     <p class="lead">Short quizzes with immediate feedback. They are learning aids, not formal assessments; read the explanations and revisit the related lessons when needed.</p>
-    <div class="page-hero-meta">{badge("4 quizzes", "green")}{badge("3–3 questions", "blue")}{badge("Instant feedback", "cyan")}</div>
+    <div class="page-hero-meta">{badge(str(len(QUIZZES)) + " quizzes", "green")}{badge("3–4 questions", "blue")}{badge("Instant feedback", "cyan")}</div>
   </div>
 </section>
 
@@ -1312,7 +1331,7 @@ def quiz_page(q: dict) -> str:
         <div>Score: <strong data-score>0/{len(q["questions"])}</strong></div>
         <div class="quiz-actions">
           <button class="btn btn-secondary btn-sm" type="button" data-quiz-reset>Reset quiz</button>
-          <a class="btn btn-primary btn-sm" href="learn-{q['slug']}.html">Related lesson</a>
+          <a class="btn btn-primary btn-sm" href="learn-{q.get('lesson', q['slug'])}.html">Related lesson</a>
         </div>
       </div>
     </div>

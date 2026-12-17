@@ -100,6 +100,21 @@ SIMULATIONS = [
         ],
         "note": "Conceptual visualization, not a quantitative master equation. Decoherence suppresses interference; it does not by itself settle every interpretation of measurement.",
     },
+    {
+        "slug": "wave-particle",
+        "title": "Wave–Particle Duality",
+        "short": "Increase which-path information and watch interference visibility fall while individual detections remain localized.",
+        "level": "Beginner–Intermediate",
+        "formula": "P(x) = |ψ₁(x) + ψ₂(x)|²; which-path information removes the interference term",
+        "controls": [
+            {"id": "path", "label": "Which-path information", "min": 0, "max": 100, "step": 1, "value": 0, "unit": "%"},
+        ],
+        "readouts": [
+            {"id": "visibility", "label": "Interference visibility", "value": "—"},
+            {"id": "pattern", "label": "Screen pattern", "value": "—"},
+        ],
+        "note": "Conceptual two-path model. The slider controls how strongly which-path information degrades coherence; real visibility depends on detector efficiency, environment, and source stability.",
+    },
 ]
 
 QUIZZES = [
@@ -209,6 +224,92 @@ QUIZZES = [
                 "options": ["Yes", "No; no-signaling holds", "Only with photons", "Only with atoms"],
                 "answer": 1,
                 "explanation": "Entanglement correlations are real, but local results look random; classical communication is needed to compare them.",
+            },
+        ],
+    },
+    {
+        "slug": "wave-particle",
+        "title": "Wave–Particle Duality Quiz",
+        "short": "Complementarity, which-path information, and why single detections do not show interference by themselves.",
+        "level": "Beginner–Intermediate",
+        "lesson": "double-slit",
+        "questions": [
+            {
+                "prompt": "What does complementarity say about wave-like and particle-like behavior in one experiment?",
+                "options": [
+                    "They are always simultaneously visible",
+                    "They are not simultaneously manifest in the same measurement setup",
+                    "Only classical objects can show both",
+                    "Wave behavior is an illusion",
+                ],
+                "answer": 1,
+                "explanation": "Complementarity says wave-like and particle-like behaviors are not simultaneously manifest in the same measurement setup; which-path information changes what appears.",
+            },
+            {
+                "prompt": "If a which-path detector perfectly records each particle's slit, what happens to the interference fringes in the ideal case?",
+                "options": ["They become brighter", "They disappear", "They shift by one fringe", "They turn into a single line"],
+                "answer": 1,
+                "explanation": "Perfect which-path information removes the coherence between paths; the pattern approaches two single-slit envelopes.",
+            },
+            {
+                "prompt": "Why can single-particle detections still build up a fringe pattern?",
+                "options": ["Each particle is split into two", "The pattern is statistical over many identical trials", "The screen paints the fringes", "Particles communicate"],
+                "answer": 1,
+                "explanation": "Each detection is localized; the accumulated distribution follows the quantum probability, including interference.",
+            },
+            {
+                "prompt": "Which statement about the role of consciousness is best supported?",
+                "options": [
+                    "Consciousness is required to collapse the wavefunction",
+                    "Any which-path record or environmental interaction can destroy coherence",
+                    "Only human observers matter",
+                    "Consciousness changes the wavelength",
+                ],
+                "answer": 1,
+                "explanation": "Consciousness is not required; which-path records and environmental interactions can destroy interference.",
+            },
+        ],
+    },
+    {
+        "slug": "decoherence",
+        "title": "Decoherence Quiz",
+        "short": "What decoherence is, why macroscopic superpositions are fragile, and what it does not solve.",
+        "level": "Intermediate",
+        "lesson": "schrodinger-cat",
+        "questions": [
+            {
+                "prompt": "What is decoherence?",
+                "options": [
+                    "Loss of coherence through interaction with an environment",
+                    "The process by which a particle gains energy",
+                    "The collapse of the wavefunction by a conscious observer",
+                    "A change in the speed of light",
+                ],
+                "answer": 0,
+                "explanation": "Decoherence is the loss of quantum coherence, typically through entanglement with an environment, which suppresses interference.",
+            },
+            {
+                "prompt": "Why do macroscopic superpositions tend to become fragile?",
+                "options": [
+                    "Macroscopic objects interact with many environmental degrees of freedom",
+                    "Macroscopic objects are always classical by definition",
+                    "Gravity destroys all wavefunctions",
+                    "They have no mass",
+                ],
+                "answer": 0,
+                "explanation": "Large objects couple strongly to many environmental degrees of freedom, making superpositions extremely fragile.",
+            },
+            {
+                "prompt": "Does decoherence by itself settle every interpretation of measurement?",
+                "options": ["Yes, it proves one outcome", "No, it explains loss of interference; interpretation remains subtle", "Only for photons", "Only for cats"],
+                "answer": 1,
+                "explanation": "Decoherence explains the disappearance of interference and the classical appearance of macroscopic states, but it is not a complete consensus answer to the measurement problem.",
+            },
+            {
+                "prompt": "Which is a practical consequence of decoherence in quantum devices?",
+                "options": ["Qubits need isolation and error correction", "Qubits become faster", "Superpositions become more stable", "Entanglement disappears only at absolute zero"],
+                "answer": 0,
+                "explanation": "Decoherence limits qubit coherence time, so quantum hardware needs isolation, shielding, and often error correction.",
             },
         ],
     },
@@ -342,6 +443,47 @@ MAP_NODES = {
             {"label": "Simulation: Uncertainty", "url": "sim-uncertainty.html"},
         ],
     },
+    "tunneling": {
+        "name": "Tunneling",
+        "kind": "Process",
+        "description": "A wavefunction penetrates a classically forbidden barrier and can produce a nonzero transmission probability.",
+        "tone": "cyan",
+        "links": [
+            {"label": "Lesson: Tunneling", "url": "learn-tunneling.html"},
+            {"label": "Term: Tunneling", "url": "term-tunneling.html"},
+            {"label": "Simulation: Tunneling", "url": "sim-tunneling.html"},
+        ],
+    },
+    "qkd": {
+        "name": "QKD",
+        "kind": "Application",
+        "description": "Quantum key distribution uses quantum states and measurement to help detect eavesdropping when combined with classical authentication.",
+        "tone": "green",
+        "links": [
+            {"label": "Quantum applications", "url": "applications.html"},
+            {"label": "Term: Entanglement", "url": "term-entanglement.html"},
+        ],
+    },
+    "sensing": {
+        "name": "Quantum Sensing",
+        "kind": "Application",
+        "description": "Quantum states and precision measurements can improve sensitivity in clocks, magnets, gravimeters, and other sensors.",
+        "tone": "green",
+        "links": [
+            {"label": "Quantum applications", "url": "applications.html"},
+            {"label": "Term: Measurement", "url": "term-measurement.html"},
+        ],
+    },
+    "errorcorrection": {
+        "name": "Error Correction",
+        "kind": "Technology",
+        "description": "Quantum error correction encodes information across many physical qubits to protect it from noise and decoherence.",
+        "tone": "technology",
+        "links": [
+            {"label": "Quantum applications", "url": "applications.html"},
+            {"label": "Term: Decoherence", "url": "term-decoherence.html"},
+        ],
+    },
 }
 
 MAP_EDGES = [
@@ -357,4 +499,12 @@ MAP_EDGES = [
     ("measurement", "cat"),
     ("uncertainty", "measurement"),
     ("cat", "decoherence"),
+    ("uncertainty", "tunneling"),
+    ("tunneling", "measurement"),
+    ("entanglement", "qkd"),
+    ("teleportation", "qkd"),
+    ("measurement", "sensing"),
+    ("qubit", "sensing"),
+    ("qubit", "errorcorrection"),
+    ("decoherence", "errorcorrection"),
 ]

@@ -430,13 +430,77 @@
     setRead("branches", coupling > 0.8 ? "Suppressed" : "Separated");
   }
 
+  function drawWaveParticle() {
+    var size = resize();
+    var w = size.w, h = size.h;
+    var coupling = value("path") / 100;
+    var visibility = 1 - 0.95 * coupling;
+    var lambda = 550;
+    var d = 40;
+    var a = 20;
+    var L = 600;
+    var screenX = w * 0.9;
+    var centerY = h * 0.5;
+
+    ctx.clearRect(0, 0, w, h);
+    var bg = ctx.createLinearGradient(0, 0, w, 0);
+    bg.addColorStop(0, "rgba(34,211,238,0.08)");
+    bg.addColorStop(0.55, "rgba(5,13,32,0)");
+    bg.addColorStop(1, "rgba(168,85,247,0.08)");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Barrier with two slits
+    var barrierX = w * 0.16;
+    var barrierH = h * 0.66;
+    var slitH = Math.max(18, Math.min(80, h * 0.14));
+    ctx.fillStyle = "#17315f";
+    ctx.fillRect(barrierX, h * 0.17, 12, barrierH);
+    ctx.fillStyle = "#050d20";
+    ctx.fillRect(barrierX, centerY - slitH / 2, 12, slitH);
+    ctx.fillRect(barrierX, centerY + slitH / 2, 12, slitH);
+    ctx.strokeStyle = "rgba(130,175,255,0.35)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(barrierX, h * 0.17, 12, barrierH);
+
+    // Screen
+    ctx.strokeStyle = "rgba(130,175,255,0.45)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(screenX, h * 0.12);
+    ctx.lineTo(screenX, h * 0.88);
+    ctx.stroke();
+
+    // Pattern: fringes fade as which-path information rises; a two-band envelope remains
+    for (var px = 0; px < w; px += 2) {
+      var theta = Math.atan((px - screenX) / L);
+      var sinTheta = Math.sin(theta);
+      var argA = Math.PI * a * sinTheta / lambda;
+      var sinc = Math.abs(Math.sin(argA)) < 1e-9 ? 1 : Math.sin(argA) / argA;
+      var interference = Math.pow(Math.cos(Math.PI * d * sinTheta / lambda), 2) * sinc * sinc;
+      var floor = 0.10 + 0.18 * coupling;
+      var alpha = Math.min(0.9, Math.pow(interference, 0.75) * 0.85 * visibility + floor * coupling);
+      ctx.fillStyle = "rgba(34,211,238," + alpha.toFixed(3) + ")";
+      ctx.fillRect(px, h * 0.18, 1.5, h * 0.64);
+    }
+
+    text(barrierX - 8, h * 0.1, "barrier", "#9fb3d9", 12, "right");
+    text(screenX + 8, h * 0.1, "screen", "#9fb3d9", 12);
+    text(w / 2, 28, "Which-path information: " + Math.round(coupling * 100) + "%", "#b9f5ff", 13, "center");
+    text(w / 2, h - 18, "Idealized two-path model; single detections remain localized", "#7388ad", 12, "center");
+
+    setRead("visibility", (visibility * 100).toFixed(1) + "%");
+    setRead("pattern", coupling > 0.75 ? "Two-band envelope" : "Interference fringes");
+  }
+
   var drawers = {
     doubleslit: drawDoubleSlit,
     tunneling: drawTunneling,
     uncertainty: drawUncertainty,
     qubit: drawQubit,
     entanglement: drawEntanglement,
-    cat: drawCat
+    cat: drawCat,
+    "wave-particle": drawWaveParticle
   };
 
   var drawer = drawers[key] || drawDoubleSlit;

@@ -52,8 +52,11 @@
   <url><loc>http://localhost:8123/sim-qubit.html</loc></url>
   <url><loc>http://localhost:8123/sim-entanglement.html</loc></url>
   <url><loc>http://localhost:8123/sim-cat.html</loc></url>
+  <url><loc>http://localhost:8123/sim-wave-particle.html</loc></url>
   <url><loc>http://localhost:8123/quiz-superposition.html</loc></url>
   <url><loc>http://localhost:8123/quiz-double-slit.html</loc></url>
   <url><loc>http://localhost:8123/quiz-tunneling.html</loc></url>
   <url><loc>http://localhost:8123/quiz-qubit.html</loc></url>
+  <url><loc>http://localhost:8123/quiz-wave-particle.html</loc></url>
+  <url><loc>http://localhost:8123/quiz-decoherence.html</loc></url>
 </urlset>
