@@ -1721,6 +1721,32 @@ p {
     padding-top: 1rem;
 }
 
+.review-card {
+    break-inside: avoid;
+}
+
+.review-card h3 {
+    margin: 0.65rem 0 0.35rem;
+    font-size: 1.1rem;
+}
+
+.code-block {
+    margin: 0.8rem 0 0;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    background: #061122;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #b9f6ca;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.review-card .code-block + .code-block {
+    margin-top: 0.45rem;
+}
+
 .article-hero {
     padding: 3rem 0 2rem;
 }

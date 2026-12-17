@@ -5,6 +5,7 @@
   <url><loc>http://localhost:8123/encyclopedia.html</loc></url>
   <url><loc>http://localhost:8123/scientists.html</loc></url>
   <url><loc>http://localhost:8123/research.html</loc></url>
+  <url><loc>http://localhost:8123/research-digest.html</loc></url>
   <url><loc>http://localhost:8123/simulations.html</loc></url>
   <url><loc>http://localhost:8123/quizzes.html</loc></url>
   <url><loc>http://localhost:8123/assessments.html</loc></url>

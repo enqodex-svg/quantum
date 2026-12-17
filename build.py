@@ -7,6 +7,7 @@ import html
 import json
 import shutil
 from pathlib import Path
+from typing import Any
 
 from content_core import LESSONS, TERMS
 from content_people import SCIENTISTS, RESEARCH
@@ -17,6 +18,28 @@ DIST = ROOT / "dist"
 SITE_URL = "http://localhost:8123"
 SITE_NAME = "Enqodex Quantum"
 YEAR = 2026
+DATA_DIR = ROOT / "data"
+
+
+def load_json(name: str, default: Any) -> Any:
+    path = DATA_DIR / name
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+QUEUE_DATA = load_json("research_review_queue.json", {"items": []})
+APPROVED_ITEMS = load_json("research_approved.json", [])
+DIGEST = load_json("research_digest.json", {})
+if not isinstance(APPROVED_ITEMS, list):
+    APPROVED_ITEMS = []
+if not isinstance(QUEUE_DATA.get("items", []), list):
+    QUEUE_DATA["items"] = []
+if not isinstance(DIGEST.get("items", []), list):
+    DIGEST["items"] = []
 
 
 def esc(value: str) -> str:
@@ -52,6 +75,7 @@ def header(active: str = "") -> str:
         ("encyclopedia.html", "Encyclopedia", "encyclopedia"),
         ("scientists.html", "Scientists", "scientists"),
         ("research.html", "Research", "research"),
+        ("research-digest.html", "Digest", "digest"),
         ("simulations.html", "Simulations", "simulations"),
         ("quizzes.html", "Quizzes", "quizzes"),
         ("assessments.html", "Assessments", "assessments"),
@@ -96,7 +120,7 @@ def footer() -> str:
           <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
           <span class="logo-sub">Quantum</span>
         </a>
-        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–2 static prototype.</p>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–3 pipeline prototype.</p>
         <p class="text-small" style="margin-top:1rem;">
           enqodex@gmail.com<br>
           +91 98993 64743<br>
@@ -116,6 +140,8 @@ def footer() -> str:
         <a href="encyclopedia.html">Encyclopedia</a>
         <a href="scientists.html">Scientists</a>
         <a href="research.html">Research</a>
+        <a href="research-digest.html">Daily digest</a>
+        <a href="research-review.html">Review queue</a>
         <a href="applications.html">Applications</a>
       </div>
       <div class="footer-col">
@@ -128,7 +154,7 @@ def footer() -> str:
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>{YEAR}</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
-      <span class="status"><span class="dot"></span> Local prototype · Phase 1–2</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–3 pipeline</span>
     </div>
     <div class="footer-bottom">
       <span>Educational content is not a substitute for professional advice or experimental validation.</span>
@@ -887,6 +913,119 @@ def scientist_page(s: dict) -> str:
     )
 
 
+def clip(value: str, limit: int) -> str:
+    value = str(value)
+    return value if len(value) <= limit else value[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def pipeline_type_badge(item: dict) -> str:
+    if item.get("peer_reviewed"):
+        return badge("Peer-reviewed article", "green")
+    if item.get("type") == "Preprint":
+        return badge("Preprint", "amber")
+    return badge(item.get("type", "Research item"), "blue")
+
+
+def pipeline_card(item: dict) -> str:
+    url = f"research-{esc(item['slug'])}.html"
+    return f"""
+        <a class="research-card" href="{url}">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{badge("Approved pipeline", "violet")}{badge("Human-approved", "green")}</div>
+          <div class="date">{esc(item.get('date', ''))} · {esc(item.get('venue', ''))}</div>
+          <h3>{esc(item.get('title', ''))}</h3>
+          <p>{esc(clip(item.get('beginner_summary', ''), 240))}</p>
+          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{link_arrow("Read approved summary", url)}</div>
+        </a>
+        """
+
+
+def research_pipeline_page(item: dict) -> str:
+    refs = "".join(f"<li>{esc(x)}</li>" for x in item.get("references", []))
+    doi = item.get("doi") or "—"
+    doi_html = f'<a href="https://doi.org/{esc(doi)}" rel="noopener">{esc(doi)}</a>' if item.get("doi") else "—"
+    source_url = item.get("source_url") or "#"
+    return layout(
+        item.get("title", "Pipeline item"),
+        item.get("beginner_summary", "")[:300],
+        f"""
+<section class="article-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="research.html">Research</a><span>/</span><span>Pipeline item</span></div>
+    <div class="badge-row" style="margin-bottom:0.8rem;">{pipeline_type_badge(item)}{badge("Approved pipeline", "violet")}{badge("Human-approved", "green")}{badge(str(item.get("level", "Intermediate")), "blue")}</div>
+    <h1>{esc(item.get('title', ''))}</h1>
+    <div class="article-meta">
+      <span>{esc(item.get('authors', 'Unknown authors'))}</span>
+      <span class="sep">·</span>
+      <span>{esc(item.get('date', ''))}</span>
+      <span class="sep">·</span>
+      <span>{esc(item.get('venue', item.get('source', '')))}</span>
+      <span class="sep">·</span>
+      <span>{doi_html}</span>
+    </div>
+    <div style="margin-top:1rem;"><a class="btn btn-secondary btn-sm" href="research.html">← All research</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="article-layout">
+      <div class="article-main">
+        <div class="callout" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <div><strong>Approved pipeline item:</strong> this summary was prepared by the research pipeline and approved through the editorial review workflow. Summary method: {esc(item.get('summary_method', 'extractive_fallback'))}. Reviewed by {esc(item.get('reviewed_by', 'Nikhil Gupta'))} on {esc(item.get('reviewed_at', ''))[:10]}.</div>
+        </div>
+        <article class="prose">
+          <h2>Beginner-friendly summary</h2>
+          <p>{esc(item.get('beginner_summary', ''))}</p>
+          <h2>Technical explanation</h2>
+          <p>{esc(item.get('technical_summary', ''))}</p>
+          <h2>Why it matters</h2>
+          <p>{esc(item.get('why_it_matters', ''))}</p>
+          <h2>Key results</h2>
+          <p>{esc(item.get('key_results', ''))}</p>
+          <h2>Potential applications</h2>
+          <p>{esc(item.get('applications', ''))}</p>
+          <h2>Source</h2>
+          <p><a href="{esc(source_url)}" rel="noopener">{esc(item.get('source', 'Source'))}</a></p>
+          <h2>References</h2>
+          <ol class="ref-list">{refs}</ol>
+        </article>
+        <div class="lesson-nav">
+          <a class="btn btn-secondary" href="research.html">← Research portal</a>
+          <a class="btn btn-primary" href="simulations.html">Explore simulations →</a>
+        </div>
+      </div>
+      <aside class="article-aside">
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Citation", "cyan")}</div>
+          <h3 class="mt-0">Paper details</h3>
+          <p class="text-small"><strong>Authors:</strong> {esc(item.get('authors', 'Unknown authors'))}</p>
+          <p class="text-small"><strong>Published:</strong> {esc(item.get('date', ''))}</p>
+          <p class="text-small"><strong>Venue:</strong> {esc(item.get('venue', item.get('source', '')))}</p>
+          <p class="text-small"><strong>DOI:</strong> <span class="mono">{esc(doi)}</span></p>
+          <p class="text-small"><strong>Topics:</strong> {esc(", ".join(item.get('topics', [])))}</p>
+        </div>
+        <div class="card mt-3">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Review status", "green")}</div>
+          <h3 class="mt-0">Editorial status</h3>
+          <p class="text-small">Approved by {esc(item.get('reviewed_by', 'Nikhil Gupta'))} on {esc(item.get('reviewed_at', ''))[:10]}.</p>
+          <p class="text-small"><strong>Verification:</strong> {esc(item.get('verification', ''))}</p>
+          <p class="text-small"><strong>Summary method:</strong> {esc(item.get('summary_method', ''))}</p>
+          {f'<p class="text-small"><strong>Note:</strong> {esc(item.get("review_note", ""))}</p>' if item.get("review_note") else ''}
+        </div>
+        <div class="card mt-3">
+          <button class="btn btn-secondary btn-sm" type="button" data-bookmark="{esc(item.get('title', ''))}" aria-pressed="false">Bookmark paper</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+""",
+        active="research",
+        schema_type="Article",
+    )
+
+
 def research_page() -> str:
     cards = ""
     for r in RESEARCH:
@@ -899,33 +1038,64 @@ def research_page() -> str:
           <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(r['level'], "violet")}{link_arrow("Read summary", f"research-{r['slug']}.html")}</div>
         </a>
         """
-    return layout(
-        "Latest Quantum Research & Discoveries",
-        "A curated research portal with peer-reviewed seed papers, beginner summaries, technical explanations, and applications.",
-        f"""
-<section class="page-hero">
+    pending_count = len(QUEUE_DATA.get("items", []))
+    approved_count = len(APPROVED_ITEMS)
+    approved_cards = "".join(pipeline_card(item) for item in APPROVED_ITEMS[:6])
+    pipeline_section = f"""
+<section class="section" style="background:rgba(10,24,54,0.35);">
   <div class="container">
-    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Research</span></div>
-    <span class="eyebrow">Research portal</span>
-    <h1>Latest quantum research & discoveries</h1>
-    <p class="lead">A research hub for discoveries, papers, and developments. This prototype uses a curated seed set of real, peer-reviewed papers; the automated daily feed with verification, deduplication, AI-assisted summaries, and editorial review is planned for Phase 3.</p>
+    <div class="section-head">
+      <span class="eyebrow">Phase 3 pipeline</span>
+      <h2 class="section-title">Daily research pipeline and editorial review</h2>
+      <p class="section-subtitle">The pipeline gathers recent quantum-physics work, verifies source metadata, removes duplicates, classifies topics, and prepares summaries for review. Nothing is published until a human approves it.</p>
+    </div>
     <div class="page-hero-meta">
-      {badge("6 seed papers", "green")}
-      {badge("Peer-reviewed", "blue")}
-      {badge("Live feed: Phase 3", "amber")}
+      {badge(f"{approved_count} approved pipeline item{'s' if approved_count != 1 else ''}", "green" if approved_count else "amber")}
+      {badge(f"{pending_count} pending review", "amber" if pending_count else "blue")}
+      {badge("Human approval required", "rose")}
+    </div>
+    <div class="grid three">
+      <div class="card"><div class="badge-row">{badge("Sources", "cyan")}</div><h3 class="mt-2">arXiv + OpenAlex</h3><p class="text-small">arXiv for quantum-physics preprints; OpenAlex for journal articles. Each record keeps its source, URL, DOI where available, and publication date.</p></div>
+      <div class="card"><div class="badge-row">{badge("Verification", "green")}</div><h3 class="mt-2">Verify and dedupe</h3><p class="text-small">The pipeline checks abstracts, source links, and DOIs, then deduplicates by DOI or normalized title. Preprints are explicitly labeled.</p></div>
+      <div class="card"><div class="badge-row">{badge("Editorial gate", "rose")}</div><h3 class="mt-2">No auto-publish</h3><p class="text-small">Generated items go to a review queue. Approval or rejection is a manual action with a note; only approved items can appear as public research.</p></div>
+    </div>
+    <div style="margin-top:1.5rem;">{approved_cards or '<div class="card"><h3>No approved pipeline items yet</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span>, then review the queue with <span class="mono">python3 review.py list</span>. Approved items will appear here.</p></div>'}</div>
+    <div class="callout" style="margin-top:1.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6M9 16h6M9 8h6"/><path d="m5 19-2-3 8-8 8 8-2 3H5Z"/></svg>
+      <div><strong>Today:</strong> {pending_count} item(s) waiting in the review queue and {approved_count} approved pipeline item(s). <a href="research-review.html">Open the review queue</a> · <a href="research-digest.html">Read the daily digest</a>.</div>
     </div>
   </div>
 </section>
+"""
+    return layout(
+            "Latest Quantum Research & Discoveries",
+            "A curated research portal with peer-reviewed seed papers, a Phase 3 pipeline, verified source metadata, and an editorial review gate.",
+            f"""
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Research</span></div>
+        <span class="eyebrow">Research portal</span>
+        <h1>Latest quantum research & discoveries</h1>
+        <p class="lead">A research hub for discoveries, papers, and developments. The Phase 3 pipeline monitors arXiv and OpenAlex, verifies metadata, deduplicates, classifies, and prepares summaries. Every item stays pending review until a human approves it.</p>
+        <div class="page-hero-meta">
+          {badge("6 seed papers", "green")}
+          {badge(f"{approved_count} approved pipeline item{'s' if approved_count != 1 else ''}", "violet" if approved_count else "amber")}
+          {badge("Human approval required", "rose")}
+        </div>
+      </div>
+    </section>
 
-<section class="section" style="padding-top:1rem;">
-  <div class="container">
-    <div class="callout warn" style="margin-bottom:1.8rem;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-      <div><strong>Prototype status:</strong> these are real, peer-reviewed seed entries, not a live feed. Preprints and unverified claims are excluded here. Phase 3 will label peer-reviewed versus preprint status and require editorial approval before AI-generated prose is published.</div>
-    </div>
-    <div class="research-grid">{cards}</div>
-  </div>
-</section>
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="callout warn" style="margin-bottom:1.8rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <div><strong>Editorial gate:</strong> the six seed entries are real, peer-reviewed prototype content. Pipeline items are not published here until they are approved. Preprints and unverified claims are labeled, never presented as peer-reviewed findings.</div>
+        </div>
+        <div class="research-grid">{cards}</div>
+      </div>
+    </section>
+
+    {pipeline_section}
 
 <section class="section" style="background:rgba(10,24,54,0.35);">
   <div class="container">
@@ -976,7 +1146,7 @@ def research_page_article(r: dict) -> str:
       <div class="article-main">
         <div class="callout warn" style="margin-bottom:1.5rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <div><strong>Seed entry:</strong> this is a real, peer-reviewed paper used as a curated prototype. The automated daily feed will add live sources, dedupe/verify metadata, generate AI-assisted summaries, and require editorial review before publication.</div>
+          <div><strong>Seed entry:</strong> this is a real, peer-reviewed paper used as a curated prototype. The Phase 3 pipeline adds live sources, verifies metadata, prepares summaries, and requires editorial review before publication.</div>
         </div>
         <article class="prose">
           <h2>Beginner-friendly summary</h2>
@@ -1010,7 +1180,7 @@ def research_page_article(r: dict) -> str:
         <div class="card mt-3">
           <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Review status", "green")}</div>
           <h3 class="mt-0">Editorial status</h3>
-          <p class="text-small">Seed entry. Human-reviewed prototype content. AI-generated summaries are not published without approval in the planned Phase 3 workflow.</p>
+          <p class="text-small">Seed entry. Human-reviewed prototype content. The Phase 3 pipeline requires approval for any automated or AI-generated content.</p>
         </div>
         <div class="card mt-3">
           <button class="btn btn-secondary btn-sm" type="button" data-bookmark="{esc(r['title'])}" aria-pressed="false">Bookmark paper</button>
@@ -1022,6 +1192,112 @@ def research_page_article(r: dict) -> str:
 """,
         active="research",
         schema_type="Article",
+    )
+
+
+def research_digest_page() -> str:
+    items = DIGEST.get("items", [])
+    count = DIGEST.get("count", len(items))
+    generated = str(DIGEST.get("generated_at", ""))[:10] or "—"
+    cards = ""
+    for item in items:
+        url = "research-review.html"
+        cards += f"""
+        <a class="research-card" href="{url}">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{badge("Pending review", "amber")}{badge(esc(item.get("summary_method", "extractive_fallback")), "blue")}</div>
+          <div class="date">{esc(item.get('date', ''))} · {esc(item.get('source', ''))} · {esc(item.get('venue', ''))}</div>
+          <h3>{esc(item.get('title', ''))}</h3>
+          <p>{esc(clip(item.get('beginner_summary', ''), 360))}</p>
+          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{link_arrow("Open review item", url)}</div>
+        </a>
+        """
+    if not cards:
+        cards = '<div class="card"><h3>No new items in the latest run</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span> to fetch new quantum-physics work. The review queue retains pending items until they are approved or rejected.</p></div>'
+    return layout(
+        "Daily Research Digest",
+        "A daily digest of quantum-physics items prepared by the Phase 3 pipeline. All items are pending editorial review and are not published research.",
+        f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="research.html">Research</a><span>/</span><span>Daily digest</span></div>
+    <span class="eyebrow">Phase 3 · daily digest</span>
+    <h1>Today's quantum research digest</h1>
+    <p class="lead">The latest pipeline run prepared {count} item(s) from arXiv and OpenAlex. Each item is metadata, an abstract, and a summary for editorial review — not a published article.</p>
+    <div class="page-hero-meta">
+      {badge(f"{count} pending item{'s' if count != 1 else ''}", "amber")}
+      {badge("Run " + esc(str(DIGEST.get('run_id', '—'))[:19]), "blue")}
+      {badge("Generated " + esc(generated), "cyan")}
+      {badge("Not for publication", "rose")}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="callout warn" style="margin-bottom:1.8rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <div><strong>Review required:</strong> this digest contains preprints and journal candidates. It is not a publication, and summaries may be extractive fallbacks when no LLM endpoint is configured. Open the <a href="research-review.html">editorial review queue</a> to approve or reject each item.</div>
+    </div>
+    <div class="research-grid">{cards}</div>
+    <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-review.html">Open editorial review queue →</a></div>
+  </div>
+</section>
+""",
+        active="research",
+    )
+
+
+def research_review_page() -> str:
+    items = QUEUE_DATA.get("items", [])
+    pending_count = len(items)
+    last_run = str(QUEUE_DATA.get("generated_at", ""))[:10] or "—"
+    cards = ""
+    for item in items:
+        cards += f"""
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{badge("Pending review", "amber")}{badge("ID: " + esc(item.get('id', '')), "blue")}</div>
+          <h3>{esc(item.get('title', ''))}</h3>
+          <div class="date">{esc(item.get('date', ''))} · {esc(item.get('source', ''))} · {esc(item.get('venue', ''))}</div>
+          <p>{esc(clip(item.get('abstract', ''), 700))}</p>
+          <p class="text-small"><strong>Verification:</strong> {esc(item.get('verification', ''))}<br>
+          <strong>Summary method:</strong> {esc(item.get('summary_method', ''))} · <strong>Topics:</strong> {esc(", ".join(item.get('topics', [])))}</p>
+          <pre class="code-block">python3 review.py approve {esc(item.get('id', ''))} --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject {esc(item.get('id', ''))} --note "not suitable"</pre>
+        </div>
+        """
+    if not cards:
+        cards = '<div class="card"><h3>Queue is empty</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span>, then review the new items. Approved items move to the public research feed; rejected items are recorded with their note.</p></div>'
+    return layout(
+        "Editorial Review Queue",
+        "Internal editorial review queue for Phase 3 research pipeline items. Not for publication.",
+        f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="research.html">Research</a><span>/</span><span>Review queue</span></div>
+    <span class="eyebrow">Editorial control</span>
+    <h1>Review queue</h1>
+    <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
+    <div class="page-hero-meta">
+      {badge(f"{pending_count} pending", "amber" if pending_count else "green")}
+      {badge("Last run " + esc(last_run), "blue")}
+      {badge("Not for publication", "rose")}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="callout warn" style="margin-bottom:1.8rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
+    </div>
+    <div class="research-grid">{cards}</div>
+    <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
+  </div>
+</section>
+""",
+        active="research",
+        extra_head='<meta name="robots" content="noindex">',
     )
 
 
@@ -1755,7 +2031,9 @@ def build_search_index() -> None:
         ("Learning paths", "paths.html", "Learning", "Beginner, intermediate, and advanced paths.", "paths, beginner, intermediate, advanced"),
         ("Encyclopedia", "encyclopedia.html", "Encyclopedia", "A–Z quantum terms.", "encyclopedia, terms, A-Z"),
         ("Scientists", "scientists.html", "Scientists", "Profiles of influential physicists.", "scientists, physicists, history"),
-        ("Research", "research.html", "Research", "Curated peer-reviewed seed papers and labeling standards.", "research, papers, peer-reviewed"),
+        ("Research", "research.html", "Research", "Curated peer-reviewed seed papers, a Phase 3 pipeline, and an editorial review gate.", "research, papers, peer-reviewed, pipeline"),
+        ("Daily digest", "research-digest.html", "Digest", "Latest pipeline items pending editorial review.", "research, digest, pipeline, review"),
+        ("Editorial review queue", "research-review.html", "Review", "Internal queue for approving or rejecting pipeline items.", "research, review, editorial, approval"),
         ("Simulations", "simulations.html", "Simulations", "Interactive quantum simulations.", "simulations, interactive, models"),
         ("Quizzes", "quizzes.html", "Quizzes", "Self-check quizzes.", "quizzes, quiz, self-check"),
         ("Assessments", "assessments.html", "Assessments", "Formal self-assessments with review and a 70% pass mark.", "assessments, assessment, self-assessment, pass mark"),
@@ -1774,6 +2052,14 @@ def build_search_index() -> None:
         items.append((s["name"], f"scientist-{s['slug']}.html", "Scientist", s["lead"], s["name"] + " " + s["field"]))
     for r in RESEARCH:
         items.append((r["title"], f"research-{r['slug']}.html", "Research", r["short"], r["title"] + " " + r["authors"]))
+    for item in APPROVED_ITEMS:
+        items.append((
+            item.get("title", "Pipeline item"),
+            f"research-{item.get('slug', 'item')}.html",
+            "Pipeline item",
+            item.get("beginner_summary", "")[:220],
+            (item.get("title", "") + " " + item.get("topics", [""])[0] + " " + item.get("source", "")).strip(),
+        ))
     for sim in SIMULATIONS:
         items.append((sim["title"], f"sim-{sim['slug']}.html", "Simulation", sim["short"], sim["title"] + " " + sim["formula"]))
     for q in QUIZZES:
@@ -1817,6 +2103,10 @@ def build() -> None:
     write_page("research.html", research_page())
     for r in RESEARCH:
         write_page(f"research-{r['slug']}.html", research_page_article(r))
+    for item in APPROVED_ITEMS:
+        write_page(f"research-{item['slug']}.html", research_pipeline_page(item))
+    write_page("research-digest.html", research_digest_page())
+    write_page("research-review.html", research_review_page())
     write_page("knowledge-map.html", knowledge_map_page())
     write_page("simulations.html", simulations_page())
     for sim in SIMULATIONS:
@@ -1839,6 +2129,7 @@ def build() -> None:
     build_search_index()
 
     urls = ["index.html", "learn.html", "encyclopedia.html", "scientists.html", "research.html",
+            "research-digest.html",
             "simulations.html", "quizzes.html", "assessments.html", "knowledge-map.html", "paths.html", "applications.html",
             "search.html", "about.html", "contact.html", "privacy.html", "terms.html"]
     for lesson in LESSONS:
@@ -1849,6 +2140,8 @@ def build() -> None:
         urls.append(f"scientist-{s['slug']}.html")
     for r in RESEARCH:
         urls.append(f"research-{r['slug']}.html")
+    for item in APPROVED_ITEMS:
+        urls.append(f"research-{item.get('slug', 'item')}.html")
     for sim in SIMULATIONS:
         urls.append(f"sim-{sim['slug']}.html")
     for q in QUIZZES:

@@ -1,6 +1,6 @@
 # Enqodex Quantum
 
-Phase 1–2 interactive static build for a quantum physics learning and research platform.
+Phase 1–3 interactive static build for a quantum physics learning and research platform, with a Phase 3 research pipeline and editorial review queue.
 
 **Live site:** <https://enqodex-svg.github.io/quantum/>
 
@@ -8,6 +8,7 @@ This build includes:
 
 - **Phase 1:** homepage, learning hub, 6 core lessons, 10 encyclopedia terms, 9 scientist profiles, 6 peer-reviewed research seed entries, universal search, applications, and static legal/about pages.
 - **Phase 2:** 8 interactive simulations, 3 learning paths, 6 self-check quizzes, 6 formal assessments with submit/review/70% pass mark, local lesson completion and path progress, and an interactive 14-node knowledge map with kind filters and an accessible list view.
+- **Phase 3:** an arXiv/OpenAlex research pipeline that fetches recent work, verifies metadata, deduplicates, classifies topics, prepares summaries, writes a daily digest and a review queue, and exposes an approval/rejection CLI. Pipeline output is never published automatically; only items approved through `review.py` can appear as public research.
 
 The site is fully static. The build step generates HTML from Python content modules and copies assets into `dist/`.
 
@@ -35,9 +36,18 @@ The local machine is reachable on the LAN at `http://<mac-ip>:8123/` from a phon
 ```text
 quantum/
 ├── build.py                  # page generator, templates, search/sitemap output
+├── research_pipeline.py      # fetch, verify, dedupe, classify, summarize, queue
+├── review.py                 # editorial approve/reject CLI
 ├── content_core.py           # lessons + encyclopedia terms
 ├── content_people.py         # scientist profiles + research seed papers
 ├── content_phase2.py         # simulations, quizzes, paths, knowledge map data
+├── data/
+│   ├── research_review_queue.json   # pending items
+│   ├── research_digest.json         # latest run
+│   └── research_approved.json       # approved items (created on approval)
+├── .github/workflows/
+│   ├── pages.yml             # build/deploy on main
+│   └── research-pipeline.yml # scheduled PR, never auto-merge
 ├── assets/
 │   ├── styles.css            # design system and responsive layout
 │   ├── app.js                # navigation, search, bookmarks, knowledge map
@@ -54,17 +64,42 @@ quantum/
 ## Content notes
 
 - Educational text is original prototype content.
-- Research entries are real, peer-reviewed papers with DOIs. They are curated seed entries, not a live feed. Preprints and unverified claims are intentionally excluded from this build.
+- Research entries are real, peer-reviewed papers with DOIs. They are curated seed entries, not a live feed. Preprints and unverified claims are intentionally excluded from the seed set; pipeline items are labeled by source and review status.
+- The Phase 3 pipeline can produce extractive summaries when no `LLM_API_KEY` is configured. It never invents claims. To enable AI-generated summaries, set `LLM_API_KEY`, optional `LLM_BASE_URL` (OpenAI-compatible) and `LLM_MODEL`; the pipeline then uses a JSON response and falls back to extractive text on failure.
 - Simulations are idealized Canvas 2D models with simplified formulas and normalized/arbitrary units. They are for intuition, not precision metrology or experimental design.
 - Scientist portraits are typographic placeholders; add licensed photographs when available.
-- The AI tutor, automated arXiv/Crossref ingestion, editorial workflow, daily digests, accounts, and personalization are Phase 3–4 and are not wired into this static prototype.
+- The AI tutor, accounts, personalization, and automated updating of existing lessons remain later phases. The research pipeline is wired, but human editorial approval is mandatory before publication.
 
 ## Verification performed
 
-- 68 HTML pages generated.
+- 70 HTML pages generated (68 base pages plus the daily digest and editorial review queue).
 - No missing local links/scripts/styles in the audit.
 - All JavaScript files pass `node --check`.
-- Browser checks confirmed: lesson completion updates path progress (2/2 for the beginner path), all 6 assessments submit, score, review, lock, and reset correctly, missing-answer submission is blocked, all 8 simulations render canvases and readouts, and mobile 390px pages have no horizontal overflow.
+- Phase 3 pipeline: 20 unique pending items from a 14-day arXiv/OpenAlex window; approval moved one item into a public pipeline page and rejection moved one item out of the queue. Test approvals/rejections were reverted before committing. Reruns add only unseen items; the default 20-item cap leaves additional fetched items for later runs.
+- Browser checks confirmed: lesson completion updates path progress (2/2 for the beginner path), all 6 assessments submit, score, review, lock, and reset correctly, missing-answer submission is blocked, all 8 simulations render canvases and readouts, the digest and review queue render 20 cards each, and mobile 390px pages have no horizontal overflow.
+
+## Phase 3: research pipeline and editorial gate
+
+Run the pipeline locally:
+
+```bash
+cd /Volumes/Kingston/quantum
+python3 research_pipeline.py --limit 20 --days 14
+python3 review.py list
+python3 review.py approve <id> --note "Reviewed; safe to publish"
+python3 review.py reject <id> --note "Not suitable"
+python3 build.py
+```
+
+Outputs:
+
+- `data/research_review_queue.json` — pending items, with source, DOI/URL, verification, topics, abstract, summary method, and run ID.
+- `data/research_digest.json` — the latest run, suitable for the public daily digest page (labeled “Not for publication”).
+- `data/research_approved.json` — approved items; build generates a public article page for each.
+
+The daily workflow `.github/workflows/research-pipeline.yml` runs the pipeline and build, then opens a PR. It never merges or deploys automatically. Merge the PR only after editorial review; merging to `main` triggers the normal Pages deployment.
+
+Limitations: the current run uses extractive summaries unless an OpenAI-compatible LLM is configured; OpenAlex can return adjacent/non-quantum candidates that require rejection; the review queue is local/CLI-based, not a hosted web console; and the site remains static, so approvals must be committed through the normal workflow.
 
 ## Git / deployment
 
