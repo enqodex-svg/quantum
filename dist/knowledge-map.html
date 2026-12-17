@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum Knowledge Map — Enqodex Quantum</title>
+  <meta name="description" content="An interactive, curated map connecting scientists, discoveries, theories, experiments, and applications.">
+  <meta property="og:title" content="Quantum Knowledge Map — Enqodex Quantum">
+  <meta property="og:description" content="An interactive, curated map connecting scientists, discoveries, theories, experiments, and applications.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>window.MAP_DATA = {"superposition": {"name": "Superposition", "kind": "Concept", "description": "A quantum state that is a combination of basis states, with complex amplitudes that can interfere.", "tone": "blue", "links": [{"label": "Lesson: Superposition", "url": "learn-superposition.html"}, {"label": "Term: Superposition", "url": "term-superposition.html"}, {"label": "Simulation: Qubit", "url": "sim-qubit.html"}]}, "doubleslit": {"name": "Double Slit", "kind": "Experiment", "description": "Single-particle detections build an interference pattern when the paths remain coherent.", "tone": "cyan", "links": [{"label": "Lesson: Double Slit", "url": "learn-double-slit.html"}, {"label": "Simulation: Double Slit", "url": "sim-doubleslit.html"}]}, "measurement": {"name": "Measurement", "kind": "Process", "description": "A physical interaction produces an outcome and updates the state; the Born rule gives probabilities.", "tone": "violet", "links": [{"label": "Term: Measurement", "url": "term-measurement.html"}, {"label": "Lesson: Schrödinger's Cat", "url": "learn-schrodinger-cat.html"}]}, "entanglement": {"name": "Entanglement", "kind": "Concept", "description": "Nonclassical correlations between quantum systems; Bell tests probe local hidden variables.", "tone": "violet", "links": [{"label": "Term: Entanglement", "url": "term-entanglement.html"}, {"label": "Research: Aspect 1982", "url": "research-aspect-1982.html"}]}, "qubit": {"name": "Qubit", "kind": "Technology", "description": "A two-level quantum system; the basic unit of quantum information.", "tone": "blue", "links": [{"label": "Term: Qubit", "url": "term-qubit.html"}, {"label": "Lesson: Qubit", "url": "learn-qubit.html"}, {"label": "Simulation: Bloch Sphere", "url": "sim-qubit.html"}]}, "bell": {"name": "Bell Test", "kind": "Experiment", "description": "Tests whether local hidden variables can reproduce observed quantum correlations.", "tone": "amber", "links": [{"label": "Research: Aspect 1982", "url": "research-aspect-1982.html"}, {"label": "Term: Entanglement", "url": "term-entanglement.html"}]}, "teleportation": {"name": "Teleportation", "kind": "Application", "description": "Transfers a quantum state using entanglement plus classical communication.", "tone": "green", "links": [{"label": "Research: Bouwmeester 1997", "url": "research-teleportation-1997.html"}, {"label": "Term: Entanglement", "url": "term-entanglement.html"}]}, "decoherence": {"name": "Decoherence", "kind": "Process", "description": "Loss of coherence and interference through entanglement with an environment.", "tone": "amber", "links": [{"label": "Term: Decoherence", "url": "term-decoherence.html"}, {"label": "Lesson: Schrödinger's Cat", "url": "learn-schrodinger-cat.html"}]}, "cat": {"name": "Schrödinger's Cat", "kind": "Thought Experiment", "description": "A conceptual device for exploring measurement and macroscopic superposition.", "tone": "rose", "links": [{"label": "Lesson: Schrödinger's Cat", "url": "learn-schrodinger-cat.html"}, {"label": "Term: Schrödinger's Cat", "url": "term-schrodinger-cat.html"}]}, "uncertainty": {"name": "Uncertainty", "kind": "Principle", "description": "Spreads in non-commuting observables are bounded; ΔxΔp ≥ ℏ/2 for position and momentum.", "tone": "cyan", "links": [{"label": "Lesson: Uncertainty", "url": "learn-uncertainty.html"}, {"label": "Term: Uncertainty", "url": "term-uncertainty.html"}, {"label": "Simulation: Uncertainty", "url": "sim-uncertainty.html"}]}}; window.MAP_DATA.default = 'superposition';</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Quantum Knowledge Map", "description": "An interactive, curated map connecting scientists, discoveries, theories, experiments, and applications.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
+</head>
+<body>
+  
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Enqodex Quantum home">
+      
+<svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <circle cx="20" cy="20" r="3.4" fill="currentColor"/>
+  <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-width="1.5"/>
+  <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-width="1.5" transform="rotate(60 20 20)"/>
+  <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-width="1.5" transform="rotate(120 20 20)"/>
+</svg>
+
+      <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
+      <span class="logo-sub">Quantum</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="knowledge-map.html" class=active>Map</a><a href="search.html" class=>Search</a></nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="search.html" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Knowledge map</span></div>
+    <span class="eyebrow">Knowledge map</span>
+    <h1>Connect the ideas</h1>
+    <p class="lead">A curated network of concepts, experiments, applications, and historical ideas. Click a node to see what it is and where it leads. The graph is designed to make relationships visible without pretending that every connection is a direct causal claim.</p>
+    <div class="page-hero-meta"><span class="badge green">Curated</span><span class="badge blue">10 nodes</span><span class="badge cyan">Phase 2 interactive</span></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="map-shell">
+      <div class="map-toolbar">
+        <div class="map-legend" aria-label="Map legend">
+          <span><i style="background:#4f8cff;"></i> Concept</span>
+          <span><i style="background:#22d3ee;"></i> Experiment</span>
+          <span><i style="background:#a855f7;"></i> Process</span>
+          <span><i style="background:#34d399;"></i> Application</span>
+          <span><i style="background:#fbbf24;"></i> Principle</span>
+          <span><i style="background:#fb7185;"></i> Thought experiment</span>
+        </div>
+        <span class="badge">Click / focus a node</span>
+      </div>
+      <div class="map-stage">
+        <svg viewBox="0 0 620 450" role="img" aria-label="Curated quantum knowledge map">
+          <defs>
+            <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V40" fill="none" stroke="rgba(130,175,255,0.06)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="620" height="450" fill="#050d20"/>
+          <rect width="620" height="450" fill="url(#mapGrid)"/>
+          <line class="map-edge" x1="110" y1="110" x2="300" y2="80"/><line class="map-edge" x1="300" y1="80" x2="300" y2="250"/><line class="map-edge" x1="300" y1="250" x2="300" y2="370"/><line class="map-edge" x1="110" y1="110" x2="110" y2="240"/><line class="map-edge" x1="110" y1="240" x2="490" y2="120"/><line class="map-edge" x1="490" y1="120" x2="490" y2="250"/><line class="map-edge" x1="490" y1="250" x2="500" y2="380"/><line class="map-edge" x1="110" y1="240" x2="500" y2="380"/><line class="map-edge" x1="110" y1="110" x2="110" y2="370"/><line class="map-edge" x1="300" y1="250" x2="110" y2="370"/><line class="map-edge" x1="300" y1="160" x2="300" y2="250"/><line class="map-edge" x1="110" y1="370" x2="300" y2="370"/>
+          <g class="map-node" data-map-node="superposition" tabindex="0" role="button" aria-label="Superposition"><circle cx="110" cy="110" r="30" fill="#08162e" stroke="#4f8cff" stroke-width="2"/><text x="110" y="114" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Superposition</text></g><g class="map-node" data-map-node="doubleslit" tabindex="0" role="button" aria-label="Double Slit"><circle cx="300" cy="80" r="30" fill="#08162e" stroke="#22d3ee" stroke-width="2"/><text x="300" y="84" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Double Slit</text></g><g class="map-node" data-map-node="measurement" tabindex="0" role="button" aria-label="Measurement"><circle cx="300" cy="250" r="30" fill="#08162e" stroke="#a855f7" stroke-width="2"/><text x="300" y="254" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Measurement</text></g><g class="map-node" data-map-node="entanglement" tabindex="0" role="button" aria-label="Entanglement"><circle cx="490" cy="250" r="30" fill="#08162e" stroke="#a855f7" stroke-width="2"/><text x="490" y="254" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Entanglement</text></g><g class="map-node" data-map-node="qubit" tabindex="0" role="button" aria-label="Qubit"><circle cx="110" cy="240" r="30" fill="#08162e" stroke="#4f8cff" stroke-width="2"/><text x="110" y="244" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Qubit</text></g><g class="map-node" data-map-node="bell" tabindex="0" role="button" aria-label="Bell Test"><circle cx="490" cy="120" r="30" fill="#08162e" stroke="#fbbf24" stroke-width="2"/><text x="490" y="124" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Bell Test</text></g><g class="map-node" data-map-node="teleportation" tabindex="0" role="button" aria-label="Teleportation"><circle cx="500" cy="380" r="30" fill="#08162e" stroke="#34d399" stroke-width="2"/><text x="500" y="384" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Teleportation</text></g><g class="map-node" data-map-node="decoherence" tabindex="0" role="button" aria-label="Decoherence"><circle cx="300" cy="370" r="30" fill="#08162e" stroke="#fbbf24" stroke-width="2"/><text x="300" y="374" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Decoherence</text></g><g class="map-node" data-map-node="cat" tabindex="0" role="button" aria-label="Schrödinger&#x27;s Cat"><circle cx="110" cy="370" r="30" fill="#08162e" stroke="#fb7185" stroke-width="2"/><text x="110" y="374" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Schrödinger&#x27;s Cat</text></g><g class="map-node" data-map-node="uncertainty" tabindex="0" role="button" aria-label="Uncertainty"><circle cx="300" cy="160" r="30" fill="#08162e" stroke="#22d3ee" stroke-width="2"/><text x="300" y="164" text-anchor="middle" fill="#dbe7ff" font-size="11" font-weight="600">Uncertainty</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="map-panel">
+      <div class="map-info" id="map-info"></div>
+      <div class="map-side">
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.5rem;"><span class="badge cyan">How to use</span></div>
+          <h3>Follow a thread</h3>
+          <p>Select a node to see its description and related pages. Use the links to jump into a lesson, term, simulation, or paper.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.5rem;"><span class="badge green">Curation</span></div>
+          <h3>Human-curated edges</h3>
+          <p>Edges represent curated relationships with context. The prototype is a preview; a full graph will include source/confidence metadata and editorial approval.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.5rem;"><span class="badge violet">Roadmap</span></div>
+          <h3>Full graph</h3>
+          <p>Phase 2 expands the graph, adds filters by field/era/level, and improves accessibility with a list view.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Enqodex Quantum home">
+          
+<svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <circle cx="20" cy="20" r="3.4" fill="currentColor"/>
+  <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-width="1.5"/>
+  <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-width="1.5" transform="rotate(60 20 20)"/>
+  <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-width="1.5" transform="rotate(120 20 20)"/>
+</svg>
+
+          <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
+          <span class="logo-sub">Quantum</span>
+        </a>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–2 static prototype.</p>
+        <p class="text-small" style="margin-top:1rem;">
+          enqodex@gmail.com<br>
+          +91 98993 64743<br>
+          AF OF 167 Gaur World Smart Street, Greater Noida West
+        </p>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <a href="learn.html">Learning hub</a>
+        <a href="paths.html">Learning paths</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="learn-superposition.html">Superposition</a>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="encyclopedia.html">Encyclopedia</a>
+        <a href="scientists.html">Scientists</a>
+        <a href="research.html">Research</a>
+        <a href="applications.html">Applications</a>
+      </div>
+      <div class="footer-col">
+        <h2>Interactive</h2>
+        <a href="simulations.html">Simulations</a>
+        <a href="knowledge-map.html">Knowledge map</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–2</span>
+    </div>
+    <div class="footer-bottom">
+      <span>Educational content is not a substitute for professional advice or experimental validation.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
