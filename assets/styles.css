@@ -1218,6 +1218,65 @@ p {
     font-size: 0.9rem;
 }
 
+.progress-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: -0.8rem 0 1.8rem;
+}
+
+.progress-row .text-small {
+    color: var(--muted-2);
+}
+
+.btn.is-complete {
+    color: #9ff7df;
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.1);
+}
+
+.lesson-state {
+    color: var(--muted-2);
+    font-size: 0.74rem;
+}
+
+.lesson-state.is-complete {
+    color: #9ff7df;
+}
+
+.path-progress {
+    margin-top: 1rem;
+}
+
+.path-progress-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-bottom: 0.4rem;
+}
+
+.path-progress-head strong {
+    color: var(--text);
+}
+
+.path-progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(120, 170, 255, 0.1);
+    overflow: hidden;
+}
+
+.path-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transition: width 0.3s ease;
+}
+
 .quiz {
     margin-top: 1.4rem;
     border: 1px solid var(--border);
@@ -2597,6 +2656,67 @@ p {
     display: flex;
     gap: 0.6rem;
     flex-wrap: wrap;
+}
+
+.assessment-result {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(120, 170, 255, 0.05);
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+.assessment-review {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.review-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(10, 24, 54, 0.65);
+    padding: 1rem 1.1rem;
+}
+
+.review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.review-head strong {
+    font-size: 0.95rem;
+}
+
+.review-head span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.review-head .correct {
+    color: #9ff7df;
+}
+
+.review-head .incorrect {
+    color: #ffd0d8;
+}
+
+.review-item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0.4rem 0;
+}
+
+.review-expl {
+    color: var(--muted-2) !important;
+    font-size: 0.84rem !important;
 }
 
 @media (max-width: 900px) {

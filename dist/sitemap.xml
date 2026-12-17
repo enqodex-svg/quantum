@@ -7,6 +7,7 @@
   <url><loc>http://localhost:8123/research.html</loc></url>
   <url><loc>http://localhost:8123/simulations.html</loc></url>
   <url><loc>http://localhost:8123/quizzes.html</loc></url>
+  <url><loc>http://localhost:8123/assessments.html</loc></url>
   <url><loc>http://localhost:8123/knowledge-map.html</loc></url>
   <url><loc>http://localhost:8123/paths.html</loc></url>
   <url><loc>http://localhost:8123/applications.html</loc></url>
@@ -53,10 +54,17 @@
   <url><loc>http://localhost:8123/sim-entanglement.html</loc></url>
   <url><loc>http://localhost:8123/sim-cat.html</loc></url>
   <url><loc>http://localhost:8123/sim-wave-particle.html</loc></url>
+  <url><loc>http://localhost:8123/sim-circuits.html</loc></url>
   <url><loc>http://localhost:8123/quiz-superposition.html</loc></url>
   <url><loc>http://localhost:8123/quiz-double-slit.html</loc></url>
   <url><loc>http://localhost:8123/quiz-tunneling.html</loc></url>
   <url><loc>http://localhost:8123/quiz-qubit.html</loc></url>
   <url><loc>http://localhost:8123/quiz-wave-particle.html</loc></url>
   <url><loc>http://localhost:8123/quiz-decoherence.html</loc></url>
+  <url><loc>http://localhost:8123/assessment-superposition.html</loc></url>
+  <url><loc>http://localhost:8123/assessment-double-slit.html</loc></url>
+  <url><loc>http://localhost:8123/assessment-tunneling.html</loc></url>
+  <url><loc>http://localhost:8123/assessment-qubit.html</loc></url>
+  <url><loc>http://localhost:8123/assessment-wave-particle.html</loc></url>
+  <url><loc>http://localhost:8123/assessment-decoherence.html</loc></url>
 </urlset>

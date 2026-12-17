@@ -115,6 +115,23 @@ SIMULATIONS = [
         ],
         "note": "Conceptual two-path model. The slider controls how strongly which-path information degrades coherence; real visibility depends on detector efficiency, environment, and source stability.",
     },
+    {
+        "slug": "circuits",
+        "title": "Quantum Circuit: Bell State",
+        "short": "Build a Bell pair with a Hadamard gate and a CNOT, then inspect the two-qubit measurement probabilities.",
+        "level": "Intermediate",
+        "formula": "H|0⟩ = (|0⟩+|1⟩)/√2; CNOT(control, target) gives (|00⟩+|11⟩)/√2",
+        "controls": [
+            {"id": "hadamard", "label": "Hadamard strength", "min": 0, "max": 100, "step": 1, "value": 100, "unit": "%"},
+            {"id": "cx", "label": "CNOT strength", "min": 0, "max": 100, "step": 1, "value": 100, "unit": "%"},
+        ],
+        "readouts": [
+            {"id": "p00", "label": "P(00)", "value": "—"},
+            {"id": "p11", "label": "P(11)", "value": "—"},
+            {"id": "entanglement", "label": "Entanglement", "value": "—"},
+        ],
+        "note": "Idealized two-qubit circuit model. The sliders interpolate between no gate and the full gate; real hardware has gate errors, decoherence, and measurement noise.",
+    },
 ]
 
 QUIZZES = [

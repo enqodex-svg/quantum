@@ -34,7 +34,7 @@
       <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
       <span class="logo-sub">Quantum</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=active>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=active>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
     <div class="header-actions">
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -61,33 +61,45 @@
 <section class="section" style="padding-top:1rem;">
   <div class="container">
     <div class="grid three">
-        <div class="card">
+        <div class="card" data-path-block="beginner" data-path-lessons="superposition,double-slit">
           <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge green">Beginner</span></div>
           <h3>Beginner Path</h3>
           <p>Core ideas without heavy mathematics.</p>
-          <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;"><li><a href="learn-superposition.html">What Is Quantum Superposition?</a></li><li><a href="learn-double-slit.html">The Double-Slit Experiment</a></li></ul>
+          <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;"><li><a href="learn-superposition.html">What Is Quantum Superposition?</a> <span class="lesson-state" data-lesson-state="superposition">Not completed</span></li><li><a href="learn-double-slit.html">The Double-Slit Experiment</a> <span class="lesson-state" data-lesson-state="double-slit">Not completed</span></li></ul>
           <p class="text-small" style="margin-top:0.8rem;"><strong>Outcome:</strong> Understand superposition, interference, and measurement in plain language.</p>
+          <div class="path-progress">
+            <div class="path-progress-head"><span>Path progress</span><strong data-path-progress-label="beginner">0/2 completed</strong></div>
+            <div class="path-progress-track"><div class="path-progress-fill" data-path-progress="beginner"></div></div>
+          </div>
         </div>
         
-        <div class="card">
+        <div class="card" data-path-block="intermediate" data-path-lessons="double-slit,uncertainty,tunneling,qubit">
           <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge green">Intermediate</span></div>
           <h3>Intermediate Path</h3>
           <p>Wavepackets, barriers, and qubits.</p>
-          <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;"><li><a href="learn-double-slit.html">The Double-Slit Experiment</a></li><li><a href="learn-uncertainty.html">Heisenberg&#x27;s Uncertainty Principle</a></li><li><a href="learn-tunneling.html">Quantum Tunneling</a></li><li><a href="learn-qubit.html">The Qubit and Quantum Circuits</a></li></ul>
+          <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;"><li><a href="learn-double-slit.html">The Double-Slit Experiment</a> <span class="lesson-state" data-lesson-state="double-slit">Not completed</span></li><li><a href="learn-uncertainty.html">Heisenberg&#x27;s Uncertainty Principle</a> <span class="lesson-state" data-lesson-state="uncertainty">Not completed</span></li><li><a href="learn-tunneling.html">Quantum Tunneling</a> <span class="lesson-state" data-lesson-state="tunneling">Not completed</span></li><li><a href="learn-qubit.html">The Qubit and Quantum Circuits</a> <span class="lesson-state" data-lesson-state="qubit">Not completed</span></li></ul>
           <p class="text-small" style="margin-top:0.8rem;"><strong>Outcome:</strong> Connect wave mechanics, uncertainty, tunneling, and qubit operations.</p>
+          <div class="path-progress">
+            <div class="path-progress-head"><span>Path progress</span><strong data-path-progress-label="intermediate">0/4 completed</strong></div>
+            <div class="path-progress-track"><div class="path-progress-fill" data-path-progress="intermediate"></div></div>
+          </div>
         </div>
         
-        <div class="card">
+        <div class="card" data-path-block="advanced" data-path-lessons="uncertainty,schrodinger-cat,qubit">
           <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge green">Advanced</span></div>
           <h3>Advanced Path</h3>
           <p>Foundations, entanglement, and measurement.</p>
-          <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;"><li><a href="learn-uncertainty.html">Heisenberg&#x27;s Uncertainty Principle</a></li><li><a href="learn-schrodinger-cat.html">Schrödinger&#x27;s Cat and Measurement</a></li><li><a href="learn-qubit.html">The Qubit and Quantum Circuits</a></li></ul>
+          <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;"><li><a href="learn-uncertainty.html">Heisenberg&#x27;s Uncertainty Principle</a> <span class="lesson-state" data-lesson-state="uncertainty">Not completed</span></li><li><a href="learn-schrodinger-cat.html">Schrödinger&#x27;s Cat and Measurement</a> <span class="lesson-state" data-lesson-state="schrodinger-cat">Not completed</span></li><li><a href="learn-qubit.html">The Qubit and Quantum Circuits</a> <span class="lesson-state" data-lesson-state="qubit">Not completed</span></li></ul>
           <p class="text-small" style="margin-top:0.8rem;"><strong>Outcome:</strong> Explore measurement, decoherence, and the qubit/entanglement picture.</p>
+          <div class="path-progress">
+            <div class="path-progress-head"><span>Path progress</span><strong data-path-progress-label="advanced">0/3 completed</strong></div>
+            <div class="path-progress-track"><div class="path-progress-fill" data-path-progress="advanced"></div></div>
+          </div>
         </div>
         </div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <div><strong>How to use these paths:</strong> start with the beginner path, then use the intermediate path for wave mechanics and tunneling, and the advanced path for measurement, decoherence, and qubits. You can move between paths as your interests change.</div>
+      <div><strong>How to use these paths:</strong> start with the beginner path, then use the intermediate path for wave mechanics and tunneling, and the advanced path for measurement, decoherence, and qubits. You can move between paths as your interests change. Progress is saved in this browser.</div>
     </div>
   </div>
 </section>
@@ -122,6 +134,7 @@
         <a href="learn.html">Learning hub</a>
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
+        <a href="assessments.html">Assessments</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -150,6 +163,6 @@
   </div>
 </footer>
 
-  <script src="assets/app.js" defer></script>
+  <script src="assets/progress.js" defer></script><script src="assets/app.js" defer></script>
 </body>
 </html>

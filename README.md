@@ -1,13 +1,13 @@
 # Enqodex Quantum
 
-Phase 1–2 static prototype for an interactive quantum physics learning and research platform.
+Phase 1–2 interactive static build for a quantum physics learning and research platform.
 
 **Live site:** <https://enqodex-svg.github.io/quantum/>
 
 This build includes:
 
 - **Phase 1:** homepage, learning hub, 6 core lessons, 10 encyclopedia terms, 9 scientist profiles, 6 peer-reviewed research seed entries, universal search, applications, and static legal/about pages.
-- **Phase 2:** 7 interactive simulations, 3 learning paths, 6 quizzes with instant feedback, and an interactive 14-node knowledge map with kind filters and an accessible list view.
+- **Phase 2:** 8 interactive simulations, 3 learning paths, 6 self-check quizzes, 6 formal assessments with submit/review/70% pass mark, local lesson completion and path progress, and an interactive 14-node knowledge map with kind filters and an accessible list view.
 
 The site is fully static. The build step generates HTML from Python content modules and copies assets into `dist/`.
 
@@ -42,7 +42,9 @@ quantum/
 │   ├── styles.css            # design system and responsive layout
 │   ├── app.js                # navigation, search, bookmarks, knowledge map
 │   ├── simulations.js        # Canvas 2D simulation logic
-│   └── quizzes.js            # quiz scoring/feedback
+│   ├── quizzes.js            # quiz scoring/feedback
+│   ├── assessments.js        # formal assessment submit/review flow
+│   └── progress.js           # local lesson completion/path progress
 ├── dist/                     # generated static site (served)
 ├── favicon.svg
 ├── .gitignore
@@ -59,10 +61,10 @@ quantum/
 
 ## Verification performed
 
-- 60 HTML pages generated.
+- 68 HTML pages generated.
 - No missing local links/scripts/styles in the audit.
 - All JavaScript files pass `node --check`.
-- Browser checks confirmed: homepage renders, quiz scoring works on all 6 quizzes, the knowledge map has 14 nodes and 20 edges with kind filters and list view, search returns results, and all seven simulation pages render canvases and readouts.
+- Browser checks confirmed: lesson completion updates path progress (2/2 for the beginner path), all 6 assessments submit, score, review, lock, and reset correctly, missing-answer submission is blocked, all 8 simulations render canvases and readouts, and mobile 390px pages have no horizontal overflow.
 
 ## Git / deployment
 

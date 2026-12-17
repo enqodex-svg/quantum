@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive Quantum Simulations — Enqodex Quantum</title>
-  <meta name="description" content="Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, and wave–particle duality.">
+  <meta name="description" content="Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, wave–particle duality, and a Bell-state circuit.">
   <meta property="og:title" content="Interactive Quantum Simulations — Enqodex Quantum">
-  <meta property="og:description" content="Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, and wave–particle duality.">
+  <meta property="og:description" content="Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, wave–particle duality, and a Bell-state circuit.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Interactive Quantum Simulations", "description": "Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, and wave–particle duality.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Interactive Quantum Simulations", "description": "Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, wave–particle duality, and a Bell-state circuit.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
 </head>
 <body>
   
@@ -34,7 +34,7 @@
       <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
       <span class="logo-sub">Quantum</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="simulations.html" class=active>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="simulations.html" class=active>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
     <div class="header-actions">
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -54,7 +54,7 @@
     <span class="eyebrow">Interactive visualizations</span>
     <h1>Quantum simulations</h1>
     <p class="lead">Adjust parameters and observe idealized models. These are educational tools, not experimental predictions; each page states the model limits and the main assumptions.</p>
-    <div class="page-hero-meta"><span class="badge green">7 simulations</span><span class="badge blue">Canvas 2D</span><span class="badge cyan">Phase 2</span></div>
+    <div class="page-hero-meta"><span class="badge green">8 simulations</span><span class="badge blue">Canvas 2D</span><span class="badge cyan">Phase 2</span></div>
   </div>
 </section>
 
@@ -121,6 +121,14 @@
           <p class="mono text-small" style="color:var(--muted-2);margin-top:0.7rem;white-space:normal;">P(x) = |ψ₁(x) + ψ₂(x)|²; which-path information removes the interference term</p>
           <a class="card-link" href="sim-wave-particle.html">Open simulation <span class="arrow">→</span></a>
         </a>
+        
+        <a class="card" href="sim-circuits.html" style="display:block;">
+          <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge blue">Intermediate</span><span class="badge cyan">Interactive</span></div>
+          <h3>Quantum Circuit: Bell State</h3>
+          <p>Build a Bell pair with a Hadamard gate and a CNOT, then inspect the two-qubit measurement probabilities.</p>
+          <p class="mono text-small" style="color:var(--muted-2);margin-top:0.7rem;white-space:normal;">H|0⟩ = (|0⟩+|1⟩)/√2; CNOT(control, target) gives (|00⟩+|11⟩)/√2</p>
+          <a class="card-link" href="sim-circuits.html">Open simulation <span class="arrow">→</span></a>
+        </a>
         </div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
@@ -159,6 +167,7 @@
         <a href="learn.html">Learning hub</a>
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
+        <a href="assessments.html">Assessments</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">

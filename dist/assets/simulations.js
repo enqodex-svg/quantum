@@ -493,6 +493,101 @@
     setRead("pattern", coupling > 0.75 ? "Two-band envelope" : "Interference fringes");
   }
 
+  function drawCircuits() {
+    var size = resize();
+    var w = size.w, h = size.h;
+    var hStrength = value("hadamard") / 100;
+    var cxStrength = value("cx") / 100;
+    var beta = hStrength * 0.70710678;
+    var alpha = 1 - hStrength * 0.29289322;
+    var p00 = alpha * alpha;
+    var p01 = 0;
+    var p10 = (1 - cxStrength) * beta * beta;
+    var p11 = cxStrength * beta * beta;
+
+    ctx.clearRect(0, 0, w, h);
+    var bg = ctx.createLinearGradient(0, 0, w, 0);
+    bg.addColorStop(0, "rgba(168,85,247,0.08)");
+    bg.addColorStop(0.55, "rgba(5,13,32,0)");
+    bg.addColorStop(1, "rgba(34,211,238,0.08)");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    var y1 = h * 0.3;
+    var y2 = h * 0.7;
+    var x0 = w * 0.12;
+    var x1 = w * 0.78;
+
+    text(w * 0.06, y1 - 24, "q0", "#b9f5ff", 13);
+    text(w * 0.06, y2 - 24, "q1", "#d8c7ff", 13);
+
+    // Qubit wires
+    ctx.strokeStyle = "rgba(180,205,255,0.65)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x0, y1);
+    ctx.lineTo(x1, y1);
+    ctx.moveTo(x0, y2);
+    ctx.lineTo(x1, y2);
+    ctx.stroke();
+
+    // Hadamard gate
+    var hx = w * 0.24;
+    ctx.fillStyle = "rgba(168,85,247,0.18)";
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 2;
+    ctx.fillRect(hx, y1 - 17, 42, 34);
+    ctx.strokeRect(hx, y1 - 17, 42, 34);
+    text(hx + 21, y1 + 5, "H", "#e9d5ff", 16, "center");
+
+    // CNOT gate
+    var cx = w * 0.55;
+    ctx.strokeStyle = "#22d3ee";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, y1);
+    ctx.lineTo(cx, y2);
+    ctx.stroke();
+    ctx.fillStyle = "#050d20";
+    ctx.strokeStyle = "#22d3ee";
+    ctx.beginPath();
+    ctx.arc(cx, y1, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#22d3ee";
+    ctx.fillRect(cx - 14, y2 - 2, 28, 4);
+    ctx.fillRect(cx - 2, y2 - 16, 4, 28);
+    text(cx + 34, y2 - 4, "CNOT", "#b9f5ff", 13);
+
+    // Probability panel
+    var px = w * 0.83;
+    var py = h * 0.2;
+    var barW = Math.max(18, w * 0.075);
+    var maxH = h * 0.3;
+    var bars = [
+      ["00", p00, "#22d3ee"],
+      ["01", p01, "#64748b"],
+      ["10", p10, "#a855f7"],
+      ["11", p11, "#34d399"],
+    ];
+    text(px - 10, py - 18, "Measurement probabilities", "#b9f5ff", 13);
+    bars.forEach(function (bar, index) {
+      var by = py + index * 62;
+      var bh = Math.max(2, bar[1] * maxH);
+      ctx.fillStyle = "rgba(148,163,184,0.12)";
+      ctx.fillRect(px, by, barW + 58, 42);
+      ctx.fillStyle = bar[2];
+      ctx.fillRect(px, by + 42 - bh, barW, bh);
+      text(px + barW + 12, by + 27, bar[0] + ": " + Math.round(bar[1] * 100) + "%", "#dbe7ff", 12);
+    });
+
+    text(w / 2, h - 22, "Idealized two-qubit circuit; H on q0 and CNOT(q0, q1)", "#7388ad", 12, "center");
+
+    setRead("p00", (p00 * 100).toFixed(1) + "%");
+    setRead("p11", (p11 * 100).toFixed(1) + "%");
+    setRead("entanglement", beta > 0.02 && cxStrength > 0.02 ? "Yes" : "No");
+  }
+
   var drawers = {
     doubleslit: drawDoubleSlit,
     tunneling: drawTunneling,
@@ -500,7 +595,8 @@
     qubit: drawQubit,
     entanglement: drawEntanglement,
     cat: drawCat,
-    "wave-particle": drawWaveParticle
+    "wave-particle": drawWaveParticle,
+    circuits: drawCircuits
   };
 
   var drawer = drawers[key] || drawDoubleSlit;

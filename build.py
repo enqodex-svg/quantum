@@ -54,6 +54,7 @@ def header(active: str = "") -> str:
         ("research.html", "Research", "research"),
         ("simulations.html", "Simulations", "simulations"),
         ("quizzes.html", "Quizzes", "quizzes"),
+        ("assessments.html", "Assessments", "assessments"),
         ("knowledge-map.html", "Map", "map"),
         ("search.html", "Search", "search"),
     ]
@@ -107,6 +108,7 @@ def footer() -> str:
         <a href="learn.html">Learning hub</a>
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
+        <a href="assessments.html">Assessments</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -511,7 +513,7 @@ def learn_page() -> str:
     <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Learn</span></div>
     <span class="eyebrow">Learning hub</span>
     <h1>Quantum physics, structured for understanding.</h1>
-    <p class="lead">Explore core lessons, learning paths, quizzes, and simulations. Each lesson pairs a plain-language explanation with a more technical view, so you can choose the depth that fits you.</p>
+    <p class="lead">Explore core lessons, learning paths, quizzes, and simulations. Each lesson pairs a plain-language explanation with a more technical view, so you can choose the depth that fits you. Mark lessons complete to track path progress in this browser.</p>
     <div class="page-hero-meta">
       {badge(str(len(LESSONS)) + " core lessons", "green")}
       {badge("3 learning paths", "blue")}
@@ -622,6 +624,10 @@ def lesson_page(lesson: dict) -> str:
       <div class="meta-box"><span>Format</span><strong>Reading + self-check</strong></div>
     </div>
     <div class="badge-row">{badge("Educational model", "amber")}{badge("Human-reviewed prototype", "green")}</div>
+    <div class="progress-row">
+      <button class="btn btn-secondary btn-sm" type="button" data-lesson-complete="{esc(lesson['slug'])}" aria-pressed="false">Mark lesson complete</button>
+      <span class="text-small">Progress is saved in this browser.</span>
+    </div>
   </div>
 </section>
 
@@ -670,6 +676,7 @@ def lesson_page(lesson: dict) -> str:
             "educationalLevel": lesson["level"],
             "teaches": lesson["topics"],
         }, ensure_ascii=False) + "</script>",
+        scripts='<script src="assets/progress.js" defer></script>',
     )
 
 
@@ -1161,7 +1168,7 @@ def simulations_page() -> str:
         """
     return layout(
         "Interactive Quantum Simulations",
-        "Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, and wave–particle duality.",
+        "Interactive models of double-slit interference, tunneling, uncertainty, qubits, entanglement, decoherence, wave–particle duality, and a Bell-state circuit.",
         f"""
 <section class="page-hero">
   <div class="container">
@@ -1331,6 +1338,7 @@ def quiz_page(q: dict) -> str:
         <div>Score: <strong data-score>0/{len(q["questions"])}</strong></div>
         <div class="quiz-actions">
           <button class="btn btn-secondary btn-sm" type="button" data-quiz-reset>Reset quiz</button>
+          <a class="btn btn-primary btn-sm" href="assessment-{q['slug']}.html">Formal assessment</a>
           <a class="btn btn-primary btn-sm" href="learn-{q.get('lesson', q['slug'])}.html">Related lesson</a>
         </div>
       </div>
@@ -1344,21 +1352,121 @@ def quiz_page(q: dict) -> str:
     )
 
 
+def assessments_page() -> str:
+    cards = ""
+    for quiz in QUIZZES:
+        cards += f"""
+        <a class="quiz-card" href="assessment-{quiz['slug']}.html">
+          <div class="badge-row" style="margin-bottom:0.7rem;">{badge(str(quiz["level"]), "blue")}{badge(str(len(quiz["questions"])) + " questions", "cyan")}</div>
+          <h3>{esc(quiz["title"])} — Assessment</h3>
+          <p>{esc(str(quiz["short"]))}</p>
+          <div class="quiz-meta"><span>Single attempt</span><span>Pass mark: 70%</span></div>
+        </a>
+        """
+    return layout(
+        "Formal Assessments",
+        "Self-assessment quizzes with submit, scoring, review, and a 70% pass mark.",
+        f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Assessments</span></div>
+    <span class="eyebrow">Self-assessment</span>
+    <h1>Formal assessments</h1>
+    <p class="lead">Answer every question, submit the assessment, then review each result. These are single-attempt self-checks with a 70% pass mark, not graded exams.</p>
+    <div class="page-hero-meta">{badge(str(len(QUIZZES)) + " assessments", "green")}{badge("Single attempt", "amber")}{badge("70% pass mark", "blue")}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="quiz-grid">{cards}</div>
+    <div class="callout" style="margin-top:1.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <div><strong>How this works:</strong> the assessment locks after submission and shows every answer. Reset the attempt if you want a fresh self-check. Read the related lesson and revisit the simulation when needed.</div>
+    </div>
+  </div>
+</section>
+""",
+        active="assessments",
+    )
+
+
+def assessment_page(q: dict) -> str:
+    prompts = ""
+    for i, item in enumerate(q["questions"]):
+        options = ""
+        for j, option in enumerate(item["options"]):
+            options += f"""
+            <label class="quiz-option">
+              <input type="radio" name="q{i}" value="{j}">
+              <span>{esc(option)}</span>
+            </label>
+            """
+        prompts += f"""
+        <div class="quiz-prompt">
+          <h2>{i + 1}. {esc(item['prompt'])}</h2>
+          <div class="quiz-options">{options}</div>
+        </div>
+        """
+    data = json.dumps(QUIZZES, ensure_ascii=False)
+    return layout(
+        q["title"] + " — Assessment",
+        q["short"] + " Formal self-assessment with submit, review, and a 70% pass mark.",
+        f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="assessments.html">Assessments</a><span>/</span><span>{esc(q['title'])}</span></div>
+    <div class="badge-row" style="margin-bottom:0.8rem;">{badge(q["level"], "blue")}{badge("Formal assessment", "violet")}{badge("Single attempt", "amber")}{badge("Pass mark: 70%", "green")}</div>
+    <h1>{esc(q['title'])} — Assessment</h1>
+    <p class="lead">{esc(q['short'])} Answer every question, submit, then review the result and each explanation.</p>
+    <div style="margin-top:1rem;"><a class="btn btn-secondary btn-sm" href="assessments.html">← All assessments</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container quiz-page">
+    <div data-assessment-page="{esc(q['slug'])}">
+      {prompts}
+      <div class="quiz-score">
+        <div>Score: <strong data-assessment-score>Not submitted</strong></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary btn-sm" type="button" data-assessment-submit>Submit assessment</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-assessment-reset hidden>Reset attempt</button>
+        </div>
+      </div>
+      <div class="assessment-result" data-assessment-result role="status" aria-live="polite"></div>
+      <div class="assessment-review" data-assessment-review></div>
+    </div>
+  </div>
+</section>
+""",
+        active="assessments",
+        extra_head="<script>window.QUIZ_DATA = " + data + ";</script>",
+        scripts='<script src="assets/assessments.js" defer></script>',
+    )
+
+
 def paths_page() -> str:
     cards = ""
     for path in PATHS:
+        path_slug = str(path["slug"])
+        lesson_slugs = [str(slug) for slug in path["lessons"]]
         links = ""
-        for slug in path["lessons"]:
+        for slug in lesson_slugs:
             lesson = next((l for l in LESSONS if l["slug"] == slug), None)
             if lesson:
-                links += f'<li><a href="learn-{slug}.html">{esc(lesson["title"])}</a></li>'
+                links += f'<li><a href="learn-{slug}.html">{esc(lesson["title"])}</a> <span class="lesson-state" data-lesson-state="{esc(slug)}">Not completed</span></li>'
         cards += f"""
-        <div class="card">
+        <div class="card" data-path-block="{esc(path_slug)}" data-path-lessons="{esc(",".join(lesson_slugs))}">
           <div class="badge-row" style="margin-bottom:0.7rem;">{badge(path["title"].split()[0], "green")}</div>
           <h3>{esc(path["title"])}</h3>
           <p>{esc(path["subtitle"])}</p>
           <ul style="margin:0.8rem 0 0 1.1rem;color:var(--muted);font-size:0.92rem;">{links}</ul>
           <p class="text-small" style="margin-top:0.8rem;"><strong>Outcome:</strong> {esc(path["outcome"])}</p>
+          <div class="path-progress">
+            <div class="path-progress-head"><span>Path progress</span><strong data-path-progress-label="{esc(path_slug)}">0/{len(lesson_slugs)} completed</strong></div>
+            <div class="path-progress-track"><div class="path-progress-fill" data-path-progress="{esc(path_slug)}"></div></div>
+          </div>
         </div>
         """
     return layout(
@@ -1380,12 +1488,13 @@ def paths_page() -> str:
     <div class="grid three">{cards}</div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <div><strong>How to use these paths:</strong> start with the beginner path, then use the intermediate path for wave mechanics and tunneling, and the advanced path for measurement, decoherence, and qubits. You can move between paths as your interests change.</div>
+      <div><strong>How to use these paths:</strong> start with the beginner path, then use the intermediate path for wave mechanics and tunneling, and the advanced path for measurement, decoherence, and qubits. You can move between paths as your interests change. Progress is saved in this browser.</div>
     </div>
   </div>
 </section>
 """,
         active="learn",
+        scripts='<script src="assets/progress.js" defer></script>',
     )
 
 
@@ -1649,6 +1758,7 @@ def build_search_index() -> None:
         ("Research", "research.html", "Research", "Curated peer-reviewed seed papers and labeling standards.", "research, papers, peer-reviewed"),
         ("Simulations", "simulations.html", "Simulations", "Interactive quantum simulations.", "simulations, interactive, models"),
         ("Quizzes", "quizzes.html", "Quizzes", "Self-check quizzes.", "quizzes, quiz, self-check"),
+        ("Assessments", "assessments.html", "Assessments", "Formal self-assessments with review and a 70% pass mark.", "assessments, assessment, self-assessment, pass mark"),
         ("Knowledge map", "knowledge-map.html", "Knowledge map", "Curated network of concepts, experiments, and applications.", "knowledge map, graph, network"),
         ("Applications", "applications.html", "Applications", "Quantum technology applications and maturity.", "applications, quantum computing, sensing"),
         ("Search", "search.html", "Search", "Search the prototype.", "search"),
@@ -1668,6 +1778,8 @@ def build_search_index() -> None:
         items.append((sim["title"], f"sim-{sim['slug']}.html", "Simulation", sim["short"], sim["title"] + " " + sim["formula"]))
     for q in QUIZZES:
         items.append((q["title"], f"quiz-{q['slug']}.html", "Quiz", q["short"], q["title"] + " " + q["short"]))
+    for q in QUIZZES:
+        items.append((str(q["title"]) + " — Assessment", f"assessment-{q['slug']}.html", "Assessment", str(q["short"]) + " Formal assessment with review and a 70% pass mark.", str(q["title"]) + " assessment"))
     payload = json.dumps([
         {"title": t, "url": u, "category": c, "description": d, "keywords": [x.strip() for x in k.split(",")]}
         for t, u, c, d, k in items
@@ -1713,6 +1825,9 @@ def build() -> None:
     write_page("quizzes.html", quizzes_page())
     for q in QUIZZES:
         write_page(f"quiz-{q['slug']}.html", quiz_page(q))
+    write_page("assessments.html", assessments_page())
+    for q in QUIZZES:
+        write_page(f"assessment-{q['slug']}.html", assessment_page(q))
     write_page("applications.html", applications_page())
     write_page("search.html", search_page())
     write_page("about.html", about_page())
@@ -1724,7 +1839,7 @@ def build() -> None:
     build_search_index()
 
     urls = ["index.html", "learn.html", "encyclopedia.html", "scientists.html", "research.html",
-            "simulations.html", "quizzes.html", "knowledge-map.html", "paths.html", "applications.html",
+            "simulations.html", "quizzes.html", "assessments.html", "knowledge-map.html", "paths.html", "applications.html",
             "search.html", "about.html", "contact.html", "privacy.html", "terms.html"]
     for lesson in LESSONS:
         urls.append(f"learn-{lesson['slug']}.html")
@@ -1738,6 +1853,8 @@ def build() -> None:
         urls.append(f"sim-{sim['slug']}.html")
     for q in QUIZZES:
         urls.append(f"quiz-{q['slug']}.html")
+    for q in QUIZZES:
+        urls.append(f"assessment-{q['slug']}.html")
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         sitemap += f"  <url><loc>{SITE_URL}/{u}</loc></url>\n"
