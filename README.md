@@ -2,6 +2,8 @@
 
 Phase 1–2 static prototype for an interactive quantum physics learning and research platform.
 
+**Live site:** <https://enqodex-svg.github.io/quantum/>
+
 This build includes:
 
 - **Phase 1:** homepage, learning hub, 6 core lessons, 10 encyclopedia terms, 9 scientist profiles, 6 peer-reviewed research seed entries, universal search, applications, and static legal/about pages.
