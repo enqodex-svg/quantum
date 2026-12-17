@@ -76,7 +76,8 @@ quantum/
 - No missing local links/scripts/styles in the audit.
 - All JavaScript files pass `node --check`.
 - Phase 3 pipeline: 20 unique pending items from a 14-day arXiv/OpenAlex window; approval moved one item into a public pipeline page and rejection moved one item out of the queue. Test approvals/rejections were reverted before committing. Reruns add only unseen items; the default 20-item cap leaves additional fetched items for later runs.
-- Browser checks confirmed: lesson completion updates path progress (2/2 for the beginner path), all 6 assessments submit, score, review, lock, and reset correctly, missing-answer submission is blocked, all 8 simulations render canvases and readouts, the digest and review queue render 20 cards each, and mobile 390px pages have no horizontal overflow.
+- Bulk approval: `approve-all` moved 40 pending items to 40 approved, emptied the queue, updated the digest to 20 approved items, and produced 110 HTML pages. The batch includes 33 preprints and 7 journal articles; two OpenAlex items are adjacent/non-quantum, and all summaries are extractive fallbacks.
+- Browser checks confirmed: lesson completion updates path progress (2/2 for the beginner path), all 6 assessments submit, score, review, lock, and reset correctly, missing-answer submission is blocked, all 8 simulations render canvases and readouts, the digest renders 20 approved cards, the review queue shows the empty state, and mobile 390px pages have no horizontal overflow.
 
 ## Phase 3: research pipeline and editorial gate
 
@@ -87,6 +88,7 @@ cd /Volumes/Kingston/quantum
 python3 research_pipeline.py --limit 20 --days 14
 python3 review.py list
 python3 review.py approve <id> --note "Reviewed; safe to publish"
+python3 review.py approve-all --note "Approved in bulk by owner"
 python3 review.py reject <id> --note "Not suitable"
 python3 build.py
 ```

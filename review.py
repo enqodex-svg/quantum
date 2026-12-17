@@ -47,6 +47,29 @@ def find_item(items: list[dict[str, Any]], item_id: str) -> tuple[int, dict[str,
     return None
 
 
+def stamp_review(item: dict[str, Any], note: str) -> None:
+    item["status"] = "approved"
+    item["reviewed_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    item["reviewed_by"] = "Nikhil Gupta"
+    item["review_note"] = note
+
+
+def update_digest_for_approval(approved_ids: set[str], note: str) -> None:
+    path = DATA / "research_digest.json"
+    if not path.exists():
+        return
+    digest = load(path, {})
+    items = digest.get("items", [])
+    if not isinstance(items, list):
+        return
+    for item in items:
+        if item.get("id") in approved_ids:
+            stamp_review(item, note)
+    digest["approved_count"] = sum(1 for item in items if item.get("status") == "approved")
+    digest["pending_count"] = sum(1 for item in items if item.get("status") != "approved")
+    save(path, digest)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Review Phase 3 research queue items.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -61,6 +84,9 @@ def main() -> int:
     reject.add_argument("item_id")
     reject.add_argument("--note", default="")
 
+    approve_all = sub.add_parser("approve-all", help="Approve every pending item.")
+    approve_all.add_argument("--note", default="Approved in bulk by owner")
+
     args = parser.parse_args()
 
     if args.command == "list":
@@ -69,6 +95,24 @@ def main() -> int:
         print(f"Pending review: {len(items)}")
         for item in items:
             print(f"- {item.get('id')} | {item.get('date', '')} | {item.get('type', '')} | {item.get('title', '')[:100]}")
+        return 0
+
+    if args.command == "approve-all":
+        queue = load(QUEUE, {"items": []})
+        items = queue.get("items", [])
+        approved = load(APPROVED, [])
+        if not isinstance(approved, list):
+            approved = []
+        approved_ids = set()
+        for item in list(items):
+            stamp_review(item, args.note)
+            approved.append(item)
+            approved_ids.add(item.get("id"))
+        save(QUEUE, {"generated_at": queue.get("generated_at", ""), "run_id": queue.get("run_id", ""), "items": []})
+        save(APPROVED, approved)
+        update_digest_for_approval(approved_ids, args.note)
+        print(f"Approved {len(items)} pending item(s). Queue is empty.")
+        print("Build with: python3 build.py")
         return 0
 
     queue = load(QUEUE, {"items": []})

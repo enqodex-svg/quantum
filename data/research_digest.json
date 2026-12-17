@@ -31,9 +31,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:quantum work fluctuations on thermally shifted keldysh contours contact term cancellation in a driven harmonic oscillator:2026-12-16"
+      "dedupe_key": "title:quantum work fluctuations on thermally shifted keldysh contours contact term cancellation in a driven harmonic oscillator:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475874+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-4310fd57",
@@ -63,9 +66,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:correlations do not decrease entanglement cost:2026-12-16"
+      "dedupe_key": "title:correlations do not decrease entanglement cost:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475884+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-63c2dad0",
@@ -95,9 +101,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:endogenous measurement compatibility in a zero sum chsh game:2026-12-16"
+      "dedupe_key": "title:endogenous measurement compatibility in a zero sum chsh game:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475885+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-df8322ef",
@@ -127,9 +136,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:simplexflow efficient quantum measurements at scale:2026-12-16"
+      "dedupe_key": "title:simplexflow efficient quantum measurements at scale:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475886+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-fbacc7e7",
@@ -159,9 +171,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026-12-16"
+      "dedupe_key": "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475886+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-fc668af1",
@@ -191,9 +206,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:asqci accumulated sample quantum configuration interaction:2026-12-16"
+      "dedupe_key": "title:asqci accumulated sample quantum configuration interaction:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475887+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-8328b11e",
@@ -223,9 +241,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:symmetric barankin bounds in gaussian quantum metrology:2026-12-16"
+      "dedupe_key": "title:symmetric barankin bounds in gaussian quantum metrology:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475888+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-bf4e84cd",
@@ -255,9 +276,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:parallelizing cascades of multicontrolled single qubit unitaries implications for 2d cascades:2026-12-16"
+      "dedupe_key": "title:parallelizing cascades of multicontrolled single qubit unitaries implications for 2d cascades:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475889+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-b1ced102",
@@ -288,9 +312,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:casimir lifshitz response to lorentz violation in finite dielectric slabs:2026-12-16"
+      "dedupe_key": "title:casimir lifshitz response to lorentz violation in finite dielectric slabs:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475890+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-b335feff",
@@ -320,9 +347,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:recursive stabilizer decompositions for faster classical simulation of quantum circuits:2026-12-16"
+      "dedupe_key": "title:recursive stabilizer decompositions for faster classical simulation of quantum circuits:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475890+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-44cc4341",
@@ -352,9 +382,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:classical algorithm for hamiltonian dynamics with long range interactions:2026-12-16"
+      "dedupe_key": "title:classical algorithm for hamiltonian dynamics with long range interactions:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475891+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-74a55ac1",
@@ -384,9 +417,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:investigation of the energy landscape of qaoa:2026-12-16"
+      "dedupe_key": "title:investigation of the energy landscape of qaoa:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475892+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-e8e9f1a7",
@@ -417,9 +453,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:gutzwiller projected fermionic neural quantum states for quantum spin liquid candidates:2026-12-16"
+      "dedupe_key": "title:gutzwiller projected fermionic neural quantum states for quantum spin liquid candidates:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475893+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-cb2259ed",
@@ -449,9 +488,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:recoil reshapes coherent free electron light interactions:2026-12-16"
+      "dedupe_key": "title:recoil reshapes coherent free electron light interactions:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475893+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-a0057164",
@@ -482,9 +524,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:a trapped ion simulation stack driven by timing accurate artiq emulation:2026-12-16"
+      "dedupe_key": "title:a trapped ion simulation stack driven by timing accurate artiq emulation:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475894+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-79e22562",
@@ -514,9 +559,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:reversal of hong ou mandel interference and emergence of coincidence plateaus:2026-12-16"
+      "dedupe_key": "title:reversal of hong ou mandel interference and emergence of coincidence plateaus:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475895+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-f6864089",
@@ -547,9 +595,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:learning quantum dot arrays from sets of charge stability diagrams:2026-12-16"
+      "dedupe_key": "title:learning quantum dot arrays from sets of charge stability diagrams:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475895+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-0cf87ae2",
@@ -579,9 +630,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:depth optimal coherent encoding of good quantum ldpc codes:2026-12-16"
+      "dedupe_key": "title:depth optimal coherent encoding of good quantum ldpc codes:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475896+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-a417643b",
@@ -611,9 +665,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:improving shot efficiency of a perceptron inspired quantum neural network:2026-12-16"
+      "dedupe_key": "title:improving shot efficiency of a perceptron inspired quantum neural network:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475897+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     },
     {
       "id": "arxiv-9160e9df",
@@ -643,9 +700,12 @@
       "summary_method": "extractive_fallback",
       "ai_generated": false,
       "verification": "metadata verified; abstract present; preprint, not peer-reviewed",
-      "status": "pending_review",
+      "status": "approved",
       "run_id": "20261217T202831Z",
-      "dedupe_key": "title:clifford simulator for quantum error correction under non pauli device noise:2026-12-16"
+      "dedupe_key": "title:clifford simulator for quantum error correction under non pauli device noise:2026-12-16",
+      "reviewed_at": "2026-12-17T20:46:50.475897+00:00",
+      "reviewed_by": "Nikhil Gupta",
+      "review_note": "Approved by owner: approve all"
     }
   ],
   "sources": [
@@ -653,5 +713,7 @@
   ],
   "summary_methods": {
     "extractive_fallback": 20
-  }
+  },
+  "approved_count": 20,
+  "pending_count": 0
 }

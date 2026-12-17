@@ -1090,7 +1090,7 @@ def research_page() -> str:
         """
     pending_count = len(QUEUE_DATA.get("items", []))
     approved_count = len(APPROVED_ITEMS)
-    approved_cards = "".join(pipeline_card(item) for item in APPROVED_ITEMS[:6])
+    approved_cards = "".join(pipeline_card(item) for item in APPROVED_ITEMS)
     pipeline_section = f"""
 <section class="section" style="background:rgba(10,24,54,0.35);">
   <div class="container">
@@ -1248,36 +1248,48 @@ def research_page_article(r: dict) -> str:
 def research_digest_page() -> str:
     items = DIGEST.get("items", [])
     count = DIGEST.get("count", len(items))
+    approved_count = sum(1 for item in items if item.get("status") == "approved")
+    pending_count = count - approved_count
     generated = str(DIGEST.get("generated_at", ""))[:10] or "—"
     cards = ""
     for item in items:
-        url = "research-review.html"
+        approved = item.get("status") == "approved"
+        url = f"research-{esc(item['slug'])}.html" if approved else "research-review.html"
+        status_badge = badge("Approved", "green") if approved else badge("Pending review", "amber")
+        action = "Read approved summary" if approved else "Open review item"
         cards += f"""
         <a class="research-card" href="{url}">
-          <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{badge("Pending review", "amber")}{badge(esc(item.get("summary_method", "extractive_fallback")), "blue")}</div>
+          <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{status_badge}{badge(esc(item.get("summary_method", "extractive_fallback")), "blue")}</div>
           <div class="date">{esc(item.get('date', ''))} · {esc(item.get('source', ''))} · {esc(item.get('venue', ''))}</div>
           <h3>{esc(item.get('title', ''))}</h3>
           <p>{esc(clip(item.get('beginner_summary', ''), 360))}</p>
-          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{link_arrow("Open review item", url)}</div>
+          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{link_arrow(action, url)}</div>
         </a>
         """
     if not cards:
         cards = '<div class="card"><h3>No new items in the latest run</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span> to fetch new quantum-physics work. The review queue retains pending items until they are approved or rejected.</p></div>'
+    review_cta = '<a class="btn btn-secondary" href="research-review.html">Open editorial review queue →</a>' if pending_count else '<a class="btn btn-primary" href="research.html">Back to research →</a>'
+    review_note = (
+        '<strong>Review required:</strong> this digest contains items awaiting editorial review. It is not a publication. '
+        if pending_count
+        else '<strong>Published digest:</strong> every item in this latest run has been approved through the editorial review workflow. Preprints remain labeled as preprints.'
+    )
     return layout(
         "Daily Research Digest",
-        "A daily digest of quantum-physics items prepared by the Phase 3 pipeline. All items are pending editorial review and are not published research.",
+        "A daily digest of quantum-physics items prepared by the Phase 3 pipeline, with editorial review and approval status.",
         f"""
 <section class="page-hero">
   <div class="container">
     <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="research.html">Research</a><span>/</span><span>Daily digest</span></div>
     <span class="eyebrow">Phase 3 · daily digest</span>
     <h1>Today's quantum research digest</h1>
-    <p class="lead">The latest pipeline run prepared {count} item(s) from arXiv and OpenAlex. Each item is metadata, an abstract, and a summary for editorial review — not a published article.</p>
+    <p class="lead">The latest pipeline run prepared {count} item(s): {approved_count} approved for publication and {pending_count} pending review. Each item includes metadata, an abstract, and a summary.</p>
     <div class="page-hero-meta">
-      {badge(f"{count} pending item{'s' if count != 1 else ''}", "amber")}
+      {badge(f"{approved_count} approved", "green" if approved_count else "amber")}
+      {badge(f"{pending_count} pending review", "amber" if pending_count else "green")}
       {badge("Run " + esc(str(DIGEST.get('run_id', '—'))[:19]), "blue")}
       {badge("Generated " + esc(generated), "cyan")}
-      {badge("Not for publication", "rose")}
+      {badge("Not for publication" if pending_count else "Approved for publication", "rose" if pending_count else "green")}
     </div>
   </div>
 </section>
@@ -1286,10 +1298,10 @@ def research_digest_page() -> str:
   <div class="container">
     <div class="callout warn" style="margin-bottom:1.8rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <div><strong>Review required:</strong> this digest contains preprints and journal candidates. It is not a publication, and summaries may be extractive fallbacks when no LLM endpoint is configured. Open the <a href="research-review.html">editorial review queue</a> to approve or reject each item.</div>
+      <div>{review_note} {('Open the <a href="research-review.html">editorial review queue</a> to approve or reject each item.' if pending_count else '')}</div>
     </div>
     <div class="research-grid">{cards}</div>
-    <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-review.html">Open editorial review queue →</a></div>
+    <div style="margin-top:1.5rem;">{review_cta}</div>
   </div>
 </section>
 """,
@@ -1316,7 +1328,7 @@ def research_review_page() -> str:
         </div>
         """
     if not cards:
-        cards = '<div class="card"><h3>Queue is empty</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span>, then review the new items. Approved items move to the public research feed; rejected items are recorded with their note.</p></div>'
+        cards = '<div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div>'
     return layout(
         "Editorial Review Queue",
         "Internal editorial review queue for Phase 3 research pipeline items. Not for publication.",
