@@ -85,6 +85,17 @@
             resultEl.style.color = passed ? "#9ff7df" : "#ffe6a3";
           }
           reviewEl.innerHTML = review;
+          if (window.EnqodexTracker) {
+            window.EnqodexTracker.record("assessment", {
+              id: quiz.slug,
+              title: quiz.title,
+              score: score,
+              total: quiz.questions.length,
+              percent: percent,
+              passed: passed,
+              url: window.location.pathname
+            });
+          }
           setLocked(true);
         });
       }

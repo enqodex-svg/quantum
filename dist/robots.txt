@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: http://localhost:8123/sitemap.xml
+Disallow: /research-review.html
+Sitemap: https://enqodex-svg.github.io/quantum/sitemap.xml

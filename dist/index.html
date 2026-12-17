@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218b">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Quantum Physics Learning & Research", "description": "Learn, visualize, and discover quantum physics with interactive lessons, simulations, encyclopedia entries, scientist profiles, and curated research.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Quantum Physics Learning & Research", "description": "Learn, visualize, and discover quantum physics with interactive lessons, simulations, encyclopedia entries, scientist profiles, and curated research.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "https://enqodex-svg.github.io/quantum"}}</script>
 </head>
 <body>
   
@@ -34,8 +34,11 @@
       <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
       <span class="logo-sub">Quantum</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="tutor.html" class=>Tutor</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
     <div class="header-actions">
+      <a class="icon-btn" href="dashboard.html" aria-label="My dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -61,12 +64,13 @@
         </div>
         <div class="hero-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>Phase 1–3 prototype. The research pipeline prepares items for review; nothing is published without approval. Interactive simulations are educational models, not experimental predictions.</span>
+          <span>Phase 1–4 prototype. The retrieval tutor answers from indexed content; the research pipeline prepares items for review; nothing is published without approval. Interactive simulations are educational models, not experimental predictions. <a href="tutor.html" style="color:#a9c7ff;">Ask the tutor →</a></span>
         </div>
         <div class="hero-stats">
           <div><span class="stat-strong">6</span><span class="stat-label">Core lessons</span></div>
           <div><span class="stat-strong">10</span><span class="stat-label">Encyclopedia terms</span></div>
           <div><span class="stat-strong">9</span><span class="stat-label">Physicists</span></div>
+          <div><span class="stat-strong">40</span><span class="stat-label">Approved pipeline items</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -182,13 +186,62 @@
         <div class="badge-row"><span class="badge rose">Editorial gate</span></div>
         <h3 class="mt-2">No auto-publish</h3>
         <p class="text-small">Pending items go to a review queue. Approval or rejection is a manual action with a note; only approved items can become public articles.</p>
-        <a class="card-link" href="research-review.html">Review queue <span class="arrow">→</span></a>
+        <a class="card-link" href="research-digest.html">Read the daily digest <span class="arrow">→</span></a>
       </div>
     </div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6M9 16h6M9 8h6"/><path d="m5 19-2-3 8-8 8 8-2 3H5Z"/></svg>
-      <div><strong>Latest run:</strong> 0 item(s) waiting and 40 approved pipeline item(s). <a href="research-digest.html">Read the daily digest</a> · <a href="research-review.html">Open the review queue</a>.</div>
+      <div><strong>Latest run:</strong> 0 item(s) waiting and 40 approved pipeline item(s). <a href="research-digest.html">Read the daily digest</a> · <a href="tutor.html">Ask the tutor</a>.</div>
     </div>
+  </div>
+</section>
+
+
+
+<section class="section" style="background:linear-gradient(180deg, rgba(20,44,92,0.72), rgba(7,18,43,0.72));">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Phase 4 · live</span>
+      <h2 class="section-title">Assist and personalize the learning</h2>
+      <p class="section-subtitle">A retrieval tutor, a browser-local dashboard, and automated links from approved research back into the lessons. Accounts are local profiles, not server logins; the tutor does not invent answers.</p>
+    </div>
+    <div class="grid four">
+      <div class="card"><div class="badge-row"><span class="badge cyan">Tutor</span></div><h3 class="mt-2">Ask and cite</h3><p class="text-small">Ask a question and get the closest indexed explanation from lessons, terms, scientists, simulations, quizzes, and approved research. Each answer links to its source.</p><a class="card-link" href="tutor.html">Open the tutor <span class="arrow">→</span></a></div>
+      <div class="card"><div class="badge-row"><span class="badge violet">Dashboard</span></div><h3 class="mt-2">Track locally</h3><p class="text-small">Save a display name and level, mark lessons complete, save quiz/assessment attempts, bookmark pages, and export a JSON backup. No server account or password.</p><a class="card-link" href="dashboard.html">Open dashboard <span class="arrow">→</span></a></div>
+      <div class="card"><div class="badge-row"><span class="badge green">Automation</span></div><h3 class="mt-2">Research links</h3><p class="text-small">Approved pipeline items are matched to lesson topics and surfaced as research updates. Lesson prose is not rewritten automatically.</p><a class="card-link" href="research.html">Research portal <span class="arrow">→</span></a></div>
+      <div class="card"><div class="badge-row"><span class="badge rose">Privacy</span></div><h3 class="mt-2">Your data stays put</h3><p class="text-small">Profiles, progress, activity, and bookmarks live in this browser's localStorage. They are not sent to a server and are not available on another device.</p><a class="card-link" href="privacy.html">Privacy details <span class="arrow">→</span></a></div>
+    </div>
+    <div class="callout" style="margin-top:1.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <div><strong>Prototype boundaries:</strong> the tutor is retrieval-only; local profiles are not authenticated accounts; automated research linking surfaces approved items but does not auto-edit lesson text. Production accounts would need an identity provider, server-side storage, and a privacy review.</div>
+    </div>
+    <div class="section-head" style="margin-top:2rem;">
+      <span class="eyebrow">Latest approved research</span>
+      <h2 class="section-title">Fresh from the editorial gate</h2>
+      <p class="section-subtitle">The newest approved pipeline items, linked to their full public pages.</p>
+    </div>
+    <div class="grid three">
+        <a class="card" href="research-quantum-entanglement-and-contextuality-with-two-different-complexifications-of-e.html" style="display:block;">
+          <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge green">Peer-reviewed article</span><span class="badge green">Approved</span></div>
+          <h3>Quantum Entanglement and Contextuality with Two Different Complexifications of $E_8$ Root System</h3>
+          <p>The Witting configuration with 40 complex rays was suggested as a possible reformulation of the Penrose model with two spin-3/2 systems based on the geometry of a dodecahedron and used for the analysis of nonlocality…</p>
+          <a class="card-link" href="research-quantum-entanglement-and-contextuality-with-two-different-complexifications-of-e.html">Read approved summary <span class="arrow">→</span></a>
+        </a>
+        
+        <a class="card" href="research-quantum-optimal-coronagraphy-with-spatial-mode-sorting-for-direct-exoplanet-obse.html" style="display:block;">
+          <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge green">Peer-reviewed article</span><span class="badge green">Approved</span></div>
+          <h3>Quantum-optimal coronagraphy with spatial mode sorting for direct exoplanet observations</h3>
+          <p>Conventional coronagraphs struggle to reach the theoretical limit of exoplanet detection at close separations to the star, particularly when the telescope has a complex aperture or when the star is partially resolved.…</p>
+          <a class="card-link" href="research-quantum-optimal-coronagraphy-with-spatial-mode-sorting-for-direct-exoplanet-obse.html">Read approved summary <span class="arrow">→</span></a>
+        </a>
+        
+        <a class="card" href="research-transverse-orbital-angular-momentum-of-twisted-spatiotemporal-optical-vortex-ran.html" style="display:block;">
+          <div class="badge-row" style="margin-bottom:0.7rem;"><span class="badge green">Peer-reviewed article</span><span class="badge green">Approved</span></div>
+          <h3>Transverse orbital angular momentum of twisted spatiotemporal optical vortex random beams</h3>
+          <p>In this study, we investigate the transverse orbital angular momentum properties of twisted spatiotemporal optical vortex beams which are partially coherent sources simultaneously carrying a twist phase and a vortex…</p>
+          <a class="card-link" href="research-transverse-orbital-angular-momentum-of-twisted-spatiotemporal-optical-vortex-ran.html">Read approved summary <span class="arrow">→</span></a>
+        </a>
+        </div>
   </div>
 </section>
 
@@ -347,13 +400,13 @@
     <div class="section-head center">
       <span class="eyebrow">Roadmap</span>
       <h2 class="section-title">Built in phases</h2>
-      <p class="section-subtitle">Phases 1–3 are live in this prototype. Phase 4 adds the AI tutor, accounts, personalization, and automated lesson updates.</p>
+      <p class="section-subtitle">Phases 1–4 are live in this prototype. Phase 4 adds the retrieval tutor, browser-local profiles and dashboard, personalization, and automated research-to-lesson links.</p>
     </div>
     <div class="grid four">
       <div class="card"><span class="badge blue">Phase 1</span><h3 class="mt-2">Learn & explore</h3><p>Learning hub, encyclopedia, scientists, research portal, search, applications, and a static knowledge-map preview.</p></div>
       <div class="card"><span class="badge cyan">Phase 2</span><h3 class="mt-2">Interact</h3><p>Interactive simulations, learning paths, quizzes, and the full knowledge graph.</p></div>
       <div class="card"><span class="badge violet">Phase 3 · live</span><h3 class="mt-2">Pipeline & review</h3><p>Scheduled arXiv/OpenAlex ingestion, verification, deduplication, daily digests, and an approval-gated review queue.</p></div>
-      <div class="card"><span class="badge amber">Phase 4 · next</span><h3 class="mt-2">Assist & scale</h3><p>AI tutor with retrieval, accounts, personalization, and automated updates to existing lessons.</p></div>
+      <div class="card"><span class="badge amber">Phase 4 · live</span><h3 class="mt-2">Assist & scale</h3><p>Retrieval tutor with cited excerpts, browser-local profiles and a personal dashboard, personalization, and automated research-to-lesson links.</p></div>
     </div>
   </div>
 </section>
@@ -376,7 +429,7 @@
           <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
           <span class="logo-sub">Quantum</span>
         </a>
-        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–3 pipeline prototype.</p>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–4 prototype with a retrieval tutor and browser-local dashboard.</p>
         <p class="text-small" style="margin-top:1rem;">
           enqodex@gmail.com<br>
           +91 98993 64743<br>
@@ -389,6 +442,7 @@
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
         <a href="assessments.html">Assessments</a>
+        <a href="tutor.html">AI tutor</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -397,7 +451,7 @@
         <a href="scientists.html">Scientists</a>
         <a href="research.html">Research</a>
         <a href="research-digest.html">Daily digest</a>
-        <a href="research-review.html">Review queue</a>
+        <a href="dashboard.html">My dashboard</a>
         <a href="applications.html">Applications</a>
       </div>
       <div class="footer-col">
@@ -410,7 +464,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
-      <span class="status"><span class="dot"></span> Local prototype · Phase 1–3 pipeline</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–4</span>
     </div>
     <div class="footer-bottom">
       <span>Educational content is not a substitute for professional advice or experimental validation.</span>
@@ -419,6 +473,6 @@
   </div>
 </footer>
 
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=20261218b" defer></script>
 </body>
 </html>

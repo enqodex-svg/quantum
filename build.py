@@ -5,17 +5,20 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from content_core import LESSONS, TERMS
 from content_people import SCIENTISTS, RESEARCH
 from content_phase2 import SIMULATIONS, QUIZZES, PATHS, MAP_NODES, MAP_EDGES
+from content_phase4 import TUTOR_SUGGESTIONS, PROFILE_LEVELS, PHASE4_FEATURES, TUTOR_DISCLAIMER
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-SITE_URL = "http://localhost:8123"
+SITE_URL = "https://enqodex-svg.github.io/quantum"
 SITE_NAME = "Enqodex Quantum"
 YEAR = 2026
 DATA_DIR = ROOT / "data"
@@ -75,6 +78,7 @@ def header(active: str = "") -> str:
         ("encyclopedia.html", "Encyclopedia", "encyclopedia"),
         ("scientists.html", "Scientists", "scientists"),
         ("research.html", "Research", "research"),
+        ("tutor.html", "Tutor", "tutor"),
         ("research-digest.html", "Phase 3", "phase3"),
         ("simulations.html", "Simulations", "simulations"),
         ("quizzes.html", "Quizzes", "quizzes"),
@@ -97,6 +101,9 @@ def header(active: str = "") -> str:
     </a>
     <nav class="main-nav" aria-label="Main navigation">{nav}</nav>
     <div class="header-actions">
+      <a class="icon-btn" href="dashboard.html" aria-label="My dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -120,7 +127,7 @@ def footer() -> str:
           <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
           <span class="logo-sub">Quantum</span>
         </a>
-        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–3 pipeline prototype.</p>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–4 prototype with a retrieval tutor and browser-local dashboard.</p>
         <p class="text-small" style="margin-top:1rem;">
           enqodex@gmail.com<br>
           +91 98993 64743<br>
@@ -133,6 +140,7 @@ def footer() -> str:
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
         <a href="assessments.html">Assessments</a>
+        <a href="tutor.html">AI tutor</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -141,7 +149,7 @@ def footer() -> str:
         <a href="scientists.html">Scientists</a>
         <a href="research.html">Research</a>
         <a href="research-digest.html">Daily digest</a>
-        <a href="research-review.html">Review queue</a>
+        <a href="dashboard.html">My dashboard</a>
         <a href="applications.html">Applications</a>
       </div>
       <div class="footer-col">
@@ -154,7 +162,7 @@ def footer() -> str:
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>{YEAR}</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
-      <span class="status"><span class="dot"></span> Local prototype · Phase 1–3 pipeline</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–4</span>
     </div>
     <div class="footer-bottom">
       <span>Educational content is not a substitute for professional advice or experimental validation.</span>
@@ -186,7 +194,7 @@ def layout(
         schema["author"] = {"@type": "Organization", "name": "Enqodex Quantum"}
     if schema_type == "Person":
         schema["jobTitle"] = "Quantum physicist"
-    script_tags = scripts + f'<script src="assets/app.js" defer></script>'
+    script_tags = scripts + f'<script src="assets/app.js?v=20261218b" defer></script>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -202,7 +210,7 @@ def layout(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218b">
   {extra_head}
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -369,13 +377,55 @@ def home_page() -> str:
         <div class="badge-row">{badge("Editorial gate", "rose")}</div>
         <h3 class="mt-2">No auto-publish</h3>
         <p class="text-small">Pending items go to a review queue. Approval or rejection is a manual action with a note; only approved items can become public articles.</p>
-        {link_arrow("Review queue", "research-review.html")}
+        {link_arrow("Read the daily digest", "research-digest.html")}
       </div>
     </div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6M9 16h6M9 8h6"/><path d="m5 19-2-3 8-8 8 8-2 3H5Z"/></svg>
-      <div><strong>Latest run:</strong> {pending_count} item(s) waiting and {approved_count} approved pipeline item(s). <a href="research-digest.html">Read the daily digest</a> · <a href="research-review.html">Open the review queue</a>.</div>
+      <div><strong>Latest run:</strong> {pending_count} item(s) waiting and {approved_count} approved pipeline item(s). <a href="research-digest.html">Read the daily digest</a> · <a href="tutor.html">Ask the tutor</a>.</div>
     </div>
+  </div>
+</section>
+"""
+
+    latest_updates = sorted(APPROVED_ITEMS, key=lambda entry: str(entry.get("date", "")), reverse=True)[:3]
+    update_cards = ""
+    for item in latest_updates:
+        update_cards += f"""
+        <a class="card" href="research-{esc(item.get('slug', ''))}.html" style="display:block;">
+          <div class="badge-row" style="margin-bottom:0.7rem;">{pipeline_type_badge(item)}{badge("Approved", "green")}</div>
+          <h3>{esc(item.get('title', ''))}</h3>
+          <p>{esc(clip(item.get('beginner_summary', ''), 220))}</p>
+          {link_arrow("Read approved summary", f"research-{esc(item.get('slug', ''))}.html")}
+        </a>
+        """
+    if not update_cards:
+        update_cards = '<div class="card"><h3>No approved research yet</h3><p class="text-small">Approved pipeline items will appear here as they are published.</p></div>'
+
+    phase4_section = f"""
+<section class="section" style="background:linear-gradient(180deg, rgba(20,44,92,0.72), rgba(7,18,43,0.72));">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Phase 4 · live</span>
+      <h2 class="section-title">Assist and personalize the learning</h2>
+      <p class="section-subtitle">A retrieval tutor, a browser-local dashboard, and automated links from approved research back into the lessons. Accounts are local profiles, not server logins; the tutor does not invent answers.</p>
+    </div>
+    <div class="grid four">
+      <div class="card"><div class="badge-row">{badge("Tutor", "cyan")}</div><h3 class="mt-2">Ask and cite</h3><p class="text-small">Ask a question and get the closest indexed explanation from lessons, terms, scientists, simulations, quizzes, and approved research. Each answer links to its source.</p>{link_arrow("Open the tutor", "tutor.html")}</div>
+      <div class="card"><div class="badge-row">{badge("Dashboard", "violet")}</div><h3 class="mt-2">Track locally</h3><p class="text-small">Save a display name and level, mark lessons complete, save quiz/assessment attempts, bookmark pages, and export a JSON backup. No server account or password.</p>{link_arrow("Open dashboard", "dashboard.html")}</div>
+      <div class="card"><div class="badge-row">{badge("Automation", "green")}</div><h3 class="mt-2">Research links</h3><p class="text-small">Approved pipeline items are matched to lesson topics and surfaced as research updates. Lesson prose is not rewritten automatically.</p>{link_arrow("Research portal", "research.html")}</div>
+      <div class="card"><div class="badge-row">{badge("Privacy", "rose")}</div><h3 class="mt-2">Your data stays put</h3><p class="text-small">Profiles, progress, activity, and bookmarks live in this browser's localStorage. They are not sent to a server and are not available on another device.</p>{link_arrow("Privacy details", "privacy.html")}</div>
+    </div>
+    <div class="callout" style="margin-top:1.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <div><strong>Prototype boundaries:</strong> the tutor is retrieval-only; local profiles are not authenticated accounts; automated research linking surfaces approved items but does not auto-edit lesson text. Production accounts would need an identity provider, server-side storage, and a privacy review.</div>
+    </div>
+    <div class="section-head" style="margin-top:2rem;">
+      <span class="eyebrow">Latest approved research</span>
+      <h2 class="section-title">Fresh from the editorial gate</h2>
+      <p class="section-subtitle">The newest approved pipeline items, linked to their full public pages.</p>
+    </div>
+    <div class="grid three">{update_cards}</div>
   </div>
 </section>
 """
@@ -394,12 +444,13 @@ def home_page() -> str:
         </div>
         <div class="hero-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>Phase 1–3 prototype. The research pipeline prepares items for review; nothing is published without approval. Interactive simulations are educational models, not experimental predictions.</span>
+          <span>Phase 1–4 prototype. The retrieval tutor answers from indexed content; the research pipeline prepares items for review; nothing is published without approval. Interactive simulations are educational models, not experimental predictions. <a href="tutor.html" style="color:#a9c7ff;">Ask the tutor →</a></span>
         </div>
         <div class="hero-stats">
           <div><span class="stat-strong">6</span><span class="stat-label">Core lessons</span></div>
           <div><span class="stat-strong">10</span><span class="stat-label">Encyclopedia terms</span></div>
           <div><span class="stat-strong">9</span><span class="stat-label">Physicists</span></div>
+          <div><span class="stat-strong">{len(APPROVED_ITEMS)}</span><span class="stat-label">Approved pipeline items</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -459,6 +510,8 @@ def home_page() -> str:
 
 {phase3_section}
 
+{phase4_section}
+
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -514,13 +567,13 @@ def home_page() -> str:
     <div class="section-head center">
       <span class="eyebrow">Roadmap</span>
       <h2 class="section-title">Built in phases</h2>
-      <p class="section-subtitle">Phases 1–3 are live in this prototype. Phase 4 adds the AI tutor, accounts, personalization, and automated lesson updates.</p>
+      <p class="section-subtitle">Phases 1–4 are live in this prototype. Phase 4 adds the retrieval tutor, browser-local profiles and dashboard, personalization, and automated research-to-lesson links.</p>
     </div>
     <div class="grid four">
       <div class="card"><span class="badge blue">Phase 1</span><h3 class="mt-2">Learn & explore</h3><p>Learning hub, encyclopedia, scientists, research portal, search, applications, and a static knowledge-map preview.</p></div>
       <div class="card"><span class="badge cyan">Phase 2</span><h3 class="mt-2">Interact</h3><p>Interactive simulations, learning paths, quizzes, and the full knowledge graph.</p></div>
       <div class="card"><span class="badge violet">Phase 3 · live</span><h3 class="mt-2">Pipeline & review</h3><p>Scheduled arXiv/OpenAlex ingestion, verification, deduplication, daily digests, and an approval-gated review queue.</p></div>
-      <div class="card"><span class="badge amber">Phase 4 · next</span><h3 class="mt-2">Assist & scale</h3><p>AI tutor with retrieval, accounts, personalization, and automated updates to existing lessons.</p></div>
+      <div class="card"><span class="badge amber">Phase 4 · live</span><h3 class="mt-2">Assist & scale</h3><p>Retrieval tutor with cited excerpts, browser-local profiles and a personal dashboard, personalization, and automated research-to-lesson links.</p></div>
     </div>
   </div>
 </section>
@@ -591,6 +644,7 @@ def learn_page() -> str:
       {badge("3 learning paths", "blue")}
       {badge(str(len(QUIZZES)) + " self-check quizzes", "cyan")}
       {badge(str(len(SIMULATIONS)) + " interactive simulations", "violet")}
+      {badge("Phase 4 · tutor + dashboard", "green")}
     </div>
   </div>
 </section>
@@ -638,6 +692,36 @@ def learn_page() -> str:
     <div class="grid three">{quiz_cards}</div>
   </div>
 </section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Phase 4 · assist</span>
+      <h2 class="section-title">Ask, track, and continue</h2>
+      <p class="section-subtitle">Use the retrieval tutor for cited explanations, save a local profile to track your progress, and let approved research link back to the lessons that use it.</p>
+    </div>
+    <div class="grid three">
+      <a class="card" href="tutor.html" style="display:block;">
+        <div class="icon-badge cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 11h8M8 15h5"/></svg></div>
+        <h3>Ask the quantum tutor</h3>
+        <p>Retrieval-based answers with cited excerpts and source links. No LLM endpoint required; no invented answers.</p>
+        {link_arrow("Ask a question", "tutor.html")}
+      </a>
+      <a class="card" href="dashboard.html" style="display:block;">
+        <div class="icon-badge violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h3>My dashboard</h3>
+        <p>Track completed lessons, saved quiz/assessment attempts, bookmarks, recommendations, and JSON backups in this browser.</p>
+        {link_arrow("Open dashboard", "dashboard.html")}
+      </a>
+      <a class="card" href="research.html" style="display:block;">
+        <div class="icon-badge green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Research updates</h3>
+        <p>Approved pipeline items are matched to lesson topics and surfaced as research updates. Lesson prose is not auto-edited.</p>
+        {link_arrow("Browse research", "research.html")}
+      </a>
+    </div>
+  </div>
+</section>
 """
 
 
@@ -679,6 +763,39 @@ def lesson_page(lesson: dict) -> str:
         </div>
         """
 
+    updates = research_updates_for(lesson.get("topics", []), 3)
+    if updates:
+        update_cards = ""
+        for item in updates:
+            slug = str(item.get("slug", ""))
+            update_cards += (
+                f'<a class="card" href="research-{esc(slug)}.html" style="display:block;">'
+                f'<div class="badge-row" style="margin-bottom:0.5rem;">{pipeline_type_badge(item)}{badge("Approved", "green")}</div>'
+                f'<h3 class="mt-0">{esc(item.get("title", ""))}</h3>'
+                f'<p class="text-small">{esc(clip(item.get("beginner_summary", ""), 220))}</p>'
+                f'{link_arrow("Read approved summary", f"research-{esc(slug)}.html")}'
+                f'</a>'
+            )
+        research_update_block = f"""
+        <div class="card mt-3">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Research update", "violet")}{badge("Auto-linked", "blue")}</div>
+          <h3 class="mt-0">Related approved research</h3>
+          <p class="text-small">These approved pipeline items match this lesson's topic or a related research area. They are linked for further reading; the lesson text was not automatically rewritten.</p>
+          <div class="grid two">{update_cards}</div>
+        </div>
+        """
+    else:
+        research_update_block = '<div class="card mt-3"><div class="badge-row" style="margin-bottom:0.6rem;">' + badge("Research update", "violet") + '</div><h3 class="mt-0">No approved research link yet</h3><p class="text-small">No approved pipeline item currently shares a topic with this lesson. New approved items will be linked automatically when they match.</p></div>'
+    ask_url = "tutor.html?q=" + quote(lesson["title"] + " " + " ".join(lesson.get("topics", [])))
+    ask_card = f"""
+        <div class="card mt-3">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Phase 4 · tutor", "cyan")}</div>
+          <h3 class="mt-0">Have a question about this lesson?</h3>
+          <p class="text-small">Ask the retrieval tutor for a cited explanation, then open the full lesson or a linked source.</p>
+          {link_arrow("Ask the tutor", ask_url)}
+        </div>
+        """
+
     return layout(
         lesson["title"],
         lesson["short"],
@@ -698,6 +815,7 @@ def lesson_page(lesson: dict) -> str:
     <div class="badge-row">{badge("Educational model", "amber")}{badge("Human-reviewed prototype", "green")}</div>
     <div class="progress-row">
       <button class="btn btn-secondary btn-sm" type="button" data-lesson-complete="{esc(lesson['slug'])}" aria-pressed="false">Mark lesson complete</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-bookmark="{esc(lesson['title'])}" aria-pressed="false">Bookmark lesson</button>
       <span class="text-small">Progress is saved in this browser.</span>
     </div>
   </div>
@@ -716,7 +834,9 @@ def lesson_page(lesson: dict) -> str:
         <h2 style="margin-top:1.2rem;">Phase 3</h2>
         <a href="research.html"><span class="dot" style="background:var(--violet);"></span> Research pipeline</a>
         <a href="research-digest.html"><span class="dot" style="background:var(--amber);"></span> Daily digest</a>
-        <a href="research-review.html"><span class="dot" style="background:var(--rose);"></span> Review queue</a>
+        <h2 style="margin-top:1.2rem;">Phase 4</h2>
+        <a href="tutor.html"><span class="dot" style="background:var(--cyan);"></span> Ask the tutor</a>
+        <a href="dashboard.html"><span class="dot" style="background:var(--green);"></span> My dashboard</a>
       </aside>
       <div class="learn-content">
         <article class="prose">
@@ -733,6 +853,8 @@ def lesson_page(lesson: dict) -> str:
           <div class="quiz">{check}</div>
         </article>
         {sim_block}
+        {ask_card}
+        {research_update_block}
         <div class="lesson-nav">
           <a class="btn btn-secondary" href="{f'learn-{prev_obj["slug"]}.html' if prev_obj else 'learn.html'}">← Previous</a>
           <a class="btn btn-primary" href="{f'learn-{next_obj["slug"]}.html' if next_obj else 'simulations.html'}">Next lesson →</a>
@@ -752,7 +874,7 @@ def lesson_page(lesson: dict) -> str:
             "educationalLevel": lesson["level"],
             "teaches": lesson["topics"],
         }, ensure_ascii=False) + "</script>",
-        scripts='<script src="assets/progress.js" defer></script>',
+        scripts='<script src="assets/progress.js?v=20261218b" defer></script>',
     )
 
 
@@ -822,6 +944,15 @@ def term_page(term: dict) -> str:
           <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Use it", "blue")}</div>
           <h3 class="mt-0">How to use this entry</h3>
           <p class="text-small">Start with the definition, then read the detailed explanation and equations. Use the visual and examples to connect the idea to concrete phenomena.</p>
+        </div>
+        <div class="card mt-3">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Phase 4", "cyan")}</div>
+          <h3 class="mt-0">Ask and track</h3>
+          <p class="text-small">Ask the retrieval tutor about this term, or open your local dashboard to track lessons, attempts, and bookmarks.</p>
+          <div class="data-actions">
+            <a class="btn btn-secondary btn-sm" href="tutor.html?q={esc(term['term'])}">Ask the tutor</a>
+            <a class="btn btn-ghost btn-sm" href="dashboard.html">Dashboard</a>
+          </div>
         </div>
         <div class="card mt-3">
           <button class="btn btn-secondary btn-sm" type="button" data-bookmark="{esc(term['term'])}" aria-pressed="false">Bookmark</button>
@@ -968,6 +1099,365 @@ def clip(value: str, limit: int) -> str:
     return value if len(value) <= limit else value[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
+def strip_html(value: Any) -> str:
+    text = re.sub(r"<[^>]+>", " ", str(value))
+    return html.unescape(re.sub(r"\s+", " ", text)).strip()
+
+
+def tutor_entries() -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+
+    def add(title: str, url: str, kind: str, level: str, topics: list[str], text: str) -> None:
+        entries.append({
+            "title": str(title),
+            "url": str(url),
+            "type": str(kind),
+            "level": str(level or "Intermediate"),
+            "topics": [str(topic) for topic in topics],
+            "text": strip_html(text)[:2600],
+        })
+
+    for lesson in LESSONS:
+        add(
+            lesson["title"],
+            f"learn-{lesson['slug']}.html",
+            "Lesson",
+            lesson.get("level", "Intermediate"),
+            lesson.get("topics", []),
+            lesson.get("short", "") + " " + " ".join(lesson.get("topics", [])) + " " + strip_html(lesson.get("plain", "")),
+        )
+    for term in TERMS:
+        add(
+            term["term"],
+            f"term-{term['slug']}.html",
+            "Term",
+            "Intermediate",
+            [term["term"]],
+            term.get("definition", "") + " " + term.get("detail", "") + " " + " ".join(term.get("examples", [])) + " " + " ".join(term.get("applications", [])),
+        )
+    for scientist in SCIENTISTS:
+        add(
+            scientist["name"],
+            f"scientist-{scientist['slug']}.html",
+            "Scientist",
+            "Intermediate",
+            [scientist.get("field", "")],
+            scientist.get("lead", "") + " " + scientist.get("field", ""),
+        )
+    for paper in RESEARCH:
+        add(
+            paper["title"],
+            f"research-{paper['slug']}.html",
+            "Research seed",
+            paper.get("level", "Intermediate"),
+            [paper.get("type", "Research")],
+            paper.get("short", "") + " " + paper.get("beginner", "") + " " + paper.get("why", ""),
+        )
+    for item in APPROVED_ITEMS:
+        add(
+            item.get("title", "Pipeline item"),
+            f"research-{item.get('slug', 'item')}.html",
+            "Approved pipeline item",
+            item.get("level", "Intermediate"),
+            item.get("topics", []),
+            item.get("title", "") + " " + " ".join(item.get("topics", [])) + " " + item.get("beginner_summary", "") + " " + item.get("why_it_matters", ""),
+        )
+    for sim in SIMULATIONS:
+        add(
+            sim["title"],
+            f"sim-{sim['slug']}.html",
+            "Simulation",
+            sim.get("level", "Intermediate"),
+            [sim.get("formula", "")],
+            sim.get("short", "") + " " + sim.get("formula", "") + " " + sim.get("note", ""),
+        )
+    for quiz in QUIZZES:
+        prompts = " ".join(
+            str(question.get("prompt", "")) + " " + " ".join(question.get("options", [])) + " " + str(question.get("explanation", ""))
+            for question in quiz.get("questions", [])
+        )
+        add(
+            quiz["title"],
+            f"quiz-{quiz['slug']}.html",
+            "Quiz",
+            quiz.get("level", "Intermediate"),
+            [quiz.get("level", "")],
+            quiz.get("short", "") + " " + prompts,
+        )
+        add(
+            quiz["title"] + " — Assessment",
+            f"assessment-{quiz['slug']}.html",
+            "Assessment",
+            quiz.get("level", "Intermediate"),
+            [quiz.get("level", "")],
+            quiz.get("short", "") + " Formal assessment with review and a 70% pass mark. " + prompts,
+        )
+    return entries
+
+
+BROAD_TOPIC_MAP = {
+    "qubits": {"quantum information", "quantum computing"},
+    "qubit": {"quantum information", "quantum computing"},
+    "measurement": {"foundations", "quantum information"},
+    "probability": {"foundations"},
+    "wave": {"quantum optics", "foundations"},
+    "wave mechanics": {"quantum optics", "foundations"},
+    "wave packets": {"quantum optics", "foundations"},
+    "particle": {"quantum optics", "foundations"},
+    "uncertainty": {"foundations"},
+    "tunneling": {"quantum optics", "foundations"},
+    "barriers": {"quantum optics", "foundations"},
+    "applications": {"foundations"},
+    "decoherence": {"foundations"},
+    "interpretations": {"foundations"},
+    "gates": {"quantum computing", "quantum information"},
+    "quantum information": {"quantum information"},
+    "quantum computing": {"quantum computing"},
+    "quantum optics": {"quantum optics"},
+    "foundations": {"foundations"},
+}
+
+
+def research_updates_for(topics: list[str], limit: int = 3) -> list[dict[str, Any]]:
+    wanted = {str(topic).lower() for topic in topics if topic}
+    broad: set[str] = set()
+    for topic in list(wanted):
+        broad.update(BROAD_TOPIC_MAP.get(topic, set()))
+    wanted.update(broad)
+    matched = []
+    for item in sorted(APPROVED_ITEMS, key=lambda entry: str(entry.get("date", "")), reverse=True):
+        item_topics = {str(topic).lower() for topic in item.get("topics", [])}
+        if wanted & item_topics:
+            matched.append(item)
+        if len(matched) >= limit:
+            break
+    return matched
+
+
+def tutor_page() -> str:
+    items = tutor_entries()
+    suggestion_buttons = "".join(
+        f'<button type="button" data-tutor-query="{esc(question)}">{esc(question)}</button>'
+        for question in TUTOR_SUGGESTIONS
+    )
+    return layout(
+        "Ask the Quantum Tutor",
+        "A retrieval-based quantum physics tutor that returns cited excerpts from lessons, terms, scientists, simulations, quizzes, and approved research.",
+        f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Tutor</span></div>
+    <span class="eyebrow">Phase 4 · assistant</span>
+    <h1>Ask the quantum tutor</h1>
+    <p class="lead">Ask a question and the tutor returns the closest indexed explanations, with links to the full source. It is a retrieval prototype, not an LLM: it does not invent answers and it does not replace a teacher.</p>
+    <div class="page-hero-meta">
+      {badge(str(len(items)) + " indexed entries", "green")}
+      {badge("Retrieval, not generation", "cyan")}
+      {badge("No LLM endpoint required", "blue")}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="tutor-layout">
+      <div class="tutor-panel card">
+        <div class="tutor-head">
+          <div>
+            <span class="eyebrow">Ask</span>
+            <h2>Quantum tutor</h2>
+          </div>
+          <div class="badge-row">{badge("Local retrieval", "green")}{badge("Cited excerpts", "cyan")}</div>
+        </div>
+        <form class="tutor-form" id="tutor-form">
+          <label for="tutor-input">Question about quantum physics</label>
+          <textarea id="tutor-input" class="tutor-input" rows="4" placeholder="e.g. What is quantum superposition?" autocomplete="off"></textarea>
+          <div class="tutor-suggestions" aria-label="Suggested questions">{suggestion_buttons}</div>
+          <div><button class="btn btn-primary" type="submit">Ask tutor <span class="arrow">→</span></button></div>
+        </form>
+        <div id="tutor-log" class="tutor-log" aria-live="polite">
+          <div class="tutor-empty">Ask a question to see the closest indexed explanations. Try “superposition”, “entanglement”, “qubit”, or “Bell”.</div>
+        </div>
+      </div>
+      <aside class="tutor-aside">
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("How it works", "cyan")}</div>
+          <h3 class="mt-0">Retrieved, not guessed</h3>
+          <p class="text-small">The tutor matches your question against titles, topics, and short texts from the site's lessons, encyclopedia entries, scientists, simulations, quizzes, and approved research items. It shows the best excerpts and links to the source.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Limits", "amber")}</div>
+          <h3 class="mt-0">What it can't do</h3>
+          <p class="text-small">{esc(TUTOR_DISCLAIMER)} It cannot solve a problem for you, verify a new claim, or replace lab work. If it has no match, it says so instead of inventing an answer.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Suggested", "green")}</div>
+          <h3 class="mt-0">Good first questions</h3>
+          <ul class="text-small" style="margin-left:1rem;color:var(--muted);">
+            <li>What is the difference between a wave and a particle?</li>
+            <li>Why does the double-slit pattern build up one dot at a time?</li>
+            <li>What is entanglement, and why is it not signalling?</li>
+            <li>How does a qubit differ from a bit?</li>
+          </ul>
+          <p class="text-small" style="margin-top:0.8rem;">{esc(TUTOR_DISCLAIMER)}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+""",
+        active="tutor",
+        scripts='<script>window.__TUTOR__ = ' + json.dumps({"items": items}, ensure_ascii=False) + ';</script><script src="assets/phase4.js?v=20261218b" defer></script>',
+    )
+
+
+def dashboard_page() -> str:
+    dashboard_data = {
+        "lessons": [
+            {
+                "slug": lesson["slug"],
+                "title": lesson["title"],
+                "level": lesson.get("level", "Intermediate"),
+                "url": f"learn-{lesson['slug']}.html",
+                "topics": lesson.get("topics", []),
+            }
+            for lesson in LESSONS
+        ],
+        "quizzes": [
+            {
+                "slug": quiz["slug"],
+                "title": quiz["title"],
+                "level": quiz.get("level", "Intermediate"),
+                "url": f"quiz-{quiz['slug']}.html",
+            }
+            for quiz in QUIZZES
+        ],
+        "paths": [{"slug": path["slug"], "title": path["title"], "url": "paths.html"} for path in PATHS],
+    }
+    return layout(
+        "My Dashboard",
+        "A browser-local dashboard for Enqodex Quantum: profile, lesson progress, quiz and assessment history, bookmarks, recommendations, and backups.",
+        f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>My dashboard</span></div>
+    <span class="eyebrow">Phase 4 · personal</span>
+    <h1>My dashboard</h1>
+    <p class="lead">Track your learning in this browser: a local profile, completed lessons, saved quiz and assessment attempts, bookmarks, and a recommended next step. There is no server login or cross-device sync.</p>
+    <div class="page-hero-meta">
+      {badge("Browser-local", "green")}
+      {badge("No server account", "blue")}
+      {badge("Export / import backup", "cyan")}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="dashboard-layout">
+      <div class="dashboard-main">
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.7rem;">{badge("Profile", "violet")}{badge("Stored locally", "green")}</div>
+          <div id="dashboard-identity"></div>
+          <form id="profile-form" class="profile-form" style="margin-top:1rem;">
+            <div class="field">
+              <label for="profile-name">Display name</label>
+              <input id="profile-name" name="name" type="text" minlength="2" maxlength="60" placeholder="How should the dashboard address you?" autocomplete="nickname">
+            </div>
+            <div class="field">
+              <label for="profile-level">Level</label>
+              <select id="profile-level" name="level">
+                {''.join(f'<option value="{esc(level)}">{esc(level)}</option>' for level in PROFILE_LEVELS)}
+              </select>
+            </div>
+            <div><button class="btn btn-primary btn-sm" type="submit">Save local profile</button></div>
+          </form>
+          <p id="profile-status" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="dashboard-stats" class="dashboard-stats" aria-live="polite"></div>
+
+        <div class="card dashboard-section">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Recommended next", "cyan")}</div>
+          <h2 class="mt-0">Keep moving</h2>
+          <div id="dashboard-next"></div>
+        </div>
+
+        <div class="card dashboard-section">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Activity", "blue")}</div>
+          <h2 class="mt-0">Recent attempts</h2>
+          <div id="dashboard-activity" class="activity-list"></div>
+        </div>
+
+        <div class="card dashboard-section">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Lessons", "green")}</div>
+          <h2 class="mt-0">Completed lessons</h2>
+          <div id="dashboard-lessons" class="compact-list"></div>
+        </div>
+
+        <div class="card dashboard-section">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Bookmarks", "violet")}</div>
+          <h2 class="mt-0">Bookmarks</h2>
+          <div id="dashboard-bookmarks" class="compact-list"></div>
+        </div>
+
+        <div class="card dashboard-section">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Assessments", "amber")}</div>
+          <h2 class="mt-0">Assessment results</h2>
+          <div id="dashboard-assessments" class="activity-list"></div>
+        </div>
+
+        <div class="card dashboard-section">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Backup", "cyan")}</div>
+          <h2 class="mt-0">Backup and reset</h2>
+          <p class="text-small">Download a JSON backup of your profile, progress, activity, and bookmarks. Import a backup to restore it in this browser. Reset actions are local and cannot be undone.</p>
+          <div class="data-actions">
+            <button class="btn btn-secondary btn-sm" type="button" data-export>Download backup</button>
+            <label class="btn btn-secondary btn-sm" for="import-file" style="display:inline-flex;align-items:center;">Import backup</label>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+            <button class="btn btn-ghost btn-sm" type="button" data-reset-profile>Remove profile</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-reset-activity>Clear activity</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-reset-all>Clear all data</button>
+          </div>
+          <p id="data-status" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <aside class="dashboard-aside">
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Privacy", "amber")}</div>
+          <h3 class="mt-0">What stays in this browser</h3>
+          <p class="text-small">Your profile, progress, quiz/assessment attempts, and bookmarks are stored in <code>localStorage</code> on this device. They are not sent to a server, and they are not available on another device or browser. Clear them at any time with the controls above or your browser's site data settings.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Accounts", "blue")}</div>
+          <h3 class="mt-0">Local profile, not a login</h3>
+          <p class="text-small">This is a display-name preference, not an authenticated account. There is no password, identity verification, or server-side session. For a multi-user production site, use a proper identity provider and server-side storage.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Levels", "green")}</div>
+          <h3 class="mt-0">Choosing a level</h3>
+          <p class="text-small"><strong>Foundational:</strong> start with plain-language lessons and self-check quizzes. <strong>Intermediate:</strong> use equations, examples, and assessments. <strong>Advanced:</strong> go into technical explanations, research summaries, and simulations. The level is a preference; it does not lock content.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row" style="margin-bottom:0.6rem;">{badge("Phase 4", "cyan")}</div>
+          <h3 class="mt-0">What's new</h3>
+          <ul class="text-small" style="margin-left:1rem;color:var(--muted);">
+            {"".join(f"<li><strong>{esc(title)}</strong> — {esc(text)}</li>" for title, text in PHASE4_FEATURES)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<noscript><div class="container"><div class="callout warn">This dashboard uses JavaScript for local storage. Enable JavaScript to save and view your learning data.</div></div></noscript>
+""",
+        active="dashboard",
+        scripts='<script>window.__DASHBOARD_DATA__ = ' + json.dumps(dashboard_data, ensure_ascii=False) + ';</script><script src="assets/phase4.js?v=20261218b" defer></script>',
+    )
+
+
 def pipeline_type_badge(item: dict) -> str:
     if item.get("peer_reviewed"):
         return badge("Peer-reviewed article", "green")
@@ -1112,7 +1602,7 @@ def research_page() -> str:
     <div style="margin-top:1.5rem;">{approved_cards or '<div class="card"><h3>No approved pipeline items yet</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span>, then review the queue with <span class="mono">python3 review.py list</span>. Approved items will appear here.</p></div>'}</div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6M9 16h6M9 8h6"/><path d="m5 19-2-3 8-8 8 8-2 3H5Z"/></svg>
-      <div><strong>Today:</strong> {pending_count} item(s) waiting in the review queue and {approved_count} approved pipeline item(s). <a href="research-review.html">Open the review queue</a> · <a href="research-digest.html">Read the daily digest</a>.</div>
+      <div><strong>Today:</strong> {pending_count} item(s) waiting in the internal review queue and {approved_count} approved pipeline item(s) published. <a href="research-digest.html">Read the daily digest</a> · <a href="tutor.html">Ask about a paper</a>.</div>
     </div>
   </div>
 </section>
@@ -1126,7 +1616,7 @@ def research_page() -> str:
         <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Research</span></div>
         <span class="eyebrow">Research portal</span>
         <h1>Latest quantum research & discoveries</h1>
-        <p class="lead">A research hub for discoveries, papers, and developments. The Phase 3 pipeline monitors arXiv and OpenAlex, verifies metadata, deduplicates, classifies, and prepares summaries. Every item stays pending review until a human approves it.</p>
+        <p class="lead">A research hub for discoveries, papers, and developments. The Phase 3 pipeline monitors arXiv and OpenAlex, verifies metadata, deduplicates, classifies, and prepares summaries. Approved items become public research; pending items remain in the internal review queue.</p>
         <div class="page-hero-meta">
           {badge("6 seed papers", "green")}
           {badge(f"{approved_count} approved pipeline item{'s' if approved_count != 1 else ''}", "violet" if approved_count else "amber")}
@@ -1139,7 +1629,7 @@ def research_page() -> str:
       <div class="container">
         <div class="callout warn" style="margin-bottom:1.8rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <div><strong>Editorial gate:</strong> the six seed entries are real, peer-reviewed prototype content. Pipeline items are not published here until they are approved. Preprints and unverified claims are labeled, never presented as peer-reviewed findings.</div>
+          <div><strong>Editorial gate:</strong> the six seed entries are real, peer-reviewed prototype content. Approved pipeline items are published with their review metadata; pending items remain in the internal queue and are not linked from this public page. Preprints and unverified claims are labeled, never presented as peer-reviewed findings.</div>
         </div>
         <div class="research-grid">{cards}</div>
       </div>
@@ -1254,29 +1744,36 @@ def research_digest_page() -> str:
     cards = ""
     for item in items:
         approved = item.get("status") == "approved"
-        url = f"research-{esc(item['slug'])}.html" if approved else "research-review.html"
-        status_badge = badge("Approved", "green") if approved else badge("Pending review", "amber")
-        action = "Read approved summary" if approved else "Open review item"
+        url = f"research-{esc(item['slug'])}.html" if approved else "#"
+        status_badge = badge("Approved", "green") if approved else badge("Pending — not published", "amber")
+        action = "Read approved summary" if approved else "Not published"
+        if approved:
+            card_open = f'<a class="research-card" href="{url}">'
+            card_close = "</a>"
+        else:
+            card_open = '<div class="research-card">'
+            card_close = "</div>"
+        action_html = link_arrow(action, url) if approved else '<span class="text-small">Not published</span>'
         cards += f"""
-        <a class="research-card" href="{url}">
+        {card_open}
           <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{status_badge}{badge(esc(item.get("summary_method", "extractive_fallback")), "blue")}</div>
           <div class="date">{esc(item.get('date', ''))} · {esc(item.get('source', ''))} · {esc(item.get('venue', ''))}</div>
           <h3>{esc(item.get('title', ''))}</h3>
           <p>{esc(clip(item.get('beginner_summary', ''), 360))}</p>
-          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{link_arrow(action, url)}</div>
-        </a>
+          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{action_html}</div>
+        {card_close}
         """
     if not cards:
         cards = '<div class="card"><h3>No new items in the latest run</h3><p class="text-small">Run <span class="mono">python3 research_pipeline.py</span> to fetch new quantum-physics work. The review queue retains pending items until they are approved or rejected.</p></div>'
-    review_cta = '<a class="btn btn-secondary" href="research-review.html">Open editorial review queue →</a>' if pending_count else '<a class="btn btn-primary" href="research.html">Back to research →</a>'
+    review_cta = '<a class="btn btn-primary" href="research.html">Back to research →</a>'
     review_note = (
-        '<strong>Review required:</strong> this digest contains items awaiting editorial review. It is not a publication. '
+        '<strong>Review required:</strong> this digest contains items awaiting editorial review. They are not published. '
         if pending_count
         else '<strong>Published digest:</strong> every item in this latest run has been approved through the editorial review workflow. Preprints remain labeled as preprints.'
     )
     return layout(
         "Daily Research Digest",
-        "A daily digest of quantum-physics items prepared by the Phase 3 pipeline, with editorial review and approval status.",
+        "A daily digest of Phase 3 pipeline items with source, verification, summary-method, and editorial approval status; approved items are public, while pending items stay internal.",
         f"""
 <section class="page-hero">
   <div class="container">
@@ -1298,7 +1795,7 @@ def research_digest_page() -> str:
   <div class="container">
     <div class="callout warn" style="margin-bottom:1.8rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <div>{review_note} {('Open the <a href="research-review.html">editorial review queue</a> to approve or reject each item.' if pending_count else '')}</div>
+      <div>{review_note} {('Pending items are not linked from this public digest.' if pending_count else '')}</div>
     </div>
     <div class="research-grid">{cards}</div>
     <div style="margin-top:1.5rem;">{review_cta}</div>
@@ -1675,6 +2172,7 @@ def quiz_page(q: dict) -> str:
       <div class="quiz-score">
         <div>Score: <strong data-score>0/{len(q["questions"])}</strong></div>
         <div class="quiz-actions">
+          <button class="btn btn-primary btn-sm" type="button" data-quiz-save>Save result</button>
           <button class="btn btn-secondary btn-sm" type="button" data-quiz-reset>Reset quiz</button>
           <a class="btn btn-primary btn-sm" href="assessment-{q['slug']}.html">Formal assessment</a>
           <a class="btn btn-primary btn-sm" href="learn-{q.get('lesson', q['slug'])}.html">Related lesson</a>
@@ -1686,7 +2184,7 @@ def quiz_page(q: dict) -> str:
 """,
         active="quizzes",
         extra_head="<script>window.QUIZ_DATA = " + data + ";</script>",
-        scripts='<script src="assets/quizzes.js" defer></script>',
+        scripts='<script src="assets/tracker.js?v=20261218b" defer></script><script src="assets/quizzes.js?v=20261218b" defer></script>',
     )
 
 
@@ -1780,7 +2278,7 @@ def assessment_page(q: dict) -> str:
 """,
         active="assessments",
         extra_head="<script>window.QUIZ_DATA = " + data + ";</script>",
-        scripts='<script src="assets/assessments.js" defer></script>',
+        scripts='<script src="assets/tracker.js?v=20261218b" defer></script><script src="assets/assessments.js?v=20261218b" defer></script>',
     )
 
 
@@ -1832,7 +2330,7 @@ def paths_page() -> str:
 </section>
 """,
         active="learn",
-        scripts='<script src="assets/progress.js" defer></script>',
+        scripts='<script src="assets/progress.js?v=20261218b" defer></script>',
     )
 
 
@@ -1937,10 +2435,11 @@ def about_page() -> str:
 <ul>
   <li>Phase 1: learning hub, core lessons, encyclopedia, scientist profiles, research seed portal, search, applications, and static pages.</li>
   <li>Phase 2: interactive simulations, learning paths, quizzes, and an interactive knowledge-map preview.</li>
-  <li>Phase 3–4 (planned): automated research ingestion, editorial workflow, daily digests, accounts/bookmarks sync, and an AI tutor with retrieval and local-model support.</li>
+  <li>Phase 3: arXiv/OpenAlex pipeline, verification, deduplication, daily digest, editorial review queue, and approval-gated public research.</li>
+  <li>Phase 4: retrieval tutor with cited excerpts, browser-local profile/dashboard, lesson progress and quiz/assessment history, bookmarks, backups, and automated research-to-lesson links.</li>
 </ul>
 <h2>Scope and limitations</h2>
-<p>This is a static prototype. It is not a substitute for professional advice, experimental validation, or a complete textbook. Simulations are idealized models. Research seed entries are real papers, but the live feed and AI pipeline are not yet active.</p>
+<p>This is a static prototype. It is not a substitute for professional advice, experimental validation, or a complete textbook. Simulations are idealized models. Research seed entries are real papers; the pipeline is active but requires human approval before publication. The tutor is retrieval-only and does not use an LLM; local profiles are not authenticated accounts and do not sync between devices.</p>
 <h2>Contact</h2>
 <p>Email <a href="mailto:enqodex@gmail.com">enqodex@gmail.com</a> or visit the <a href="contact.html">contact</a> page.</p>
 """,
@@ -1990,9 +2489,11 @@ def privacy_page() -> str:
         """
 <p>This is a static prototype. It does not include server-side analytics, advertising, or account accounts.</p>
 <h2>Local storage</h2>
-<p>The bookmark buttons use your browser’s <code>localStorage</code> so you can save pages on your own device. The data stays in your browser and is not sent to a server in this prototype. You can clear it through your browser settings.</p>
+<p>Bookmark buttons, the optional local dashboard profile, lesson completion, quiz/assessment attempts, and the dashboard's backup data use your browser's <code>localStorage</code> so they stay on your own device. The data is not sent to a server in this prototype. You can clear it through your browser settings or the dashboard's reset controls.</p>
+<h2>AI tutor and queries</h2>
+<p>The tutor runs in your browser and searches content already included in the page. Questions are not sent to a server or language model. The site loads optional fonts from Google Fonts; that service may process request metadata according to its own privacy policy.</p>
 <h2>No cookies or tracking</h2>
-<p>The prototype does not set cookies or use third-party tracking scripts. External fonts are loaded from Google Fonts; that service may process request metadata according to its own privacy policy.</p>
+<p>The prototype does not set cookies or use third-party tracking scripts. It does use Google Fonts for typography; see the AI tutor section for that request.</p>
 <h2>Your information</h2>
 <p>Do not submit sensitive personal information through a prototype contact email unless you intend to share it. A production site would need a privacy notice, data-retention policy, and a lawful basis for any data collection.</p>
 <h2>Contact</h2>
@@ -2008,7 +2509,7 @@ def terms_page() -> str:
         """
 <p><strong>Educational use.</strong> The content on this site is provided for educational and informational purposes. It is not a substitute for professional advice, experimental validation, or a complete textbook.</p>
 <h2>Accuracy and updates</h2>
-<p>The prototype is a work in progress. Scientific explanations and simulations are simplified models. Research seed entries are real, peer-reviewed papers; the automated research feed and AI pipeline are not yet active. Errors may exist; report corrections through the contact page.</p>
+<p>The prototype is a work in progress. Scientific explanations and simulations are simplified models. Research seed entries are real, peer-reviewed papers; the Phase 3 pipeline is active but requires human approval before publication. The Phase 4 tutor is retrieval-only and does not use an LLM. Local dashboard profiles are browser-local preferences, not authenticated accounts. Errors may exist; report corrections through the contact page.</p>
 <h2>Intellectual property</h2>
 <p>Original educational text and site code in this prototype are provided for demonstration and learning. Research citations remain the property of their respective authors and publishers. Do not treat third-party material as license-free without checking its terms.</p>
 <h2>Limitations</h2>
@@ -2093,9 +2594,10 @@ def build_search_index() -> None:
         ("Learning paths", "paths.html", "Learning", "Beginner, intermediate, and advanced paths.", "paths, beginner, intermediate, advanced"),
         ("Encyclopedia", "encyclopedia.html", "Encyclopedia", "A–Z quantum terms.", "encyclopedia, terms, A-Z"),
         ("Scientists", "scientists.html", "Scientists", "Profiles of influential physicists.", "scientists, physicists, history"),
-        ("Research", "research.html", "Research", "Curated peer-reviewed seed papers, a Phase 3 pipeline, and an editorial review gate.", "research, papers, peer-reviewed, pipeline"),
-        ("Daily digest", "research-digest.html", "Digest", "Latest pipeline items pending editorial review.", "research, digest, pipeline, review"),
-        ("Editorial review queue", "research-review.html", "Review", "Internal queue for approving or rejecting pipeline items.", "research, review, editorial, approval"),
+        ("Research", "research.html", "Research", "Curated peer-reviewed seed papers, approved pipeline items, and the Phase 3 editorial gate.", "research, papers, peer-reviewed, pipeline"),
+        ("Daily digest", "research-digest.html", "Digest", "Latest pipeline items with approval status; approved items are public.", "research, digest, pipeline, approval"),
+        ("AI tutor", "tutor.html", "Assistant", "Retrieval tutor with cited excerpts from lessons, terms, scientists, simulations, quizzes, and approved research.", "tutor, ai, ask, question, retrieval"),
+        ("My dashboard", "dashboard.html", "Personal", "Browser-local profile, lesson progress, quiz/assessment history, bookmarks, recommendations, and backups.", "dashboard, profile, progress, bookmarks, local"),
         ("Simulations", "simulations.html", "Simulations", "Interactive quantum simulations.", "simulations, interactive, models"),
         ("Quizzes", "quizzes.html", "Quizzes", "Self-check quizzes.", "quizzes, quiz, self-check"),
         ("Assessments", "assessments.html", "Assessments", "Formal self-assessments with review and a 70% pass mark.", "assessments, assessment, self-assessment, pass mark"),
@@ -2169,6 +2671,8 @@ def build() -> None:
         write_page(f"research-{item['slug']}.html", research_pipeline_page(item))
     write_page("research-digest.html", research_digest_page())
     write_page("research-review.html", research_review_page())
+    write_page("tutor.html", tutor_page())
+    write_page("dashboard.html", dashboard_page())
     write_page("knowledge-map.html", knowledge_map_page())
     write_page("simulations.html", simulations_page())
     for sim in SIMULATIONS:
@@ -2191,7 +2695,7 @@ def build() -> None:
     build_search_index()
 
     urls = ["index.html", "learn.html", "encyclopedia.html", "scientists.html", "research.html",
-            "research-digest.html",
+            "research-digest.html", "tutor.html", "dashboard.html",
             "simulations.html", "quizzes.html", "assessments.html", "knowledge-map.html", "paths.html", "applications.html",
             "search.html", "about.html", "contact.html", "privacy.html", "terms.html"]
     for lesson in LESSONS:
@@ -2216,7 +2720,7 @@ def build() -> None:
     sitemap += "</urlset>\n"
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nSitemap: " + SITE_URL + "/sitemap.xml\n",
+        "User-agent: *\nAllow: /\nDisallow: /research-review.html\nSitemap: " + SITE_URL + "/sitemap.xml\n",
         encoding="utf-8",
     )
 

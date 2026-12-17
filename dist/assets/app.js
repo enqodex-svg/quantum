@@ -41,10 +41,18 @@
       } catch (error) {
         bookmarks = [];
       }
-      var ids = bookmarks.map(function (item) { return item.url || item.title; });
+      bookmarks = bookmarks.filter(Boolean).map(function (item) {
+        return typeof item === "string" ? { title: item, url: item } : item;
+      });
+
+      function isActive() {
+        return bookmarks.some(function (item) {
+          return item.title === title || item.url === window.location.pathname;
+        });
+      }
 
       function sync() {
-        var active = ids.indexOf(title) !== -1;
+        var active = isActive();
         button.setAttribute("aria-pressed", active ? "true" : "false");
         button.innerHTML = active
           ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg> Bookmarked'
@@ -52,18 +60,18 @@
       }
 
       button.addEventListener("click", function () {
-        var index = ids.indexOf(title);
-        if (index === -1) {
-          bookmarks.push({ title: title, url: window.location.pathname });
+        if (isActive()) {
+          bookmarks = bookmarks.filter(function (item) {
+            return !(item.title === title || item.url === window.location.pathname);
+          });
         } else {
-          bookmarks.splice(index, 1);
+          bookmarks.push({ title: title, url: window.location.pathname });
         }
         try {
           localStorage.setItem(key, JSON.stringify(bookmarks));
         } catch (error) {
           // Storage can be unavailable; the bookmark still works for this click.
         }
-        ids = bookmarks.map(function (item) { return item.url || item.title; });
         sync();
       });
 

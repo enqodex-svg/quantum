@@ -291,6 +291,17 @@ p {
     display: none;
 }
 
+@media (min-width: 1280px) and (max-width: 1439px) {
+    .main-nav {
+        gap: 0.12rem;
+    }
+
+    .main-nav a {
+        padding: 0.55rem 0.48rem;
+        font-size: 0.82rem;
+    }
+}
+
 @media (min-width: 901px) and (max-width: 1279px) {
     .main-nav {
         display: none;
@@ -2758,5 +2769,440 @@ p {
 @media (max-width: 900px) {
     .sim-shell {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Phase 4 — retrieval tutor and local dashboard */
+.tutor-layout,
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.75fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.tutor-panel,
+.dashboard-main,
+.tutor-aside,
+.dashboard-aside {
+    min-width: 0;
+}
+
+.tutor-panel {
+    padding: 1.25rem;
+}
+
+.tutor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.tutor-head h2 {
+    margin: 0.15rem 0 0;
+    font-size: 1.35rem;
+}
+
+.tutor-form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.tutor-form label {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.tutor-input {
+    width: 100%;
+    min-height: 112px;
+    resize: vertical;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    background: rgba(4, 11, 30, 0.72);
+    color: var(--text);
+    padding: 0.9rem 1rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+.tutor-input:focus,
+.profile-form input:focus,
+.profile-form select:focus {
+    outline: 2px solid rgba(79, 140, 255, 0.75);
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+
+.tutor-form .btn {
+    justify-self: start;
+}
+
+.tutor-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.tutor-suggestions button {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(120, 170, 255, 0.04);
+    color: var(--muted);
+    padding: 0.42rem 0.7rem;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.tutor-suggestions button:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: rgba(120, 170, 255, 0.09);
+}
+
+.tutor-log {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    max-height: 460px;
+    overflow: auto;
+}
+
+.tutor-turn {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.tutor-q,
+.tutor-a {
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+}
+
+.tutor-q {
+    justify-self: start;
+    max-width: 92%;
+    background: rgba(79, 140, 255, 0.13);
+    border: 1px solid rgba(79, 140, 255, 0.24);
+    color: #dce8ff;
+}
+
+.tutor-a {
+    background: rgba(10, 24, 54, 0.72);
+    border: 1px solid var(--border);
+}
+
+.tutor-a > strong {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--text);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tutor-answer {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.tutor-answer h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.tutor-answer h3 a {
+    color: var(--text);
+}
+
+.tutor-answer p {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.tutor-answer .badge-row {
+    margin-top: 0.15rem;
+}
+
+.tutor-fallback {
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.07);
+    padding: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.tutor-fallback strong {
+    color: #ffe6a3;
+}
+
+.tutor-empty {
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 1.4rem;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.tutor-aside .card,
+.dashboard-aside .card {
+    margin-bottom: 1rem;
+}
+
+.dashboard-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.dashboard-avatar {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(79, 140, 255, 0.35), rgba(34, 211, 238, 0.18));
+    border: 1px solid rgba(120, 170, 255, 0.3);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 750;
+    flex: 0 0 auto;
+}
+
+.dashboard-identity h2 {
+    margin: 0.1rem 0 0.15rem;
+    font-size: 1.5rem;
+}
+
+.dashboard-identity p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.25rem;
+}
+
+.stat-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(10, 24, 54, 0.68);
+    padding: 1rem;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 1.65rem;
+    line-height: 1.1;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.dashboard-section h2,
+.dashboard-section h3 {
+    margin: 0 0 0.6rem;
+}
+
+.dashboard-section {
+    margin-top: 1.25rem;
+}
+
+.dashboard-section:first-of-type {
+    margin-top: 0;
+}
+
+.activity-list,
+.compact-list {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(10, 24, 54, 0.55);
+}
+
+.activity-item div {
+    min-width: 0;
+}
+
+.activity-item strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.activity-item p {
+    color: var(--muted-2);
+    font-size: 0.78rem;
+    margin: 0.15rem 0 0;
+}
+
+.activity-item .btn {
+    flex: 0 0 auto;
+}
+
+.compact-list {
+    gap: 0.45rem;
+}
+
+.compact-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(130, 175, 255, 0.09);
+}
+
+.compact-list a:hover {
+    color: var(--text);
+}
+
+.compact-list a span:last-child {
+    color: var(--muted-2);
+    font-size: 0.76rem;
+    white-space: nowrap;
+}
+
+.empty-state {
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 1rem;
+    color: var(--muted-2);
+    font-size: 0.86rem;
+}
+
+.profile-form {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.field label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    background: rgba(4, 11, 30, 0.72);
+    color: var(--text);
+    padding: 0.65rem 0.8rem;
+    font-size: 0.92rem;
+}
+
+.data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.data-actions .btn {
+    min-height: 40px;
+    font-size: 0.82rem;
+}
+
+.form-status {
+    min-height: 1.4rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.form-status.is-ok {
+    color: #9ff7df;
+}
+
+.form-status.is-warn {
+    color: #ffe6a3;
+}
+
+@media (max-width: 1080px) {
+    .tutor-layout,
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tutor-aside,
+    .dashboard-aside {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .tutor-aside .card,
+    .dashboard-aside .card {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 720px) {
+    .tutor-panel,
+    .dashboard-main {
+        padding: 1rem;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tutor-aside,
+    .dashboard-aside {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-item {
+        flex-direction: column;
+    }
+
+    .activity-item .btn {
+        width: 100%;
+    }
+
+    .tutor-q {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tutor-suggestions button,
+    .compact-list a,
+    .activity-item {
+        transition: none;
     }
 }

@@ -13,6 +13,17 @@
       var inputs = Array.prototype.slice.call(container.querySelectorAll('input[type="radio"]'));
       var scoreEl = container.querySelector("[data-score]");
       var reset = container.querySelector("[data-quiz-reset]");
+      var save = container.querySelector("[data-quiz-save]");
+
+      function currentScore() {
+        var score = 0;
+        quiz.questions.forEach(function (question, index) {
+          var selected = container.querySelector('input[name="q' + index + '"]:checked');
+          if (!selected) return;
+          if (parseInt(selected.value, 10) === question.answer) score += 1;
+        });
+        return score;
+      }
 
       function update() {
         var score = 0;
@@ -32,6 +43,7 @@
           feedback.style.color = correct ? "#9ff7df" : "#ffe6a3";
         });
         if (scoreEl) scoreEl.textContent = score + "/" + quiz.questions.length;
+        return score;
       }
 
       inputs.forEach(function (input) {
@@ -40,6 +52,36 @@
       if (reset) reset.addEventListener("click", function () {
         inputs.forEach(function (input) { input.checked = false; });
         update();
+        if (save) {
+          save.disabled = false;
+          save.textContent = "Save result";
+        }
+      });
+      if (save) save.addEventListener("click", function () {
+        var missing = [];
+        quiz.questions.forEach(function (question, index) {
+          if (!container.querySelector('input[name="q' + index + '"]:checked')) missing.push(index + 1);
+        });
+        if (missing.length) {
+          if (scoreEl) scoreEl.textContent = "Answer all questions before saving. Missing: " + missing.join(", ") + ".";
+          save.textContent = "Answer all first";
+          return;
+        }
+        var score = update();
+        var percent = Math.round((score / quiz.questions.length) * 100);
+        if (window.EnqodexTracker) {
+          window.EnqodexTracker.record("quiz", {
+            id: quiz.slug,
+            title: quiz.title,
+            score: score,
+            total: quiz.questions.length,
+            percent: percent,
+            level: quiz.level,
+            url: window.location.pathname
+          });
+        }
+        save.textContent = "Result saved";
+        save.disabled = true;
       });
       update();
     });

@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218b">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Double-Slit Experiment", "description": "One particle at a time can still build an interference pattern — and which-path information changes it.", "educationalLevel": "Beginner–Intermediate", "teaches": ["Wave–particle duality", "Interference", "Measurement"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Double-Slit Experiment", "description": "One particle at a time can still build an interference pattern — and which-path information changes it.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Double-Slit Experiment", "description": "One particle at a time can still build an interference pattern — and which-path information changes it.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "https://enqodex-svg.github.io/quantum"}}</script>
 </head>
 <body>
   
@@ -34,8 +34,11 @@
       <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
       <span class="logo-sub">Quantum</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=active>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=active>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="tutor.html" class=>Tutor</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
     <div class="header-actions">
+      <a class="icon-btn" href="dashboard.html" aria-label="My dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -63,6 +66,7 @@
     <div class="badge-row"><span class="badge amber">Educational model</span><span class="badge green">Human-reviewed prototype</span></div>
     <div class="progress-row">
       <button class="btn btn-secondary btn-sm" type="button" data-lesson-complete="double-slit" aria-pressed="false">Mark lesson complete</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-bookmark="The Double-Slit Experiment" aria-pressed="false">Bookmark lesson</button>
       <span class="text-small">Progress is saved in this browser.</span>
     </div>
   </div>
@@ -81,7 +85,9 @@
         <h2 style="margin-top:1.2rem;">Phase 3</h2>
         <a href="research.html"><span class="dot" style="background:var(--violet);"></span> Research pipeline</a>
         <a href="research-digest.html"><span class="dot" style="background:var(--amber);"></span> Daily digest</a>
-        <a href="research-review.html"><span class="dot" style="background:var(--rose);"></span> Review queue</a>
+        <h2 style="margin-top:1.2rem;">Phase 4</h2>
+        <a href="tutor.html"><span class="dot" style="background:var(--cyan);"></span> Ask the tutor</a>
+        <a href="dashboard.html"><span class="dot" style="background:var(--green);"></span> My dashboard</a>
       </aside>
       <div class="learn-content">
         <article class="prose">
@@ -138,6 +144,22 @@
           <a class="card-link" href="sim-doubleslit.html">Open simulation <span class="arrow">→</span></a>
         </div>
         
+        
+        <div class="card mt-3">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge cyan">Phase 4 · tutor</span></div>
+          <h3 class="mt-0">Have a question about this lesson?</h3>
+          <p class="text-small">Ask the retrieval tutor for a cited explanation, then open the full lesson or a linked source.</p>
+          <a class="card-link" href="tutor.html?q=The%20Double-Slit%20Experiment%20Wave%E2%80%93particle%20duality%20Interference%20Measurement">Ask the tutor <span class="arrow">→</span></a>
+        </div>
+        
+        
+        <div class="card mt-3">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge violet">Research update</span><span class="badge blue">Auto-linked</span></div>
+          <h3 class="mt-0">Related approved research</h3>
+          <p class="text-small">These approved pipeline items match this lesson's topic or a related research area. They are linked for further reading; the lesson text was not automatically rewritten.</p>
+          <div class="grid two"><a class="card" href="research-quantum-entanglement-and-contextuality-with-two-different-complexifications-of-e.html" style="display:block;"><div class="badge-row" style="margin-bottom:0.5rem;"><span class="badge green">Peer-reviewed article</span><span class="badge green">Approved</span></div><h3 class="mt-0">Quantum Entanglement and Contextuality with Two Different Complexifications of $E_8$ Root System</h3><p class="text-small">The Witting configuration with 40 complex rays was suggested as a possible reformulation of the Penrose model with two spin-3/2 systems based on the geometry of a dodecahedron and used for the analysis of nonlocality…</p><a class="card-link" href="research-quantum-entanglement-and-contextuality-with-two-different-complexifications-of-e.html">Read approved summary <span class="arrow">→</span></a></a><a class="card" href="research-electric-field-control-of-anisotropic-spin-traffic-between-spin-filtering-and-ma.html" style="display:block;"><div class="badge-row" style="margin-bottom:0.5rem;"><span class="badge green">Peer-reviewed article</span><span class="badge green">Approved</span></div><h3 class="mt-0">Electric field control of anisotropic spin traffic between spin-filtering and magnon-scattering in a layered antiferromagnet</h3><p class="text-small">Layered A-type antiferromagnetic (AFM) semiconductors offer a unique platform for spintronic devices by combining robust magnetism with gate-tunable semiconducting properties. We present a dual-gate field-effect…</p><a class="card-link" href="research-electric-field-control-of-anisotropic-spin-traffic-between-spin-filtering-and-ma.html">Read approved summary <span class="arrow">→</span></a></a><a class="card" href="research-the-structural-unity-of-physics-why-physical-theories-share-one-foundation-from-.html" style="display:block;"><div class="badge-row" style="margin-bottom:0.5rem;"><span class="badge green">Peer-reviewed article</span><span class="badge green">Approved</span></div><h3 class="mt-0">The Structural Unity of Physics - Why Physical Theories Share One Foundation - From Determinacy to Cosmic Expansion</h3><p class="text-small">This work shows that the eight physical theories, from quantum mechanics to cosmology, rest on one common foundation, the architecture of a determinate bearer given by La Profilée, and that on this foundation the…</p><a class="card-link" href="research-the-structural-unity-of-physics-why-physical-theories-share-one-foundation-from-.html">Read approved summary <span class="arrow">→</span></a></a></div>
+        </div>
+        
         <div class="lesson-nav">
           <a class="btn btn-secondary" href="learn-superposition.html">← Previous</a>
           <a class="btn btn-primary" href="learn-uncertainty.html">Next lesson →</a>
@@ -165,7 +187,7 @@
           <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
           <span class="logo-sub">Quantum</span>
         </a>
-        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–3 pipeline prototype.</p>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–4 prototype with a retrieval tutor and browser-local dashboard.</p>
         <p class="text-small" style="margin-top:1rem;">
           enqodex@gmail.com<br>
           +91 98993 64743<br>
@@ -178,6 +200,7 @@
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
         <a href="assessments.html">Assessments</a>
+        <a href="tutor.html">AI tutor</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -186,7 +209,7 @@
         <a href="scientists.html">Scientists</a>
         <a href="research.html">Research</a>
         <a href="research-digest.html">Daily digest</a>
-        <a href="research-review.html">Review queue</a>
+        <a href="dashboard.html">My dashboard</a>
         <a href="applications.html">Applications</a>
       </div>
       <div class="footer-col">
@@ -199,7 +222,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
-      <span class="status"><span class="dot"></span> Local prototype · Phase 1–3 pipeline</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–4</span>
     </div>
     <div class="footer-bottom">
       <span>Educational content is not a substitute for professional advice or experimental validation.</span>
@@ -208,6 +231,6 @@
   </div>
 </footer>
 
-  <script src="assets/progress.js" defer></script><script src="assets/app.js" defer></script>
+  <script src="assets/progress.js?v=20261218b" defer></script><script src="assets/app.js?v=20261218b" defer></script>
 </body>
 </html>

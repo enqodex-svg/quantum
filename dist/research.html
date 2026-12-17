@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218b">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Latest Quantum Research & Discoveries", "description": "A curated research portal with peer-reviewed seed papers, a Phase 3 pipeline, verified source metadata, and an editorial review gate.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Latest Quantum Research & Discoveries", "description": "A curated research portal with peer-reviewed seed papers, a Phase 3 pipeline, verified source metadata, and an editorial review gate.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "https://enqodex-svg.github.io/quantum"}}</script>
 </head>
 <body>
   
@@ -34,8 +34,11 @@
       <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
       <span class="logo-sub">Quantum</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=active>Research</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=active>Research</a><a href="tutor.html" class=>Tutor</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
     <div class="header-actions">
+      <a class="icon-btn" href="dashboard.html" aria-label="My dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -53,7 +56,7 @@
         <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Research</span></div>
         <span class="eyebrow">Research portal</span>
         <h1>Latest quantum research & discoveries</h1>
-        <p class="lead">A research hub for discoveries, papers, and developments. The Phase 3 pipeline monitors arXiv and OpenAlex, verifies metadata, deduplicates, classifies, and prepares summaries. Every item stays pending review until a human approves it.</p>
+        <p class="lead">A research hub for discoveries, papers, and developments. The Phase 3 pipeline monitors arXiv and OpenAlex, verifies metadata, deduplicates, classifies, and prepares summaries. Approved items become public research; pending items remain in the internal review queue.</p>
         <div class="page-hero-meta">
           <span class="badge green">6 seed papers</span>
           <span class="badge violet">40 approved pipeline items</span>
@@ -66,7 +69,7 @@
       <div class="container">
         <div class="callout warn" style="margin-bottom:1.8rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <div><strong>Editorial gate:</strong> the six seed entries are real, peer-reviewed prototype content. Pipeline items are not published here until they are approved. Preprints and unverified claims are labeled, never presented as peer-reviewed findings.</div>
+          <div><strong>Editorial gate:</strong> the six seed entries are real, peer-reviewed prototype content. Approved pipeline items are published with their review metadata; pending items remain in the internal queue and are not linked from this public page. Preprints and unverified claims are labeled, never presented as peer-reviewed findings.</div>
         </div>
         <div class="research-grid">
         <a class="research-card" href="research-chhs-1969.html">
@@ -461,7 +464,7 @@
         </div>
     <div class="callout" style="margin-top:1.5rem;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6M9 16h6M9 8h6"/><path d="m5 19-2-3 8-8 8 8-2 3H5Z"/></svg>
-      <div><strong>Today:</strong> 0 item(s) waiting in the review queue and 40 approved pipeline item(s). <a href="research-review.html">Open the review queue</a> · <a href="research-digest.html">Read the daily digest</a>.</div>
+      <div><strong>Today:</strong> 0 item(s) waiting in the internal review queue and 40 approved pipeline item(s) published. <a href="research-digest.html">Read the daily digest</a> · <a href="tutor.html">Ask about a paper</a>.</div>
     </div>
   </div>
 </section>
@@ -500,7 +503,7 @@
           <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
           <span class="logo-sub">Quantum</span>
         </a>
-        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–3 pipeline prototype.</p>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–4 prototype with a retrieval tutor and browser-local dashboard.</p>
         <p class="text-small" style="margin-top:1rem;">
           enqodex@gmail.com<br>
           +91 98993 64743<br>
@@ -513,6 +516,7 @@
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
         <a href="assessments.html">Assessments</a>
+        <a href="tutor.html">AI tutor</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -521,7 +525,7 @@
         <a href="scientists.html">Scientists</a>
         <a href="research.html">Research</a>
         <a href="research-digest.html">Daily digest</a>
-        <a href="research-review.html">Review queue</a>
+        <a href="dashboard.html">My dashboard</a>
         <a href="applications.html">Applications</a>
       </div>
       <div class="footer-col">
@@ -534,7 +538,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
-      <span class="status"><span class="dot"></span> Local prototype · Phase 1–3 pipeline</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–4</span>
     </div>
     <div class="footer-bottom">
       <span>Educational content is not a substitute for professional advice or experimental validation.</span>
@@ -543,6 +547,6 @@
   </div>
 </footer>
 
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=20261218b" defer></script>
 </body>
 </html>

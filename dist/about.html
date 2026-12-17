@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218b">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "About Enqodex Quantum", "description": "About Enqodex Quantum: an interactive physics learning and research platform, its editorial approach, and its phased roadmap.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "http://localhost:8123"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "About Enqodex Quantum", "description": "About Enqodex Quantum: an interactive physics learning and research platform, its editorial approach, and its phased roadmap.", "isPartOf": {"@type": "WebSite", "name": "Enqodex Quantum", "url": "https://enqodex-svg.github.io/quantum"}}</script>
 </head>
 <body>
   
@@ -34,8 +34,11 @@
       <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
       <span class="logo-sub">Quantum</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="learn.html" class=>Learn</a><a href="encyclopedia.html" class=>Encyclopedia</a><a href="scientists.html" class=>Scientists</a><a href="research.html" class=>Research</a><a href="tutor.html" class=>Tutor</a><a href="research-digest.html" class=>Phase 3</a><a href="simulations.html" class=>Simulations</a><a href="quizzes.html" class=>Quizzes</a><a href="assessments.html" class=>Assessments</a><a href="knowledge-map.html" class=>Map</a><a href="search.html" class=>Search</a></nav>
     <div class="header-actions">
+      <a class="icon-btn" href="dashboard.html" aria-label="My dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
       <a class="icon-btn" href="search.html" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -66,10 +69,11 @@
 <ul>
   <li>Phase 1: learning hub, core lessons, encyclopedia, scientist profiles, research seed portal, search, applications, and static pages.</li>
   <li>Phase 2: interactive simulations, learning paths, quizzes, and an interactive knowledge-map preview.</li>
-  <li>Phase 3–4 (planned): automated research ingestion, editorial workflow, daily digests, accounts/bookmarks sync, and an AI tutor with retrieval and local-model support.</li>
+  <li>Phase 3: arXiv/OpenAlex pipeline, verification, deduplication, daily digest, editorial review queue, and approval-gated public research.</li>
+  <li>Phase 4: retrieval tutor with cited excerpts, browser-local profile/dashboard, lesson progress and quiz/assessment history, bookmarks, backups, and automated research-to-lesson links.</li>
 </ul>
 <h2>Scope and limitations</h2>
-<p>This is a static prototype. It is not a substitute for professional advice, experimental validation, or a complete textbook. Simulations are idealized models. Research seed entries are real papers, but the live feed and AI pipeline are not yet active.</p>
+<p>This is a static prototype. It is not a substitute for professional advice, experimental validation, or a complete textbook. Simulations are idealized models. Research seed entries are real papers; the pipeline is active but requires human approval before publication. The tutor is retrieval-only and does not use an LLM; local profiles are not authenticated accounts and do not sync between devices.</p>
 <h2>Contact</h2>
 <p>Email <a href="mailto:enqodex@gmail.com">enqodex@gmail.com</a> or visit the <a href="contact.html">contact</a> page.</p>
 </div>
@@ -94,7 +98,7 @@
           <span class="logo-text"><span class="logo-enq">Enq</span><span class="logo-odex">odex</span></span>
           <span class="logo-sub">Quantum</span>
         </a>
-        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–3 pipeline prototype.</p>
+        <p>An interactive knowledge and research platform for learning, visualizing, and exploring quantum physics. Phase 1–4 prototype with a retrieval tutor and browser-local dashboard.</p>
         <p class="text-small" style="margin-top:1rem;">
           enqodex@gmail.com<br>
           +91 98993 64743<br>
@@ -107,6 +111,7 @@
         <a href="paths.html">Learning paths</a>
         <a href="quizzes.html">Quizzes</a>
         <a href="assessments.html">Assessments</a>
+        <a href="tutor.html">AI tutor</a>
         <a href="learn-superposition.html">Superposition</a>
       </div>
       <div class="footer-col">
@@ -115,7 +120,7 @@
         <a href="scientists.html">Scientists</a>
         <a href="research.html">Research</a>
         <a href="research-digest.html">Daily digest</a>
-        <a href="research-review.html">Review queue</a>
+        <a href="dashboard.html">My dashboard</a>
         <a href="applications.html">Applications</a>
       </div>
       <div class="footer-col">
@@ -128,7 +133,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Enqodex. All educational content is original and reviewed as a prototype.</span>
-      <span class="status"><span class="dot"></span> Local prototype · Phase 1–3 pipeline</span>
+      <span class="status"><span class="dot"></span> Local prototype · Phase 1–4</span>
     </div>
     <div class="footer-bottom">
       <span>Educational content is not a substitute for professional advice or experimental validation.</span>
@@ -137,6 +142,6 @@
   </div>
 </footer>
 
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=20261218b" defer></script>
 </body>
 </html>
