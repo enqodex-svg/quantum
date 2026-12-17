@@ -97,7 +97,7 @@ Outputs:
 - `data/research_digest.json` — the latest run, suitable for the public daily digest page (labeled “Not for publication”).
 - `data/research_approved.json` — approved items; build generates a public article page for each.
 
-The daily workflow `.github/workflows/research-pipeline.yml` runs the pipeline and build, then opens a PR. It never merges or deploys automatically. Merge the PR only after editorial review; merging to `main` triggers the normal Pages deployment.
+The daily workflow `.github/workflows/research-pipeline.yml` runs the pipeline and build, then pushes a branch and tries to open a PR. This repository's GitHub Actions permission does not allow Actions to create PRs, so the workflow warns and you create the PR manually from the pushed branch. It never merges or deploys automatically. Merge the PR only after editorial review; merging to `main` triggers the normal Pages deployment.
 
 Limitations: the current run uses extractive summaries unless an OpenAI-compatible LLM is configured; OpenAlex can return adjacent/non-quantum candidates that require rejection; the review queue is local/CLI-based, not a hosted web console; and the site remains static, so approvals must be committed through the normal workflow.
 
