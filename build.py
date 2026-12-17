@@ -75,7 +75,7 @@ def header(active: str = "") -> str:
         ("encyclopedia.html", "Encyclopedia", "encyclopedia"),
         ("scientists.html", "Scientists", "scientists"),
         ("research.html", "Research", "research"),
-        ("research-digest.html", "Digest", "digest"),
+        ("research-digest.html", "Phase 3", "phase3"),
         ("simulations.html", "Simulations", "simulations"),
         ("quizzes.html", "Quizzes", "quizzes"),
         ("assessments.html", "Assessments", "assessments"),
@@ -337,6 +337,49 @@ def home_page() -> str:
         </a>
         """
 
+    pending_count = len(QUEUE_DATA.get("items", []))
+    approved_count = len(APPROVED_ITEMS)
+    phase3_section = f"""
+<section class="section" style="background:linear-gradient(180deg, rgba(20,44,92,0.72), rgba(7,18,43,0.72));">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Phase 3 · live</span>
+      <h2 class="section-title">Research pipeline with an editorial gate</h2>
+      <p class="section-subtitle">The pipeline gathers recent arXiv and OpenAlex work, verifies metadata, removes duplicates, classifies topics, and prepares summaries. Nothing is published until a human approves it.</p>
+    </div>
+    <div class="page-hero-meta">
+      {badge(f"{pending_count} pending review", "amber" if pending_count else "blue")}
+      {badge(f"{approved_count} approved pipeline item{'s' if approved_count != 1 else ''}", "green" if approved_count else "amber")}
+      {badge("Human approval required", "rose")}
+    </div>
+    <div class="grid three">
+      <div class="card">
+        <div class="badge-row">{badge("Sources", "cyan")}</div>
+        <h3 class="mt-2">arXiv + OpenAlex</h3>
+        <p class="text-small">Recent quantum-physics preprints and journal candidates are fetched, checked, and kept with their source, date, DOI/URL, and type.</p>
+        {link_arrow("Open research", "research.html")}
+      </div>
+      <div class="card">
+        <div class="badge-row">{badge("Verification", "green")}</div>
+        <h3 class="mt-2">Verify and dedupe</h3>
+        <p class="text-small">Abstracts, source links, and DOIs are checked before review. Duplicate records are removed by DOI or normalized title; preprints stay labeled.</p>
+        {link_arrow("How it works", "research.html")}
+      </div>
+      <div class="card">
+        <div class="badge-row">{badge("Editorial gate", "rose")}</div>
+        <h3 class="mt-2">No auto-publish</h3>
+        <p class="text-small">Pending items go to a review queue. Approval or rejection is a manual action with a note; only approved items can become public articles.</p>
+        {link_arrow("Review queue", "research-review.html")}
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6M9 16h6M9 8h6"/><path d="m5 19-2-3 8-8 8 8-2 3H5Z"/></svg>
+      <div><strong>Latest run:</strong> {pending_count} item(s) waiting and {approved_count} approved pipeline item(s). <a href="research-digest.html">Read the daily digest</a> · <a href="research-review.html">Open the review queue</a>.</div>
+    </div>
+  </div>
+</section>
+"""
+
     return f"""
 <section class="hero">
   <div class="container">
@@ -351,7 +394,7 @@ def home_page() -> str:
         </div>
         <div class="hero-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>Phase 1–2 prototype. Interactive simulations are educational models, not experimental predictions.</span>
+          <span>Phase 1–3 prototype. The research pipeline prepares items for review; nothing is published without approval. Interactive simulations are educational models, not experimental predictions.</span>
         </div>
         <div class="hero-stats">
           <div><span class="stat-strong">6</span><span class="stat-label">Core lessons</span></div>
@@ -414,6 +457,8 @@ def home_page() -> str:
   </div>
 </section>
 
+{phase3_section}
+
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -430,7 +475,7 @@ def home_page() -> str:
     <div class="section-head">
       <span class="eyebrow">Research seed</span>
       <h2 class="section-title">Foundational papers, clearly labeled</h2>
-      <p class="section-subtitle">A curated set of real, peer-reviewed papers. The live research feed with AI-assisted summaries and editorial review is planned for Phase 3.</p>
+      <p class="section-subtitle">A curated set of real, peer-reviewed papers. The Phase 3 pipeline prepares live candidates with verification and editorial review; only approved items become public research.</p>
     </div>
     <div class="grid three">{research_cards}</div>
     <p class="text-small text-muted" style="margin-top:1rem;"><a href="research.html" style="color:#a9c7ff;">Browse the research portal →</a></p>
@@ -469,12 +514,13 @@ def home_page() -> str:
     <div class="section-head center">
       <span class="eyebrow">Roadmap</span>
       <h2 class="section-title">Built in phases</h2>
-      <p class="section-subtitle">Phase 1–2 is live in this prototype. Later phases add the automated research pipeline, AI tutor, accounts, and personalization.</p>
+      <p class="section-subtitle">Phases 1–3 are live in this prototype. Phase 4 adds the AI tutor, accounts, personalization, and automated lesson updates.</p>
     </div>
-    <div class="grid three">
+    <div class="grid four">
       <div class="card"><span class="badge blue">Phase 1</span><h3 class="mt-2">Learn & explore</h3><p>Learning hub, encyclopedia, scientists, research portal, search, applications, and a static knowledge-map preview.</p></div>
       <div class="card"><span class="badge cyan">Phase 2</span><h3 class="mt-2">Interact</h3><p>Interactive simulations, learning paths, quizzes, and the full knowledge graph.</p></div>
-      <div class="card"><span class="badge violet">Phase 3–4</span><h3 class="mt-2">Automate & assist</h3><p>Scheduled research ingestion, editorial workflow, daily digests, and a local-Qwen AI tutor with RAG.</p></div>
+      <div class="card"><span class="badge violet">Phase 3 · live</span><h3 class="mt-2">Pipeline & review</h3><p>Scheduled arXiv/OpenAlex ingestion, verification, deduplication, daily digests, and an approval-gated review queue.</p></div>
+      <div class="card"><span class="badge amber">Phase 4 · next</span><h3 class="mt-2">Assist & scale</h3><p>AI tutor with retrieval, accounts, personalization, and automated updates to existing lessons.</p></div>
     </div>
   </div>
 </section>
@@ -667,6 +713,10 @@ def lesson_page(lesson: dict) -> str:
         <a href="simulations.html"><span class="dot" style="background:var(--cyan);"></span> Simulations</a>
         <a href="paths.html"><span class="dot" style="background:var(--violet);"></span> Learning paths</a>
         <a href="quizzes.html"><span class="dot" style="background:var(--green);"></span> Quizzes</a>
+        <h2 style="margin-top:1.2rem;">Phase 3</h2>
+        <a href="research.html"><span class="dot" style="background:var(--violet);"></span> Research pipeline</a>
+        <a href="research-digest.html"><span class="dot" style="background:var(--amber);"></span> Daily digest</a>
+        <a href="research-review.html"><span class="dot" style="background:var(--rose);"></span> Review queue</a>
       </aside>
       <div class="learn-content">
         <article class="prose">
@@ -1243,7 +1293,7 @@ def research_digest_page() -> str:
   </div>
 </section>
 """,
-        active="research",
+        active="phase3",
     )
 
 
@@ -1296,7 +1346,7 @@ def research_review_page() -> str:
   </div>
 </section>
 """,
-        active="research",
+        active="phase3",
         extra_head='<meta name="robots" content="noindex">',
     )
 

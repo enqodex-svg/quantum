@@ -8,7 +8,7 @@ This build includes:
 
 - **Phase 1:** homepage, learning hub, 6 core lessons, 10 encyclopedia terms, 9 scientist profiles, 6 peer-reviewed research seed entries, universal search, applications, and static legal/about pages.
 - **Phase 2:** 8 interactive simulations, 3 learning paths, 6 self-check quizzes, 6 formal assessments with submit/review/70% pass mark, local lesson completion and path progress, and an interactive 14-node knowledge map with kind filters and an accessible list view.
-- **Phase 3:** an arXiv/OpenAlex research pipeline that fetches recent work, verifies metadata, deduplicates, classifies topics, prepares summaries, writes a daily digest and a review queue, and exposes an approval/rejection CLI. Pipeline output is never published automatically; only items approved through `review.py` can appear as public research.
+- **Phase 3:** an arXiv/OpenAlex research pipeline that fetches recent work, verifies metadata, deduplicates, classifies topics, prepares summaries, writes a daily digest and a review queue, and exposes an approval/rejection CLI. The front page, main navigation, and lesson sidebar surface the pipeline, digest, and review queue. Pipeline output is never published automatically; only items approved through `review.py` can appear as public research.
 
 The site is fully static. The build step generates HTML from Python content modules and copies assets into `dist/`.
 

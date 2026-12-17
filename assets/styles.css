@@ -291,6 +291,16 @@ p {
     display: none;
 }
 
+@media (min-width: 901px) and (max-width: 1279px) {
+    .main-nav {
+        display: none;
+    }
+
+    .menu-btn {
+        display: inline-grid;
+    }
+}
+
 /* Buttons */
 .btn {
     display: inline-flex;
