@@ -85,6 +85,43 @@
     return Array.isArray(bookmarks) ? bookmarks : [];
   }
 
+  function isPlainObject(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function safeUrl(value) {
+    if (typeof value !== "string") return null;
+    try {
+      var url = new URL(value, document.baseURI);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function validProfile(profile) {
+    return !profile || (isPlainObject(profile) && typeof profile.name === "string");
+  }
+
+  function validProgress(progress) {
+    if (!progress) return true;
+    if (!isPlainObject(progress)) return false;
+    if (!progress.lessons) return true;
+    return isPlainObject(progress.lessons);
+  }
+
+  function validActivity(activity) {
+    if (!activity) return true;
+    if (!Array.isArray(activity)) return false;
+    return activity.every(function (item) { return Boolean(item) && isPlainObject(item); });
+  }
+
+  function validBookmarks(bookmarks) {
+    if (!bookmarks) return true;
+    if (!Array.isArray(bookmarks)) return false;
+    return bookmarks.every(function (item) { return typeof item === "string" || isPlainObject(item); });
+  }
+
   function recordActivity(type, payload) {
     var activity = getActivity();
     activity.push(Object.assign({ type: type, date: new Date().toISOString() }, payload));
@@ -329,9 +366,10 @@
         var label = item.type === "quiz" ? "Quiz" : "Assessment";
         var tone = item.type === "quiz" ? "cyan" : "violet";
         var score = (item.score !== undefined && item.total !== undefined) ? (item.score + "/" + item.total + (item.percent !== undefined ? " · " + item.percent + "%" : "")) : "";
+        var url = safeUrl(item.url);
         return '' +
           '<div class="activity-item"><div><strong>' + esc(item.title || label) + '</strong><p>' + esc(label) + ' · ' + esc(score || "Attempt saved") + ' · ' + esc(dateText(item.date)) + '</p></div>' +
-          (item.url ? '<a class="btn btn-secondary btn-sm" href="' + esc(item.url) + '">Open</a>' : '') + '</div>';
+          (url ? '<a class="btn btn-secondary btn-sm" href="' + esc(url) + '">Open</a>' : '') + '</div>';
       }).join("");
     }
 
@@ -362,7 +400,7 @@
       }
       host.innerHTML = bookmarks.map(function (item) {
         var title = typeof item === "string" ? item : (item.title || "Bookmarked item");
-        var url = typeof item === "string" ? "index.html" : (item.url || "index.html");
+        var url = safeUrl(typeof item === "string" ? item : (item && item.url)) || "index.html";
         return '<a href="' + esc(url) + '"><span>' + esc(title) + '</span><span>Open</span></a>';
       }).join("");
     }
@@ -378,8 +416,9 @@
       }
       host.innerHTML = activity.map(function (item) {
         var state = item.passed ? '<span class="badge green">Passed</span>' : '<span class="badge amber">Not yet</span>';
+        var url = safeUrl(item.url);
         return '<div class="activity-item"><div><strong>' + esc(item.title || "Assessment") + '</strong><p>' + esc((item.score !== undefined && item.total !== undefined ? item.score + "/" + item.total + " · " : "") + (item.percent !== undefined ? item.percent + "%" : "") + " · " + esc(dateText(item.date))) + '</p></div>' +
-          '<div class="badge-row">' + state + (item.url ? ' <a class="btn btn-secondary btn-sm" href="' + esc(item.url) + '">Review</a>' : '') + '</div></div>';
+          '<div class="badge-row">' + state + (url ? ' <a class="btn btn-secondary btn-sm" href="' + esc(url) + '">Review</a>' : '') + '</div></div>';
       }).join("");
     }
 
@@ -445,6 +484,10 @@
     }
 
     var importInput = document.getElementById("import-file");
+    var importOpen = document.querySelector("[data-import-open]");
+    if (importOpen && importInput) {
+      importOpen.addEventListener("click", function () { importInput.click(); });
+    }
     if (importInput) {
       importInput.addEventListener("change", function () {
         var file = importInput.files && importInput.files[0];
@@ -453,7 +496,11 @@
         reader.onload = function () {
           try {
             var data = JSON.parse(String(reader.result));
-            if (!data || typeof data !== "object") throw new Error("bad backup");
+            if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("bad backup");
+            if (data.profile && !validProfile(data.profile)) throw new Error("bad profile");
+            if (data.progress && !validProgress(data.progress)) throw new Error("bad progress");
+            if (data.activity && !validActivity(data.activity)) throw new Error("bad activity");
+            if (data.bookmarks && !validBookmarks(data.bookmarks)) throw new Error("bad bookmarks");
             if (data.profile) write(PROFILE_KEY, data.profile);
             if (data.progress) write(PROGRESS_KEY, data.progress);
             if (data.activity) write(ACTIVITY_KEY, data.activity);

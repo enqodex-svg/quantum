@@ -1413,7 +1413,7 @@ def dashboard_page() -> str:
           <p class="text-small">Download a JSON backup of your profile, progress, activity, and bookmarks. Import a backup to restore it in this browser. Reset actions are local and cannot be undone.</p>
           <div class="data-actions">
             <button class="btn btn-secondary btn-sm" type="button" data-export>Download backup</button>
-            <label class="btn btn-secondary btn-sm" for="import-file" style="display:inline-flex;align-items:center;">Import backup</label>
+            <button class="btn btn-secondary btn-sm" type="button" data-import-open>Import backup</button>
             <input id="import-file" type="file" accept="application/json,.json" hidden>
             <button class="btn btn-ghost btn-sm" type="button" data-reset-profile>Remove profile</button>
             <button class="btn btn-ghost btn-sm" type="button" data-reset-activity>Clear activity</button>

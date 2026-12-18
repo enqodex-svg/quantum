@@ -376,9 +376,25 @@ def main() -> int:
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     queue_data = load_json("research_review_queue.json", {"items": []})
     approved = load_json("research_approved.json", [])
-    existing_items = list(queue_data.get("items", [])) + list(approved if isinstance(approved, list) else [])
-    existing_keys = {item.get("dedupe_key") for item in existing_items if item.get("dedupe_key")}
-    existing_slugs = {item.get("slug") for item in existing_items if item.get("slug")}
+    approved_list = approved if isinstance(approved, list) else []
+    approved_ids = {item.get("id") for item in approved_list if isinstance(item, dict) and item.get("id")}
+    approved_dois = {str(item.get("doi")) for item in approved_list if isinstance(item, dict) and item.get("doi")}
+    approved_keys = {item.get("dedupe_key") for item in approved_list if isinstance(item, dict) and item.get("dedupe_key")}
+    approved_slugs = {item.get("slug") for item in approved_list if isinstance(item, dict) and item.get("slug")}
+
+    def is_approved(item: Any) -> bool:
+        if not isinstance(item, dict):
+            return False
+        return bool(
+            (item.get("id") and item.get("id") in approved_ids)
+            or (item.get("doi") and str(item.get("doi")) in approved_dois)
+            or (item.get("dedupe_key") and item.get("dedupe_key") in approved_keys)
+            or (item.get("slug") and item.get("slug") in approved_slugs)
+        )
+
+    pending_items = [item for item in queue_data.get("items", []) if isinstance(item, dict) and not is_approved(item)]
+    existing_keys = {item.get("dedupe_key") for item in pending_items if item.get("dedupe_key")}
+    existing_slugs = approved_slugs | {item.get("slug") for item in pending_items if item.get("slug")}
 
     sources = [s.strip().lower() for s in args.sources.split(",") if s.strip()]
     fetched: list[dict[str, Any]] = []
@@ -394,7 +410,7 @@ def main() -> int:
             print(f"Source {source} failed: {type(error).__name__}: {error}", file=sys.stderr)
 
     new_items: list[dict[str, Any]] = []
-    seen = set(existing_keys)
+    seen = set(existing_keys) | approved_keys | approved_dois
     for raw in fetched:
         record = make_record(
             source=raw["source"],
@@ -410,6 +426,9 @@ def main() -> int:
             run_id=run_id,
         )
         if not record:
+            continue
+        record_doi = str(record.get("doi")) if record.get("doi") else None
+        if record_doi and record_doi in approved_dois:
             continue
         key = record["dedupe_key"]
         if key in seen:
@@ -429,7 +448,7 @@ def main() -> int:
     new_items.sort(key=lambda item: item.get("date", ""), reverse=True)
     new_items = new_items[: args.limit]
 
-    queue_items = existing_items + new_items
+    queue_items = pending_items + new_items
     # Keep the newest 200 pending items so the queue does not silently bury
     # recent work; older items should be reviewed or rejected first.
     if len(queue_items) > 200:
