@@ -27,6 +27,16 @@
       });
     }
 
+    // Skip link: move focus to the main landmark, not just the fragment.
+    var skipLink = document.querySelector(".skip-link");
+    if (skipLink) {
+      skipLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        var main = document.getElementById("main");
+        if (main) main.focus();
+      });
+    }
+
     // Current year
     var year = document.querySelector("[data-year]");
     if (year) year.textContent = String(new Date().getFullYear());
@@ -179,6 +189,11 @@
               var visible = kind === "all" || (from && from.kind === kind) || (to && to.kind === kind);
               edge.style.display = visible ? "" : "none";
             });
+
+            document.querySelectorAll("#map-list .map-list-item").forEach(function (button) {
+              var node = nodes[button.getAttribute("data-map-node")];
+              button.style.display = kind === "all" || (node && node.kind === kind) ? "" : "none";
+            });
           }
 
           filterButtons.forEach(function (button) {
@@ -196,6 +211,9 @@
               return '<button type="button" class="map-list-item" data-map-node="' + key + '">' +
                 "<span>" + node.kind + "</span>" + node.name + "</button>";
             }).join("");
+
+            var activeFilter = document.querySelector("[data-map-filter].is-active");
+            applyFilter(activeFilter ? activeFilter.getAttribute("data-map-filter") : "all");
 
             mapList.addEventListener("click", function (event) {
               var button = event.target.closest("[data-map-node]");

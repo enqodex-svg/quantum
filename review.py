@@ -135,6 +135,8 @@ def main() -> int:
         approved.append(item)
         save(QUEUE, {"generated_at": queue.get("generated_at", ""), "run_id": queue.get("run_id", ""), "items": items})
         save(APPROVED, approved)
+        approved_id = item.get("id")
+        update_digest_for_approval({approved_id} if isinstance(approved_id, str) else set(), args.note)
         print(f"Approved: {item.get('title')}")
         print(f"Build with: python3 build.py")
         return 0

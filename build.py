@@ -61,6 +61,11 @@ def link_arrow(label: str, url: str, cls: str = "card-link") -> str:
     return f'<a class="{cls}" href="{esc(url)}">{esc(label)} <span class="arrow">→</span></a>'
 
 
+def card_cta(label: str) -> str:
+    """Non-linking CTA for cards whose entire surface is already an anchor."""
+    return f'<span class="card-link">{esc(label)} <span class="arrow">→</span></a>'
+
+
 def logo_mark() -> str:
     return """
 <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -216,7 +221,7 @@ def layout(
 </head>
 <body>
   {header(active)}
-  <main id="main">
+  <main id="main" tabindex="-1">
 {body}
   </main>
   {footer()}
@@ -310,7 +315,7 @@ def home_page() -> str:
           </div>
           <h3>{esc(title)}</h3>
           <p>{esc(short)}</p>
-          {link_arrow("Read lesson", slug)}
+          {card_cta("Read lesson")}
         </a>
         """
 
@@ -325,7 +330,7 @@ def home_page() -> str:
           <div class="badge-row" style="margin-bottom:0.7rem;">{badge("Peer-reviewed", "green")}{badge("Research seed", "blue")}</div>
           <h3>{esc(title)}</h3>
           <p>{esc(meta)}</p>
-          {link_arrow("Read summary", slug)}
+          {card_cta("Read summary")}
         </a>
         """
 
@@ -396,7 +401,7 @@ def home_page() -> str:
           <div class="badge-row" style="margin-bottom:0.7rem;">{pipeline_type_badge(item)}{badge("Approved", "green")}</div>
           <h3>{esc(item.get('title', ''))}</h3>
           <p>{esc(clip(item.get('beginner_summary', ''), 220))}</p>
-          {link_arrow("Read approved summary", f"research-{esc(item.get('slug', ''))}.html")}
+          {card_cta("Read approved summary")}
         </a>
         """
     if not update_cards:
@@ -490,19 +495,19 @@ def home_page() -> str:
         <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5m0 14h16M4 12h5l3-4 3 8 3-6 3 3"/></svg></div>
         <h3>Learning paths</h3>
         <p>Structured beginner, intermediate, and advanced routes through the core ideas.</p>
-        {link_arrow("Choose a path", "paths.html")}
+        {card_cta("Choose a path")}
       </a>
       <a class="card" href="encyclopedia.html" style="display:block;">
         <div class="icon-badge violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div>
         <h3>Encyclopedia</h3>
         <p>Ten key terms with definitions, equations, visuals, examples, and applications.</p>
-        {link_arrow("Browse A–Z", "encyclopedia.html")}
+        {card_cta("Browse A–Z")}
       </a>
       <a class="card" href="simulations.html" style="display:block;">
         <div class="icon-badge cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h3M7 13h3M7 17h3M14 10h4M14 14h4"/></svg></div>
         <h3>Simulations</h3>
         <p>Adjust parameters and observe idealized models of double-slit, tunneling, uncertainty, qubits, entanglement, and decoherence.</p>
-        {link_arrow("Open simulations", "simulations.html")}
+        {card_cta("Open simulations")}
       </a>
     </div>
   </div>
@@ -588,14 +593,14 @@ def learn_page() -> str:
           <div class="badge-row" style="margin-bottom:0.7rem;">{badge(lesson['level'], "blue")}{badge(lesson['minutes'], "cyan")}</div>
           <h3>{esc(lesson['title'])}</h3>
           <p>{esc(lesson['short'])}</p>
-          {link_arrow("Read lesson", f"learn-{lesson['slug']}.html")}
+          {card_cta("Read lesson")}
         </a>
         """
 
     paths_cards = ""
     for path in PATHS:
         lesson_links = "".join(
-            f'<a href="learn-{slug}.html">{esc(next((l["title"] for l in LESSONS if l["slug"] == slug), slug))}</a>'
+            f'<li><a href="learn-{slug}.html">{esc(next((l["title"] for l in LESSONS if l["slug"] == slug), slug))}</a></li>'
             for slug in path["lessons"]
         )
         paths_cards += f"""
@@ -617,7 +622,7 @@ def learn_page() -> str:
           <div class="icon-badge cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h3M7 13h3M7 17h3M14 10h4M14 14h4"/></svg></div>
           <h3>{esc(sim['title'])}</h3>
           <p>{esc(sim['short'])}</p>
-          {link_arrow("Open simulation", f"sim-{sim['slug']}.html")}
+          {card_cta("Open simulation")}
         </a>
         """
 
@@ -705,19 +710,19 @@ def learn_page() -> str:
         <div class="icon-badge cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 11h8M8 15h5"/></svg></div>
         <h3>Ask the quantum tutor</h3>
         <p>Retrieval-based answers with cited excerpts and source links. No LLM endpoint required; no invented answers.</p>
-        {link_arrow("Ask a question", "tutor.html")}
+        {card_cta("Ask a question")}
       </a>
       <a class="card" href="dashboard.html" style="display:block;">
         <div class="icon-badge violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
         <h3>My dashboard</h3>
         <p>Track completed lessons, saved quiz/assessment attempts, bookmarks, recommendations, and JSON backups in this browser.</p>
-        {link_arrow("Open dashboard", "dashboard.html")}
+        {card_cta("Open dashboard")}
       </a>
       <a class="card" href="research.html" style="display:block;">
         <div class="icon-badge green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
         <h3>Research updates</h3>
         <p>Approved pipeline items are matched to lesson topics and surfaced as research updates. Lesson prose is not auto-edited.</p>
-        {link_arrow("Browse research", "research.html")}
+        {card_cta("Browse research")}
       </a>
     </div>
   </div>
@@ -773,7 +778,7 @@ def lesson_page(lesson: dict) -> str:
                 f'<div class="badge-row" style="margin-bottom:0.5rem;">{pipeline_type_badge(item)}{badge("Approved", "green")}</div>'
                 f'<h3 class="mt-0">{esc(item.get("title", ""))}</h3>'
                 f'<p class="text-small">{esc(clip(item.get("beginner_summary", ""), 220))}</p>'
-                f'{link_arrow("Read approved summary", f"research-{esc(slug)}.html")}'
+                f'{card_cta("Read approved summary")}'
                 f'</a>'
             )
         research_update_block = f"""
@@ -1474,7 +1479,7 @@ def pipeline_card(item: dict) -> str:
           <div class="date">{esc(item.get('date', ''))} · {esc(item.get('venue', ''))}</div>
           <h3>{esc(item.get('title', ''))}</h3>
           <p>{esc(clip(item.get('beginner_summary', ''), 240))}</p>
-          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{link_arrow("Read approved summary", url)}</div>
+          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(str(item.get('level', 'Intermediate')), "violet")}{card_cta("Read approved summary")}</div>
         </a>
         """
 
@@ -1575,7 +1580,7 @@ def research_page() -> str:
           <div class="date">{esc(r['date'])} · {esc(r['venue'])}</div>
           <h3>{esc(r['title'])}</h3>
           <p>{esc(r['short'])}</p>
-          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(r['level'], "violet")}{link_arrow("Read summary", f"research-{r['slug']}.html")}</div>
+          <div class="badge-row" style="margin-top:auto;padding-top:1rem;">{badge(r['level'], "violet")}{card_cta("Read summary")}</div>
         </a>
         """
     pending_count = len(QUEUE_DATA.get("items", []))
@@ -1753,7 +1758,7 @@ def research_digest_page() -> str:
         else:
             card_open = '<div class="research-card">'
             card_close = "</div>"
-        action_html = link_arrow(action, url) if approved else '<span class="text-small">Not published</span>'
+        action_html = card_cta(action) if approved else '<span class="text-small">Not published</span>'
         cards += f"""
         {card_open}
           <div class="badge-row" style="margin-bottom:0.6rem;">{pipeline_type_badge(item)}{status_badge}{badge(esc(item.get("summary_method", "extractive_fallback")), "blue")}</div>
@@ -1947,7 +1952,7 @@ def knowledge_map_page() -> str:
         </div>
       </div>
       <div class="map-stage">
-        <svg viewBox="0 0 700 540" role="img" aria-label="Curated quantum knowledge map">
+        <svg viewBox="0 0 700 540" role="group" aria-label="Curated quantum knowledge map">
           <defs>
             <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
               <path d="M40 0H0V40" fill="none" stroke="rgba(130,175,255,0.06)" stroke-width="1"/>
@@ -1998,7 +2003,7 @@ def simulations_page() -> str:
           <h3>{esc(sim["title"])}</h3>
           <p>{esc(sim["short"])}</p>
           <p class="mono text-small" style="color:var(--muted-2);margin-top:0.7rem;white-space:normal;">{esc(sim["formula"])}</p>
-          {link_arrow("Open simulation", f"sim-{sim['slug']}.html")}
+          {card_cta("Open simulation")}
         </a>
         """
     return layout(
@@ -2542,19 +2547,30 @@ def not_found_page() -> str:
 
 
 def encyclopedia_page() -> str:
-    cards = ""
-    for t in TERMS:
+    ordered_terms = sorted(TERMS, key=lambda t: t["term"].lower())
+    letters = []
+    for t in ordered_terms:
         initial = t["term"][0].upper()
-        cards += f"""
+        if initial not in letters:
+            letters.append(initial)
+
+    def term_card(t: dict) -> str:
+        initial = t["term"][0].upper()
+        return f"""
         <a class="term-card" href="term-{t['slug']}.html">
           <span class="letter">{initial}</span>
           <h3>{esc(t['term'])}</h3>
           <p>{esc(t['definition'])}</p>
         </a>
         """
-    alphabet = "".join(
-        f'<a href="#letter-{ch}">{ch}</a>' for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    )
+
+    groups = ""
+    for initial in letters:
+        group_terms = [t for t in ordered_terms if t["term"][0].upper() == initial]
+        cards = "\n".join(term_card(t).strip() for t in group_terms)
+        groups += f'<div class="letter-group" id="letter-{initial}"><h2 class="letter-heading">{initial}</h2><div class="term-grid">{cards}</div></div>'
+
+    alphabet = "".join(f'<a href="#letter-{ch}">{ch}</a>' for ch in letters)
     return layout(
         "Quantum Physics Encyclopedia",
         "A searchable A–Z encyclopedia of quantum physics terms with definitions, equations, visuals, examples, and applications.",
@@ -2575,7 +2591,7 @@ def encyclopedia_page() -> str:
       <div class="alphabet" aria-label="Alphabetical index">{alphabet}</div>
       <a class="btn btn-secondary btn-sm" href="search.html">Search all pages</a>
     </div>
-    <div class="term-grid">{cards}</div>
+    <div class="term-groups">{groups}</div>
   </div>
 </section>
 """,

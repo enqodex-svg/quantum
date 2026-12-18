@@ -13,9 +13,15 @@
   });
   var outputs = {};
   var readouts = {};
+  var outputFormats = {};
 
   controls.forEach(function (input) {
     outputs[input.getAttribute("data-param")] = document.querySelector('[data-out="' + input.getAttribute("data-param") + '"]');
+    var output = outputs[input.getAttribute("data-param")];
+    if (output) {
+      var match = output.textContent.match(/^([-+]?[0-9]*\.?[0-9]+)(.*)$/);
+      outputFormats[input.getAttribute("data-param")] = match ? match[2] : "";
+    }
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-readout]"), function (el) {
     readouts[el.getAttribute("data-readout")] = el;
@@ -29,6 +35,17 @@
   function setOutput(id, text) {
     var el = outputs[id];
     if (el) el.textContent = text;
+  }
+
+  function syncOutputs() {
+    controls.forEach(function (input) {
+      var id = input.getAttribute("data-param");
+      var el = outputs[id];
+      if (!el) return;
+      var value = parseFloat(input.value);
+      if (!isFinite(value)) return;
+      setOutput(id, (Number.isInteger(value) ? String(value) : String(value)) + (outputFormats[id] || ""));
+    });
   }
 
   function setRead(id, text) {
@@ -602,6 +619,7 @@
   var drawer = drawers[key] || drawDoubleSlit;
 
   function redraw() {
+    syncOutputs();
     drawer();
   }
 

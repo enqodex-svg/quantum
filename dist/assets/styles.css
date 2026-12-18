@@ -137,7 +137,7 @@ p {
     z-index: 1000;
     padding: 0.7rem 1rem;
     border-radius: 999px;
-    background: var(--blue);
+    background: #1e40af;
     color: #fff;
     transform: translateY(-160%);
     transition: transform var(--transition);
@@ -145,6 +145,11 @@ p {
 
 .skip-link:focus {
     transform: translateY(0);
+}
+
+main:focus {
+    outline: 3px solid var(--cyan);
+    outline-offset: -3px;
 }
 
 .container {
@@ -792,6 +797,12 @@ p {
     transition: transform var(--transition);
 }
 
+.card ul li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
 .card-link:hover .arrow {
     transform: translateX(3px);
 }
@@ -1398,6 +1409,21 @@ p {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1rem;
+}
+
+.letter-group {
+    scroll-margin-top: 6rem;
+    margin-top: 1.6rem;
+}
+
+.letter-group:first-child {
+    margin-top: 0;
+}
+
+.letter-heading {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+    color: var(--cyan);
 }
 
 .term-card {
