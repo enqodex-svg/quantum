@@ -62,11 +62,21 @@ def update_digest_for_approval(approved_ids: set[str], note: str) -> None:
     items = digest.get("items", [])
     if not isinstance(items, list):
         return
+    approved_items = [item for item in load(APPROVED, []) if isinstance(item, dict)]
+    existing_ids = {item.get("id") for item in items}
+    for item in approved_items:
+        item_id = item.get("id")
+        if item_id in approved_ids and item_id not in existing_ids:
+            approved_copy = dict(item)
+            stamp_review(approved_copy, note)
+            items.append(approved_copy)
+            existing_ids.add(item_id)
     for item in items:
         if item.get("id") in approved_ids:
             stamp_review(item, note)
     digest["approved_count"] = sum(1 for item in items if item.get("status") == "approved")
     digest["pending_count"] = sum(1 for item in items if item.get("status") != "approved")
+    digest["count"] = len(items)
     save(path, digest)
 
 
@@ -110,7 +120,8 @@ def main() -> int:
             approved_ids.add(item.get("id"))
         save(QUEUE, {"generated_at": queue.get("generated_at", ""), "run_id": queue.get("run_id", ""), "items": []})
         save(APPROVED, approved)
-        update_digest_for_approval(approved_ids, args.note)
+        all_approved_ids = {item.get("id") for item in approved if isinstance(item.get("id"), str)}
+        update_digest_for_approval(all_approved_ids, args.note)
         print(f"Approved {len(items)} pending item(s). Queue is empty.")
         print("Build with: python3 build.py")
         return 0

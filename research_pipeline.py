@@ -381,6 +381,19 @@ def main() -> int:
     approved_dois = {str(item.get("doi")) for item in approved_list if isinstance(item, dict) and item.get("doi")}
     approved_keys = {item.get("dedupe_key") for item in approved_list if isinstance(item, dict) and item.get("dedupe_key")}
     approved_slugs = {item.get("slug") for item in approved_list if isinstance(item, dict) and item.get("slug")}
+    digest_data = load_json("research_digest.json", {"items": []})
+    existing_digest_items = digest_data.get("items", []) if isinstance(digest_data.get("items", []), list) else []
+
+    def digest_identity(item: Any) -> str:
+        if not isinstance(item, dict):
+            return ""
+        return (
+            item.get("id")
+            or item.get("dedupe_key")
+            or (str(item.get("doi")) if item.get("doi") else "")
+            or item.get("slug")
+            or ""
+        )
 
     def is_approved(item: Any) -> bool:
         if not isinstance(item, dict):
@@ -459,15 +472,31 @@ def main() -> int:
         "run_id": run_id,
         "items": queue_items,
     })
+    merged_digest_items = list(existing_digest_items)
+    digest_seen = {digest_identity(item) for item in merged_digest_items if digest_identity(item)}
+    for item in approved_list:
+        key = digest_identity(item)
+        if key and key not in digest_seen:
+            approved_copy = dict(item)
+            approved_copy["status"] = "approved"
+            merged_digest_items.append(approved_copy)
+            digest_seen.add(key)
+    for item in new_items:
+        key = digest_identity(item)
+        if key and key not in digest_seen:
+            merged_digest_items.append(item)
+            digest_seen.add(key)
+    if len(merged_digest_items) > 200:
+        merged_digest_items = merged_digest_items[-200:]
     write_json("research_digest.json", {
         "generated_at": now_utc().isoformat(),
         "run_id": run_id,
-        "count": len(new_items),
-        "items": new_items,
-        "sources": sorted({item["source"] for item in new_items}),
+        "count": len(merged_digest_items),
+        "items": merged_digest_items,
+        "sources": sorted({item["source"] for item in merged_digest_items}),
         "summary_methods": {
-            method: sum(1 for item in new_items if item["summary_method"] == method)
-            for method in sorted({item["summary_method"] for item in new_items})
+            method: sum(1 for item in merged_digest_items if item["summary_method"] == method)
+            for method in sorted({item["summary_method"] for item in merged_digest_items})
         },
     })
 
