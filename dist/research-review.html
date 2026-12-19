@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-19</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-8fa5396a</span></div>
+          <h3>Large Magnetostriction and First-order Phase Transition Induced by Ultrahigh Magnetic Fields in V 6 O 13</h3>
+          <div class="date">2026-12-18 · OpenAlex · Journal of the Physical Society of Japan</div>
+          <p>V 6 O 13 exhibits a metal–insulator transition at 160 K with the formation of spin singlets in vanadium–vanadium (V–V) dimers. We measured the magnetostriction of V 6 O 13 along the crystallographic b-axis in ultrahigh magnetic fields up to 186 T at various temperatures. An abrupt and large negative magnetostriction of ΔL/L ∼ 10 −3 was observed above 120 T below 150 K, which is attributed to the collapse of the spin singlets in V–V dimers. A pronounced hysteresis was observed, indicating a first-order phase transition. The field-induced collapse of the spin singlets in V–V dimers is expected to be accompanied by the insulator–metal transition. The robustness of the insulating phase against…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-8fa5396a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-8fa5396a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a66317e7</span></div>
+          <h3>Experimental observation of the operational quantum speed limit</h3>
+          <div class="date">2026-12-18 · OpenAlex · npj Quantum Information</div>
+          <p>Influenced by the success of the Mandelstam-Tamm bound, most existing tools for describing the quantum speed limit (QSL) are lower-bound-type tools. Due to the limited feasibility in most practical scenarios, they can only be measured as functions of certain observables rather than the true evolution time, which makes them conceptual and hinders revealing the true physical behaviors. Here, we experimentally investigate the true minimum time required to reach a given target on the photonics system via the operational definition of quantum speed limit (OQSL). In multilevel system, experimental results confirm theoretical prediction that mixed states are faster at reaching a given Bloch angle…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-a66317e7 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a66317e7 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-eb715259</span></div>
+          <h3>N-bit ferroelectric tunnel junctions via all‑van‑der‑Waals stacking</h3>
+          <div class="date">2026-12-18 · OpenAlex · npj Computational Materials</div>
+          <p>We present a scalable design for multi-bit ferroelectric tunnel junctions (FTJs) by vertically stacking N van der Waals (vdW) ferroelectric layers. Crucially, despite the inherent challenges of interlayer coupling in such heterostacks, the weak vdW interactions are shown to preserve the independent switching of each layer, yielding 2N physically stable resistance states and achieving an exponential scaling of information density. We demonstrate this concept in a five-layer stack of lattice-matched vdW ferroelectrics. First-principles calculations confirm 32 stable polarization states, and quantum transport simulations resolve all 32 distinct resistance levels. Weak interlayer coupling…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-eb715259 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-eb715259 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-03e7e6c9</span></div>
+          <h3>Atomic Charge Chirality from Electric Multipoles</h3>
+          <div class="date">2026-12-18 · OpenAlex · Journal of the Physical Society of Japan</div>
+          <p>We establish an electric-multipole (Q lm) criterion for chirality of local atomic charge distributions. For the 11 crystallographic chiral point groups, we identify representative lowest-rank multipole contents required to distinguish the opposite handednesses. For the axial groups C n and D n with [Formula: see text], chirality arises from the relative orientation of two azimuthal anisotropies with m = n, belonging to consecutive ranks l = n and n + 1. Their coexistence produces a latitude-dependent twist of the n-fold charge distribution. The polar component, although allowed in C n, is distinct from this chiral mechanism and is not required for handedness. The cubic groups T and O…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-03e7e6c9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-03e7e6c9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a525a13b</span></div>
+          <h3>Quantum Machine Learning for Early Detection of Sciatica Using Clinical and Patient Symptoms</h3>
+          <div class="date">2026-12-18 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Sciatica is a common condition caused by irritation or compression of the sciatic nerve, often resulting in lower back pain, leg pain, numbness, tingling, and muscle weakness. Early identification of sciatica-related symptoms is important for timely medical evaluation and appropriate treatment. This study proposes a Quantum Machine Learning (QML)-based approach for the early risk assessment of sciatica using clinical information and patient-reported symptoms. The proposed approach considers relevant patient features such as age, lower back pain, leg pain, pain severity, numbness, tingling, muscle weakness, pain duration, and difficulty in walking. These features are preprocessed and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-a525a13b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a525a13b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-2a00a7f4</span></div>
+          <h3>Yuanology Chapter 426: Microscopic Quantum Gravity at the Planck Scale, Discrete Spacetime Pixels, and the UV-Finite Graviton Scattering Theorem —On Elevating Microscopic Gravitons from &quot;Held Agnostic&quot; to &quot;UV Finite Consistency,&quot; Discrete Holographic Area Quanta, and Black-Hole Microstate Counting (Completing the Final Piece of the Theory of Everything) 圓學第 426 章: 普朗克尺度微觀量子重力、離散時空像素與紫外有限引力子散射定理 ——論微觀引力子從「存而不論」到「紫外有限自洽」、離散全息面積量子及 黑洞微觀態計數(補完萬有理論最後一塊拼圖)</h3>
+          <div class="date">2026-12-18 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>[Scope and Final-Piece Completion Statement] Building upon Yuanology Chapter 406 (Six-Dimensional Holographic Parent Action), Chapter 416 (15-Tier KK Shock-Tower Decoupling), Chapter 417 (Static Point and Dynamic String with Three Selection Rules), Chapter 419 (Bekenstein–Hawking Area Law), and Chapter 425 (Black Hole–No-Hair Wormhole–White Hole Holographic Conservation Theorem), this chapter supplies the final core piece required of a complete Theory of Everything (ToE) in modern theoretical physics: Microscopic Quantum Gravity at the Planck Scale. In earlier chapters (Chapters 406, 419, and 424), adhering to Occam&#x27;s Razor (the Law of Restraint) and focusing on low-energy particle mass…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-2a00a7f4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-2a00a7f4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-7a7fb01f</span></div>
+          <h3>Anisotropic Large Cyclotron Masses and Fermi Surfaces in the Itinerant Fe-3 d Based Superconductor YFe 2 Ge 2</h3>
+          <div class="date">2026-12-18 · OpenAlex · Journal of the Physical Society of Japan</div>
+          <p>We carried out the de Haas–van Alphen (dHvA) studies for the itinerant Fe-3d based heavy fermion compound YFe 2 Ge 2, which is known to be close to or in an antiferromagnetic quantum critical point, and exhibits bulk superconductivity below 1.1 K. The detected dHvA branches were well explained from the results of full-potential LAPW band calculations, revealing three hole Fermi surfaces and one electron Fermi surface. The cyclotron masses are in the range from 6 to 15 m 0 (m 0: rest mass of an electron), which are highly anisotropic for these Fermi surfaces. Our findings are in stark contrast with the standard assumption that a large dHvA frequency F (= cħS F /2πe) or a large…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-7a7fb01f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-7a7fb01f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1251df77</span></div>
+          <h3>Algebraic structures from lattice surgery on Hopf-algebra surface codes</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Lattice surgery implements logical operations on encoded qubits by merging and splitting surface-code patches. For a fixed two-dimensional quantum-double model based on a finite-dimensional $C^*$-Hopf algebra $H$, we consider a rectangular patch with alternating rough and smooth boundaries. The merge and split maps realize the Hopf--Frobenius structure of $H$ on the encoded states. By varying one smooth boundary and its two corner defects, we obtain more general $H$-comodule Frobenius algebras. A selected rough-merge outcome implements multiplication up to normalization, while a smooth split implements the $H$-coaction. Compatible patch sectors and their surgery maps assemble into a weak…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-1251df77 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1251df77 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-5adcc763</span></div>
+          <h3>Neither Hermitian nor Markovian: memory and exceptional points in exact post-selected quantum dynamics</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Non-Hermitian Hamiltonians naturally emerge when quantum dynamics is post-selected on the absence of quantum jumps. In this work, we establish a framework for the analysis of post-selected quantum systems in the non-Markovian regime, based on the Schwinger-Keldysh contour formalism. We start by introducing a notion of divisibility of post-selected maps, together with a set of associated witnesses. We proceed to establish a fundamental selection rule for the contour-valued correlators of post-selected environments. For the case of Gaussian systems post-selected on the environmental vacuum, we derive an exact non-Hermitian master equation valid at arbitrarily strong coupling. We employ the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-5adcc763 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-5adcc763 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-30c42a8e</span></div>
+          <h3>Imaging spin-glass formation one flip at a time</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Glasses, including those occurring in frustrated magnets, are many-body systems whose dynamics freeze in a rugged energy landscape. Mean-field theory predicts that, in equilibrium, the configurations of a spin glass organize into a tree-like ultrametric hierarchy, a structure recently observed statically from spin microstates and from photonic mode ensembles. Glassy dynamics has been imaged microscopically, but ultrametricity has never been watched as it emerges in time. Here we do so by nondestructively imaging the fifteen spins of a cavity-mediated spin glass every twenty-five microseconds, across hundreds of glass replicas throughout its ten-millisecond-scale lifetime. We find that a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-30c42a8e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-30c42a8e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-2bb1cdca</span></div>
+          <h3>Quantum phase-space lithography</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>For an electron in a strong perpendicular magnetic field, the guiding-center coordinates form a canonical pair, $[\hat X,\hat Y]=+i\lB^2$: the drift plane is a phase space whose both coordinates are laboratory coordinates, and the frozen-index guiding-center mode has no frequency of its own, so a laboratory-static electrode pattern is its complete Hamiltonian. We develop this fact into a quantitative design method, quantum phase-space lithography: a constructive transfer function mapping gate voltages to projected guiding-center Hamiltonians through the electrostatic standoff kernel and the Landau form factor. There is no rotating frame, no resonant drive, and no rotating-wave…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-2bb1cdca --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-2bb1cdca --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-2da09926</span></div>
+          <h3>Mixed electric-magnetic basis for Hamiltonian SU(3) simulations</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Hamiltonian lattice simulations of non-Abelian gauge theories near the continuum limit require resolving low-energy wave functions which have appreciable support over a large number of electric eigenstates. Consequently, conventional electric basis truncations become increasingly inefficient at weak coupling. The origin of this difficulty is the localization of the wave function near the identity element of the gauge group. To this end, we generalize the mixed basis construction for \(\mathrm{SU}(2)\) to \(\mathrm{SU}(3)\) lattice gauge theory, combining continuous magnetic coordinates with discrete electric quantum numbers. For an arbitrary number of lattice sites, we derive closed-form…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-2da09926 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-2da09926 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-3d49e605</span></div>
+          <h3>Squeezing and upconversion with adiabatic guiding-center control</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>We give the theory of upconversion with no mandated quantum noise for a matter wave&#x27;s internal quantum - the electron&#x27;s cyclotron quantum, raised at frozen Landau index - and demonstrate it in simulated quantum transport. The mechanism is transport. The magnetic moment is the adiabatic invariant and the quantum number, so a transit to higher field raises the per-quantum energy $\hbar\wc$ by the traversed field ratio $R$ with the index conserved. The transit is a symplectic Gaussian channel with unit determinant and therefore a number-preserving converter, not an amplifier, i.e. the channel has no canonical gain and the mandated added noise is zero in both signal variables. It is the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-3d49e605 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-3d49e605 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-b6ee0f7e</span></div>
+          <h3>Continuous non-invertible symmetries in the Potts model</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>We show that the 1+1$D$ $Q$-state Potts model for ${Q\ge 4}$ hosts continuous families of non-invertible symmetries. These symmetries commute with the Hamiltonian away from criticality and even in the presence of disorder. The symmetries are constructed from quantum permutation groups: the quantum generalization of classical permutation groups governing the corresponding invertible $S_Q$ symmetries. They resolve degeneracies of excited states that cannot be explained by the invertible symmetries alone, and can be used to show that the model exhibits Hilbert space fragmentation for ${Q\ge 5}$.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-b6ee0f7e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-b6ee0f7e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-eff946d6</span></div>
+          <h3>Information-Optimal Correlated Decoding of Quantum LDPC Codes</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>We introduce a variational framework for correlated decoding in quantum error correction and derive from it two general and efficient reweighting algorithms. Many practical decoders map the detector error model (DEM) of a noisy circuit onto a simpler DEM that is more efficient to decode, for example by decomposing hyperedges into the edges of a matching graph or by splitting the decoding problem of a CSS code into separate $X$ and $Z$ components. Such mappings discard correlations between error mechanisms, which correlated decoders aim to recover through syndrome-dependent reweighting. We formulate the goal of reweighting as minimising the Kullback--Leibler divergence between the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-eff946d6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-eff946d6 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-b6432dad</span></div>
+          <h3>The price of reversing unknown quantum noise</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>An unknown unitary can be inverted exactly with finitely many black-box queries. For noisy channels the canonical reversal is the Petz recovery map, the quantum analogue of Bayes&#x27; rule, and one may expect that it, too, can be implemented exactly from finitely many queries to the unknown channel. We show that this fails already for unital noise, even with the aid from indefinite causal order. At the uniform prior, the worst-case cost for unital channels in dimension $d$ of Kraus rank at most $r$ is $Θ(d^2r/\varepsilon)$ ordinary queries for error $0&lt;\varepsilon\le1/4$ and $2\le r\le d^2$. Raising the rank cap from one to two thus changes an exact task of cost $Θ(d^2)$ into one whose cost…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-b6432dad --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-b6432dad --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-11885075</span></div>
+          <h3>Broad Hierarchy of Relaxation Times at the Edge of Ergodicity Breaking in the Imbrie Model</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Disorder averages can be deceptive, particularly near a localization transition where fluctuations across initial states, samples, and sites reveal the rich physics underlying ergodicity breaking. Here, building on GPU-accelerated Chebyshev propagation, we simulate the exact long-time evolution of the random mixed-field Ising chain - Imbrie model - up to $L=30$ spins ($\approx10^9$ states) and resolve the local dynamics at the level of each individual spin. This allows us to reveal at strong disorder $W$ a broad power-law distribution $P(τ_j)\proptoτ_j^{-z}$ of site-resolved characteristic time scales $τ_j$, with $1&lt;z\le2$. At large $W$, typical $τ_j$s are short ($\sim1/W$) and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-11885075 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-11885075 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-3507326e</span></div>
+          <h3>High-fidelity in-place preparation of logical states in qLDPC codes for universal computation</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Gate teleportation offers a route to addressable universal computation in high-rate quantum low-density parity-check codes, but it requires suitable logical resource states within a single resource block. Preparing and transferring these inhomogeneous states can incur substantial overhead, creating a bottleneck for logical computation even when the code provides an efficient quantum memory. In this work, we introduce in-place escape, which addresses this bottleneck by transferring an arbitrary logical state from separate code patches into a shared block by measuring the target stabilisers on the same data qubits. We establish conditions for this transfer to preserve logical information in…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum communication</p>
+          <pre class="code-block">python3 review.py approve arxiv-3507326e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-3507326e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1e859365</span></div>
+          <h3>Efficient Quantum Spherical Harmonic Transform</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>We construct efficient quantum circuits for a fundamental transform in theoretical physics defined by the spherical harmonics. This transform switches between angular momentum labels and the spherical harmonic wavefunctions within a bandlimit $B$ up to an error $\varepsilon$ in time poly$(\log B, \log 1/\varepsilon)$. Our starting point is the Jordan--Schwinger representation of angular momentum in terms of two quantum harmonic oscillators. We use an efficient quantum Hermite transform to switch to the position basis of each oscillator. Using the Herglotz generating function, we show that a quadratic change of coordinates in this basis allows us to reduce the remaining problem to a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-1e859365 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1e859365 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-bba5f1d2</span></div>
+          <h3>3+1d SU(3) Yang-Mills with the theta-term using neural-network quantum states</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Understanding the $θ$-dependence of QCD is crucial for QCD axion phenomenology. Including the $θ$-term in conventional Euclidean lattice QCD calculations leads to a sign problem, making calculations at nonzero $θ$ challenging. An alternative is provided by the Hamiltonian formulation. However, existing approaches based on exact diagonalisation and quantum computing have been limited to small volumes and severe truncations of the Hilbert space. We instead employ variational Monte Carlo methods, which circumvent the sign problem associated with the complex Euclidean action, to study $\mathrm{SU}(3)$ Yang--Mills theory directly at nonzero $θ$. We parametrise the wave function using…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-bba5f1d2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-bba5f1d2 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
