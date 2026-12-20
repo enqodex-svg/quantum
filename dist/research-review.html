@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-20</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-96a1679e</span></div>
+          <h3>Design, synthesis, photophysical, and electrochemical properties of β-pyrrole-functionalized phenothiazine-porphyrins</h3>
+          <div class="date">2026-12-20 · OpenAlex · Journal of Porphyrins and Phthalocyanines</div>
+          <p>A [Formula: see text]-pyrrole porphyrin (Por) incorporating phenothiazine (PTZ) aldehyde, Por-PTZ(CHO) was designed and synthesized via a Pd-catalyzed Suzuki cross-coupling reaction, followed by Zinc metallation to afford PorZn-PTZ(CHO) in good yields. Por-PTZ(CHO) exhibits a higher fluorescence quantum yield [Formula: see text] than that of its Zinc-metallated analogue, PorZn-PTZ(CHO) [Formula: see text]. The electrochemical studies reveal two oxidation and two reduction processes associated with the porphyrin core, while an additional oxidation wave was observed corresponding to the phenothiazine unit. The spectroelectrochemical analysis of porphyrins Por-PTZ(CHO) and PorZn-PTZ(CHO) at…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-96a1679e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-96a1679e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-e642c3b9</span></div>
+          <h3>GeoEnclosure Experimental Mathematics 6-3: Counting Horizons, Light Rings and Circular Orbits of Regular Black Holes (Charged Hayward and Bardeen) Cell by Cell with the Same Six Numbers as 6-1 — Two Independent Bundles Agree in Every Cell Both Counted, and Neither Counted a Value Different from the Sealed Answers for the Check Model and the Two Lines</h3>
+          <div class="date">2026-12-20 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>The third report of the sixth series of GeoEnclosure Experiments (candidate theories of quantum gravity), continuing 6-1. GeoEnclosure is a way of working built from existing theory: decide what to measure, enclose the values with interval arithmetic, read the signs, sort every region into claimed, excluded or undecided, and record each decision in a ledger. This note keeps the measure of 6-1 — six numbers: horizons h, unstable and stable light rings p_u and p_s, static points a, and points where stable circular orbits begin (m₊) or end (m₋) outward — and changes the model. The series is an experiment in a method for drawing maps of conditions; findings are by-products. No count is claimed…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-e642c3b9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-e642c3b9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-42be485c</span></div>
+          <h3>From Black-Hole Interior Collapse to the Prime-Structured Quantum Vacuum: Kantowski–Sachs Horizon Inversion, Multi-Channel Superfluid Condensation, and the Bogoliubov Emergence of Quantization</h3>
+          <div class="date">2026-12-20 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>If universes reproduce via black-hole horizon closure, then the gravitational collapse of matter inside a parent event horizon (r &lt; rs) and the genesis of the daughter universe’s structured quantum vacuum must constitute a single continuous physical evolution viewed from the interior frame. We construct and numerically integrate an explicit dynamical map MBH→Vac connecting relativistic interior collapse to emergent quantum vacuum physics across five epochs. Crossing r = rs inverts radial and temporal metric signatures (1 − rs/r &lt; 0), mapping interior Schwarzschild/Kerr geometry into an anisotropic Kantowski–Sachs cosmological cylinder ds2 int = −c2dτ 2 + A2(τ )dz2 + B2(τ )dΩ2 evolving…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-42be485c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-42be485c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-09cf126d</span></div>
+          <h3>Theory of Sub-Threshold Luminal Mass: Ultralight Particles (M ≈ 10^-73 kg) and Relativistic Regularization at the Speed of Light</h3>
+          <div class="date">2026-12-20 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This conceptual note introduces the Theory of Sub-Threshold Luminal Mass, proposing the existence of non-electromagnetic, hidden-sector ultralight particles with rest masses on the order of M = 10^-73 kg—far below current instrumental sensitivity limits. By incorporating a quantum granularity regularization parameter (ε) into the relativistic energy relation, the energy singularity at v = c vanishes, showing that sub-threshold entities require negligible energy to reach light speed while experiencing zero proper time (t&#x27; = 0). Esta nota conceptual presenta la Teoría de la Masa Lumínica Sub-Umbral, proponiendo la existencia de partículas ultraligeras de sector oculto (no electromagnéticas)…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-09cf126d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-09cf126d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-22dba4b4</span></div>
+          <h3>Dynamical Synthesis of Structured Light via Brillouin Nonlinear Optical Radiation</h3>
+          <div class="date">2026-12-19 · OpenAlex · Laser &amp; Photonics Review</div>
+          <p>The coherent synthesis of radiation fields with non‐trivial topological charges is typically constrained by the geometric symmetries of the emitter. Here, we demonstrate a mechanism to dynamically manipulate the topology of radiation through acoustically induced symmetry breaking. By harnessing the Brillouin interaction that couples confined photonic and phononic modes to free‐space radiation, we establish a programmable momentum‐space interface where the angular momentum conservation is dynamically mediated by the acoustic wave. This process allows for the coherent mapping of microwave spectral information directly onto the spatial topology of the optical radiation, enabling the versatile…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-22dba4b4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-22dba4b4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-dc03be04</span></div>
+          <h3>Black holes are about quantum information</h3>
+          <div class="date">2026-12-19 · OpenAlex · Studies in History and Philosophy of Science Part A</div>
+          <p>We review and analyse quantum information-theoretic approaches to black hole evaporation that purport to bring us closer to a resolution of the black hole information paradox. Our focus is on the Page-time paradox and on the contribution of the Hayden–Preskill model to understanding information release under the assumption of unitary evaporation. In this model, the black hole is taken to be a finite-dimensional quantum system whose dynamics can be represented by a quantum circuit, and its information-processing and communication abilities are studied. We identify the assumptions underlying this modelling and highlight two key features, fast scrambling dynamics and entanglement as a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-dc03be04 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-dc03be04 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-55f73452</span></div>
+          <h3>Well control based casing depth optimization using maximum allowable kick volume in narrow margin Niger delta wells</h3>
+          <div class="date">2026-12-19 · OpenAlex · Scientific Reports</div>
+          <p>Well design in oil and gas drilling is commonly based on static pore–fracture pressure constraints, often neglecting the dynamic pressure response during kick circulation. This limitation becomes critical in narrow pore–fracture margin environments where small influxes may escalate into well control failures. This study develops a pressure-balance-based well control model that integrates maximum allowable annular surface pressure (MAASP) and maximum allowable annular kick volume (MAAKV) into casing depth optimization. The model incorporates field-derived pressure profiles, non-Newtonian drilling fluid rheology, annular frictional losses, and real gas behavior. Application to two offshore…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-55f73452 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-55f73452 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-7ced2017</span></div>
+          <h3>Polarizable atomic multipoles for learning long-range electrostatics</h3>
+          <div class="date">2026-12-19 · OpenAlex · Nature Communications</div>
+          <p>Long-range electrostatics and polarization remain central obstacles to extending machine learning interatomic potentials to ionic, polar, and interfacial systems. Here we introduce a semi-local framework for learning electrostatics from energies and forces using polarizable atomic multipoles. Local equivariant descriptors predict latent monopoles, dipoles, and quadrupoles, while residual non-local charge transfer and polarization are captured by non-self-consistent linear response. Across four diverse benchmarks and four short-range machine learning interatomic potential architectures, the multipole hierarchy and response terms generally improve potential energy surface accuracy,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-7ced2017 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-7ced2017 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-ef983e52</span></div>
+          <h3>Dirac-field black hole entropy in f(Q) gravity from the RVB residue method</h3>
+          <div class="date">2026-12-19 · OpenAlex · International Journal of Modern Physics A</div>
+          <p>We calculate the leading brick-wall entropy of a minimally coupled Dirac test field near a static, spherically symmetric, nonextremal black hole horizon in gravity theories whose Lagrangian is a function of the nonmetricity scalar. We combine a local residue representation of the Hawking temperature, consistent with the Robson-Villari-Biancalana (RVB) method, with thin-film state counting. The Hamilton-Jacobi equation gives the density of fermionic modes near the horizon. At the Hawking temperature, the leading ultraviolet entropy is proportional to the horizon area. Each included fermionic degree of freedom contributes seven eighths of the leading entropy of one real scalar at the same…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-ef983e52 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-ef983e52 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-1f6965a0</span></div>
+          <h3>Electron‐Beam Writing of Spectrally Uniform Green Single‐Photon Emitters in Hexagonal Boron Nitride</h3>
+          <div class="date">2026-12-19 · OpenAlex · Laser &amp; Photonics Review</div>
+          <p>Scalable quantum photonic technologies require single‐photon emitters whose positions and emission energies can be engineered simultaneously. Hexagonal boron nitride (hBN) is an attractive room‐temperature host, but deterministic creation of spectrally reproducible emitters remains challenging. Here, we use a standard scanning electron microscope as a direct‐writing tool to activate bright green single‐photon emitters in hBN at predefined sites, without ion implantation or post‐fabrication thermal annealing. The written emitters exhibit reproducible zero‐phonon‐line emission centered near 536 nm, room‐temperature antibunching with background‐corrected g (2) (0) &lt; 0.5, high brightness,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-1f6965a0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-1f6965a0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-77d1532a</span></div>
+          <h3>A direct QUBO formulation for alignment-based conformance checking: a proof of concept on real quantum-annealing hardware</h3>
+          <div class="date">2026-12-19 · OpenAlex · Process Science</div>
+          <p>Alignment-based conformance checking is a central task in process mining, but computing optimal alignments is computationally hard. We present a direct Quadratic Unconstrained Binary Optimization (QUBO) formulation for optimal alignments on safe Petri nets, together with a correctness proof for a fixed horizon and a sufficiently large penalty. The implementation supports exact solving, classical simulated annealing, and execution on a physical D-Wave Advantage2 quantum processing unit at Forschungszentrum Jülich. To the best of our knowledge, this is the first application of real quantum-annealing hardware to alignment-based conformance checking using a direct QUBO encoding. The study is a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-77d1532a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-77d1532a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-f48369e9</span></div>
+          <h3>Classical Tensor Train and Quantum Fourier Transform Approaches for Large-Scale Carr-Madan Option Pricing</h3>
+          <div class="date">2026-12-19 · OpenAlex · Quantum Economics and Finance</div>
+          <p>Fourier-based methods are widely used for pricing European options when the characteristic function of the underlying is available. However, for increasingly fine discretizations, the memory requirements and runtime of the classical Fourier transform become a computational bottleneck. We address this limitation by reformulating the Carr-Madan pricing algorithm using tensor trains. Specifically, we employ the Superfast Fourier Transform (SFFT), a compressed tensor train representation of the Quantum Fourier Transform (QFT), without explicitly constructing exponentially large vectors or Fourier operators. This formulation also enables a direct comparison with a QFT-based implementation on…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-f48369e9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-f48369e9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-8a43f0f5</span></div>
+          <h3>Phase encoding of genuine three-body interactions in a relativistic Dirac system in (1+1) dimensions</h3>
+          <div class="date">2026-12-19 · OpenAlex · International Journal of Modern Physics A</div>
+          <p>We investigate how genuine three-body phase information can enter the invariant mass of a relativistic three-particle Dirac system in [Formula: see text] dimensions. As a solvable reference, we use the Sakamoto–Munakata–Ino model with pairwise contact interactions, whose singular terms can be transferred into sector-dependent phases and matching conditions by a discontinuous unitary transformation. We introduce a three-body holonomy generated by [Formula: see text]. The kinetic and pair-interaction parts commute with [Formula: see text], whereas the constituent-mass operator anticommutes with it. The massless system therefore separates into [Formula: see text] sectors carrying opposite…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-8a43f0f5 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-8a43f0f5 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-356617a4</span></div>
+          <h3>Concentration-dependent electronic and optical properties of Cr-doped α-Al₂O₃: a first-principles DFT study</h3>
+          <div class="date">2026-12-19 · OpenAlex · Optical and Quantum Electronics</div>
+          <p>Chromium (Cr) substitution offers a route to modifying the electronic structure and optical response of α-Al₂O₃, a wide-band-gap oxide with limited intrinsic absorption in the visible region. In this study, the concentration-dependent electronic and optical properties of Cr-doped α-Al₂O₃ are investigated using spin-polarized density functional theory within the generalized gradient approximation of Perdew–Burke–Ernzerhof, as implemented in VASP. Substitutional Cr concentrations of 8.33% and 16.66% are considered. The electronic structure is examined through band-structure and total and partial density-of-states analyses, while the optical response is evaluated using the complex dielectric…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-356617a4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-356617a4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-efe7f3a0</span></div>
+          <h3>The Geometry of Physics from the Scalar Number System A Guide to Order-Two Taub–NUT Geometry, Its Fundamental Derivations and Observational Tests</h3>
+          <div class="date">2026-12-19 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>The scalar number system selects an order-two Taub–NUT geometry that relates quantum measurement, the Standard Model, special and general relativity, and the evolution of the universe. A normalized pair of complex numbers modulo common phase gives a sphere of rays. The circles of representatives form the Hopf bundle with its natural connection. The primitive consists of the regular one-center hyperkähler completion with its unit-index curvature and the first integral twist with a two-dimensional kernel. The effective frame volume, integrated base curvature, ordered horizontal projection, two-frame curvature excess and joint incidence give one complete trace, TP = 4π³ + 4π + ⁴⁄₉ + 3/(128π⁵)…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-efe7f3a0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-efe7f3a0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-f0e8c855</span></div>
+          <h3>3D Elastic Lattice Mechanics</h3>
+          <div class="date">2026-12-19 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Classical mathematical impasses—such as the three ancient Greek problems of Euclidean plane geometry, finite-time blow-ups in the 3D Navier–Stokes equations, zero-point gravitational singularities, and the critical line 0.5 of the Riemann hypothesis—arise from a single foundational abstraction: treating physical space as an infinitely divisible, flat continuum. In real three-dimensional space, the vacuum operates as a discrete, lossless 3D elastic lattice governed by Occam’s razor, structural self-similarity, and strict mechanical limits. Built on only three primary mechanical invariants—minimum quantum cell radius (r_p = 1.616 × 10⁻³⁵ m), base equilibrium network tension (F_net = 6.0513 ×…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-f0e8c855 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-f0e8c855 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-3e95804e</span></div>
+          <h3>Quantum Entanglement Lattice System for Quantum Field Manipulation (Speculative Concept Disclosure)</h3>
+          <div class="date">2026-12-19 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Speculative concept disclosure by an independent researcher (Andromeda Aerospace, Sweden). This is NOT a filed patent application and has not been peer reviewed. It is written in patent-style format to describe a theoretical concept. A patent-style description of a speculative quantum entanglement lattice concept for quantum field manipulation.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-3e95804e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-3e95804e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1251df77</span></div>
+          <h3>Algebraic structures from lattice surgery on Hopf-algebra surface codes</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Lattice surgery implements logical operations on encoded qubits by merging and splitting surface-code patches. For a fixed two-dimensional quantum-double model based on a finite-dimensional $C^*$-Hopf algebra $H$, we consider a rectangular patch with alternating rough and smooth boundaries. The merge and split maps realize the Hopf--Frobenius structure of $H$ on the encoded states. By varying one smooth boundary and its two corner defects, we obtain more general $H$-comodule Frobenius algebras. A selected rough-merge outcome implements multiplication up to normalization, while a smooth split implements the $H$-coaction. Compatible patch sectors and their surgery maps assemble into a weak…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-1251df77 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1251df77 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-5adcc763</span></div>
+          <h3>Neither Hermitian nor Markovian: memory and exceptional points in exact post-selected quantum dynamics</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Non-Hermitian Hamiltonians naturally emerge when quantum dynamics is post-selected on the absence of quantum jumps. In this work, we establish a framework for the analysis of post-selected quantum systems in the non-Markovian regime, based on the Schwinger-Keldysh contour formalism. We start by introducing a notion of divisibility of post-selected maps, together with a set of associated witnesses. We proceed to establish a fundamental selection rule for the contour-valued correlators of post-selected environments. For the case of Gaussian systems post-selected on the environmental vacuum, we derive an exact non-Hermitian master equation valid at arbitrarily strong coupling. We employ the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-5adcc763 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-5adcc763 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-30c42a8e</span></div>
+          <h3>Imaging spin-glass formation one flip at a time</h3>
+          <div class="date">2026-12-17 · arXiv · arXiv</div>
+          <p>Glasses, including those occurring in frustrated magnets, are many-body systems whose dynamics freeze in a rugged energy landscape. Mean-field theory predicts that, in equilibrium, the configurations of a spin glass organize into a tree-like ultrametric hierarchy, a structure recently observed statically from spin microstates and from photonic mode ensembles. Glassy dynamics has been imaged microscopically, but ultrametricity has never been watched as it emerges in time. Here we do so by nondestructively imaging the fifteen spins of a cavity-mediated spin glass every twenty-five microseconds, across hundreds of glass replicas throughout its ten-millisecond-scale lifetime. We find that a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-30c42a8e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-30c42a8e --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
