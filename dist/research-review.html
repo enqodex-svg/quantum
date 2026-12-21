@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-21</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-050f30b1</span></div>
+          <h3>Finite-size signatures of many-body mobility edges in one dimension from efficient and interpretable feature-based learning with Kolmogorov-Arnold networks</h3>
+          <div class="date">2026-12-21 · OpenAlex · Chinese Physics B</div>
+          <p>We study the many-body localization (MBL) transition in interacting fermionic systems on disordered one-dimensional lattices using a physics-informed machine-learning framework. Instead of feeding full many-body wave functions into the model, we construct a compact feature representation based on four physically motivated observables: the inverse participation ratio, the Shannon entropy, the many-body hybridization parameter, and the mean level-spacing ratio. These quantities capture complementary aspects of localization, entanglement, and spectral correlations, and are used to train a Kolmogorov–Arnold Network (KAN) classifier on eigenstates deep in the weak and strong disorder regimes.…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-050f30b1 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-050f30b1 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-4c9fdbb0</span></div>
+          <h3>Density functional theory guided mechanistic study and predictive modeling of Pb(II) adsorption onto pretreated chicken feather biomass</h3>
+          <div class="date">2026-12-21 · OpenAlex · Biotechnology for Sustainable Materials</div>
+          <p>Sustainable valorization of poultry waste offers an attractive strategy for mitigating heavy metal contamination in water. This study integrated experimental, computational, and machine learning investigation of Pb2+ adsorption onto ethanol-pretreated chicken feather biomass (PCFB). Batch adsorption was optimized using central composite design, while adsorption mechanisms were elucidated through FTIR, SEM, equilibrium and kinetic modeling, density functional theory, and predictive modeling using response surface methodology (RSM), linear regression (LRM), and artificial neural networks (ANN). FTIR and SEM analyses confirmed the participation of hydroxyl, amino, and sulfur-containing…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-4c9fdbb0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-4c9fdbb0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-365d9ea1</span></div>
+          <h3>Task-Dependent Optimal Encoding Dimension in Single-Photon Photonic Processors</h3>
+          <div class="date">2026-12-21 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>High-dimensional photonic encoding offers considerable flexibility in quantum information processing. However, increasing the number of optical modes introduces competing resource requirements associated with photon loss, calibration, drift and electrical energy consumption. We develop a mathematical framework for determining the optimal encoding dimension required to estimate a specified single-photon detection probability at fixed accuracy and confidence. Using a continuous-time quantum walk on the half-line as a common benchmark, we compare spatial interferometric meshes and time-bin chain-loop architectures. We derive uniform and event-specific truncation bounds, an optimal continuous…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-365d9ea1 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-365d9ea1 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-930a724f</span></div>
+          <h3>双通道量子阱湮灭场:负通道的强连接、接触连接与频率叠加 10-95-71Dual-Channel Quantum-Well Annihilation Field: Strong Connection, Contact Connection and Frequency Superposition of the Negative Channel</h3>
+          <div class="date">2026-12-21 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>双通道量子阱湮灭场:负通道的强连接、接触连接与频率叠加 10-95-71Dual-Channel Quantum-Well Annihilation Field: Strong Connection, Contact Connection and Frequency Superposition of the Negative Channel Chinese-English 作者:陆维辉(Weihui Lu) 独立稿,2026-12-21 接 10-95-70,独立成文 术语统一说明 本文中“复通道”与“负通道”指同一闭环通道:复通道是负通道在跨量子井区域循环时的称呼,负通道是其通量载体称呼。行文统一写“负通道(复通道)”。 总边界声明(本文适用) 本文把负反馈闭环作为理解宇宙运行的一种模型内底层机制与运行程式。本文对“强连接/耦合连接/接触连接”“振动连接、声音连接、热传导连接”“频率分段叠加”“水分子介导的非接触频率叠加”的表述,均为模型内定义与推演,不是对化学键理论、声学或热力学的替代或比较;负反馈通道是否客观存在尚未被证明。不与任何他人理论或已知模型比较,只与已知观测事实作可能对照;所有参数待标定。 作者原话(整理附于正文前) (71)这个问题呢,就是这个负通道的强连接与负通道的耦合连接,这个就是分子间的连接、化学键吗?普通、大的强连接呢,那不就是那个中性平衡点的这个反馈链接吗?这样,就是有机分子之间还有一个接触的连接,就是这个负通道的一个碰撞的连接,接触连接。…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-930a724f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-930a724f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-eb97f884</span></div>
+          <h3>Division-Free and Constant-Time Cryptographic Building Blocks for Post-Quantum KEM and Signature Implementations: Certified Floor-Reciprocal Arithmetic, Tapered Posit64-Quire512 Lattice Reduction, Oversized-Prime Unit Closure, and Branchless Linear Algebra Across Thirteen Schemes</h3>
+          <div class="date">2026-12-21 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This technical note formalizes six division-free, zero-FPU, constant-time cryptographic building blocks originated in the ITB cryptographic engineering project (https://doi.org/10.5281/zenodo.19229395, https://github.com/everanium/itb) and applies them as surgical ISO C99 and register-SIMD replacements (safe-pqc, dedicated to the public domain under CC0-1.0 at https://github.com/everanium/safe-pqc) across thirteen standardized, finalist, and production post-quantum schemes: Falcon / FN-DSA (Pre-FIPS 206), ML-DSA (FIPS 204), OpenSSH sntrup761, all eight NIST Additional Digital Signatures Round-3 finalists (SQIsign, MAYO, UOV, QR-UOV, SNOVA, SDitH, MQOM, and FAEST), and the NIST Round-4…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-eb97f884 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-eb97f884 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-dd35e68c</span></div>
+          <h3>双通道量子阱湮灭场:大脑内部信息运作程式——类光学处理与接触振荡传递 10-95-72Dual-Channel Quantum-Well Annihilation Field: The Brain&#x27;s Internal Information-Operating Program — Optics-Like Processing and Contact-Oscillation Transmission</h3>
+          <div class="date">2026-12-21 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>双通道量子阱湮灭场:大脑内部信息运作程式——类光学处理与接触振荡传递 10-95-72Dual-Channel Quantum-Well Annihilation Field: The Brain’s Internal Information-Operating Program — Optics-Like Processing and Contact-Oscillation Transmission Chinese-English 作者:陆维辉(Weihui Lu) 独立稿,2026-12-21 接 10-95-71,独立成文 术语统一说明 本文中“复通道”与“负通道”指同一闭环通道:复通道是负通道在跨量子井区域循环时的称呼,负通道是其通量载体称呼。行文统一写“负通道(复通道)”。 总边界声明(本文适用) 本文把负反馈闭环作为理解宇宙运行的一种模型内底层机制与运行程式。本文对“大脑内部信息运作程式”“类光学视觉处理”“接触振荡传递”“左右半球速度差异”的表述,均为模型内定义与推演,不是对神经科学或认知科学的替代或比较;负反馈通道是否客观存在尚未被证明。不与任何他人理论或已知模型比较,只与已知观测事实作可能对照;所有参数待标定。 作者原话(整理附于正文前) (72)对大脑这个内部的信息运作程式做一些说明。 这个负通道的强连接与这个耦合连接:大脑这个处理信息的方式,就是类光学视觉的处理方式,处理大脑内部的信息。这个负通道到这个接触的连接,就是这个——通过这个接触、这个振荡这个连接;然后呢,大脑就是通过这个声音、就是声音感知来传递这个信息的。…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-dd35e68c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-dd35e68c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-c2aa9b56</span></div>
+          <h3>Discrete 3D Elastic Lattice Mechanics Part III Master Compendium Expanded Version</h3>
+          <div class="date">2026-12-21 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>AbstractModern theoretical physics splits nature into incompatible domains: quantum field theory on flat spacetime, general relativity with unphysical singularities, and phenomenological dark components (dark matter and dark energy) invented to patch galactic and cosmological observations. Guided by Occam’s razor, this master compendium presents 69 independent mathematical proofs and 16 falsifiable experimental predictions demonstrating that physical reality is a single, continuous-looking yet discrete 3D elastic lattice governed by classical continuum mechanics, wave acoustics, and geometry. Across eight structured parts, we derive the fundamental constants of the vacuum lattice—cell…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-c2aa9b56 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-c2aa9b56 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-74d96381</span></div>
+          <h3>Circular phonon dichroism in quantum anomalous Hall insulators</h3>
+          <div class="date">2026-12-21 · OpenAlex · Chinese Physics B</div>
+          <p>We theoretically study the circular phonon dichroism effect in quantum anomalous Hall insulators, realized in magnetically doped thin films of three-dimensional topological insulators. We find that in the phonon wave vector dependence of circular phonon dichroism, the double-peak structures occur in the topologically trivial (quantum anomalous Hall) phase at low (high) Fermi energy of electrons. In the structure inversion asymmetry dependence of the effect, there are peaks in the quantum anomalous Hall (trivial) phase for small (large) wave vector transfer at low Fermi energy, whereas at high Fermi energy there are only peaks in the quantum anomalous Hall phase. Our finding provides a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-74d96381 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-74d96381 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-2f515b71</span></div>
+          <h3>Symbolic Structure and Correspondence with Quantum Duality</h3>
+          <div class="date">2026-12-21 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>https://www.meta.ai/share/a/4a0817d7-97a9-47b7-a4d8-5258b7112c97</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-2f515b71 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-2f515b71 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-c83cae1c</span></div>
+          <h3>Multiplexed hormone immunoassays for women’s health on a regenerable silicon photonic chip</h3>
+          <div class="date">2026-12-20 · OpenAlex · npj Biosensing</div>
+          <p>Hormone dynamics are central to a multitude of conditions in women’s health; however, limitations in the cost, convenience, and multiplexing capacity of current hormone assays preclude routine longitudinal hormone testing. This limitation severely restricts our understanding in this historically neglected field, presenting a need for improved bioanalytical tools to support hormone-informed care. Silicon photonic resonator sensors have excellent multiplexing capacity and scalable fabrication, and offer strong potential to meet this important need. Here we demonstrate, for the first time, multiplexed silicon photonic detection of two urinary hormone biomarkers, follicle-stimulating hormone…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-c83cae1c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-c83cae1c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-2e74828f</span></div>
+          <h3>Hidden memory above the Néel temperature programs antiferromagnetic order in Cr₂O₃</h3>
+          <div class="date">2026-12-20 · OpenAlex · npj Quantum Materials</div>
+          <p>Control of antiferromagnetic order is central to magnetoelectric and antiferromagnetic spintronic devices. In the prototypical magnetoelectric antiferromagnet Cr₂O₃, domains are conventionally selected by simultaneous application of electric and magnetic fields during cooling through the Néel temperature ($${T}_{N}$$ T N) or at a fixed temperature below $${T}_{N}$$ T N. Here, we show that antiferromagnetic order can instead be programmed by electric-field conditioning entirely in the paramagnetic state above $${T}_{N}$$ T N. By measuring the magnetoelectric coefficient ($${\alpha }_{{zz}}$$ α z z) of bulk Cr₂O₃ crystals under different thermal and field histories, we find that a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-2e74828f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-2e74828f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-4324d726</span></div>
+          <h3>Automatic assembly and control method of automotive transmission gear shaft based on improved SAM model and SSD algorithm</h3>
+          <div class="date">2026-12-20 · OpenAlex · Bulletin of the Polish Academy of Sciences Technical Sciences</div>
+          <p>Automotive transmission gear shaft assembly demands high precision, stability, and efficiency. Traditional methods struggle with occlusions, lighting, and interference. This research proposes a novel joint assembly and control method using enhanced “segmentation anything” and “single-stage multi-box detector” models. The detection stage employs a dual backbone and feature pyramid for multi-scale fusion, boosting accuracy via an attention mechanism. The segmentation stage improves feature representation to compute assembly pose from centroids and spindle direction. Impedance control enables force-displacement coordination. Results show the improved detector achieves 91.5% average precision,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-4324d726 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-4324d726 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-96a1679e</span></div>
+          <h3>Design, synthesis, photophysical, and electrochemical properties of β-pyrrole-functionalized phenothiazine-porphyrins</h3>
+          <div class="date">2026-12-20 · OpenAlex · Journal of Porphyrins and Phthalocyanines</div>
+          <p>A [Formula: see text]-pyrrole porphyrin (Por) incorporating phenothiazine (PTZ) aldehyde, Por-PTZ(CHO) was designed and synthesized via a Pd-catalyzed Suzuki cross-coupling reaction, followed by Zinc metallation to afford PorZn-PTZ(CHO) in good yields. Por-PTZ(CHO) exhibits a higher fluorescence quantum yield [Formula: see text] than that of its Zinc-metallated analogue, PorZn-PTZ(CHO) [Formula: see text]. The electrochemical studies reveal two oxidation and two reduction processes associated with the porphyrin core, while an additional oxidation wave was observed corresponding to the phenothiazine unit. The spectroelectrochemical analysis of porphyrins Por-PTZ(CHO) and PorZn-PTZ(CHO) at…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-96a1679e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-96a1679e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-e642c3b9</span></div>
+          <h3>GeoEnclosure Experimental Mathematics 6-3: Counting Horizons, Light Rings and Circular Orbits of Regular Black Holes (Charged Hayward and Bardeen) Cell by Cell with the Same Six Numbers as 6-1 — Two Independent Bundles Agree in Every Cell Both Counted, and Neither Counted a Value Different from the Sealed Answers for the Check Model and the Two Lines</h3>
+          <div class="date">2026-12-20 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>The third report of the sixth series of GeoEnclosure Experiments (candidate theories of quantum gravity), continuing 6-1. GeoEnclosure is a way of working built from existing theory: decide what to measure, enclose the values with interval arithmetic, read the signs, sort every region into claimed, excluded or undecided, and record each decision in a ledger. This note keeps the measure of 6-1 — six numbers: horizons h, unstable and stable light rings p_u and p_s, static points a, and points where stable circular orbits begin (m₊) or end (m₋) outward — and changes the model. The series is an experiment in a method for drawing maps of conditions; findings are by-products. No count is claimed…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-e642c3b9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-e642c3b9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-42be485c</span></div>
+          <h3>From Black-Hole Interior Collapse to the Prime-Structured Quantum Vacuum: Kantowski–Sachs Horizon Inversion, Multi-Channel Superfluid Condensation, and the Bogoliubov Emergence of Quantization</h3>
+          <div class="date">2026-12-20 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>If universes reproduce via black-hole horizon closure, then the gravitational collapse of matter inside a parent event horizon (r &lt; rs) and the genesis of the daughter universe’s structured quantum vacuum must constitute a single continuous physical evolution viewed from the interior frame. We construct and numerically integrate an explicit dynamical map MBH→Vac connecting relativistic interior collapse to emergent quantum vacuum physics across five epochs. Crossing r = rs inverts radial and temporal metric signatures (1 − rs/r &lt; 0), mapping interior Schwarzschild/Kerr geometry into an anisotropic Kantowski–Sachs cosmological cylinder ds2 int = −c2dτ 2 + A2(τ )dz2 + B2(τ )dΩ2 evolving…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-42be485c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-42be485c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-dae19902</span></div>
+          <h3>Bypassing slow metastable relaxation by shaping quantum fluctuations</h3>
+          <div class="date">2026-12-18 · arXiv · arXiv</div>
+          <p>Near first-order dissipative phase transitions, rare switching between metastable phases can severely slow relaxation. We show that shaping initial quantum fluctuations can make these phases form directly with their stationary populations, bypassing slow relaxation without changing the switching rates. In the unbalanced open Dicke model, the basins of competing phases alternate in the two-dimensional unstable plane of the fully inverted configuration. This geometry makes phase selection sensitive to the shape of the fluctuations without shifting the mean initial configuration. At a tuned counter-rotating coupling, the inverted preparation relaxes on the fast time scale, whereas the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-dae19902 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-dae19902 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-e51ee907</span></div>
+          <h3>An exponential gap in fixed-block estimates of quantum capacity</h3>
+          <div class="date">2026-12-18 · arXiv · arXiv</div>
+          <p>The quantum capacity of a noisy channel is the largest rate at which it can reliably transmit quantum states. Computing this rate generally requires optimizing the coherent information over blocks of channel uses. In some families no fixed block length suffices even to detect positive capacity. Here we show that a single use can locate the transmission threshold exactly while giving an exponentially poor estimate of the rate. We consider a qubit erasure channel in which a partial measurement leaks information to the environment whenever the qubit survives. As the erasure probability approaches one half from below, the capacity vanishes quadratically in the distance to threshold. At every…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-e51ee907 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-e51ee907 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d716d224</span></div>
+          <h3>Highly correlated charge jumps in gamma-irradiated semiconductor quantum devices</h3>
+          <div class="date">2026-12-18 · arXiv · arXiv</div>
+          <p>Background ionizing radiation is a concern for solid state quantum computing technology due to observations of errors correlated over many superconducting qubits fabricated on the same substrate. The effect of ionizing radiation has not been studied for spin qubits based on semiconductor quantum dots. We perform experiments that show a systematic shift of the loading voltages of a pair of Si/SiGe quantum dot charge sensors when exposed to a source of gamma radiation approximately 1000 times higher than background. The shift is interpreted as originating from the filling of traps near the sensors as bursts of carriers are generated by Compton scattering of gamma rays. Many discrete jumps…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-d716d224 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d716d224 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-26799eea</span></div>
+          <h3>Flexible quantum error correction in silicon</h3>
+          <div class="date">2026-12-18 · arXiv · arXiv</div>
+          <p>Quantum computers are expected to solve problems intractable for conventional machines, but their information is fragile. Quantum error-correcting codes address this fragility by encoding information redundantly across many physical qubits and repeatedly checking for errors with multi-qubit measurements that leave the encoded information intact. This requires both many qubits and the ability to realize the specific interactions each code demands. Cryogenically controlled silicon spin qubits can be manufactured and integrated at scale, but their dense wiring requirements steer system designs toward quasi-one-dimensional arrays, raising concerns about whether the requisite interactions are…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-26799eea --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-26799eea --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-2afa70c5</span></div>
+          <h3>Investigation of single graphene quantum dots - hexagonal boron nitride heterostructures</h3>
+          <div class="date">2026-12-18 · arXiv · arXiv</div>
+          <p>hBN is a promising surface for hosting single emitters, particularly for quantum sensing applications. Here, we show that it is possible to isolate single graphene quantum dots, quantum emitters with high fluorescence quantum yield and dipole moment, at the surface of hexagonal Boron Nitride. Their optical properties are investigated both at room and cryogenic temperatures. Linewidths close to the resolution of our setup (hundreds of $μ$eV) are reported. A statistical study of hundreds of individual objects shows that the local environment of graphene quantum dots on the surface of hBN is highly diverse and that this diversity evolves with temperature. Finally, the observation of a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing</p>
+          <pre class="code-block">python3 review.py approve arxiv-2afa70c5 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-2afa70c5 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
