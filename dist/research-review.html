@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-23</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-15174982</span></div>
+          <h3>Testing the classicality of spin at particle colliders</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We identify a nontrivial superset of classical local hidden-variable theories (LHVTs) of spin correlations between decaying particles. Using Spekkens&#x27; notion of measurement noncontextuality, we argue that requiring an LHVT of well-studied spin-$J$ particles to be classical restricts every response function to be a combination of spherical harmonics of degree at most $2J$. We further show that using accessible momentum measurements without external settings, one can exclude all such classical LHVTs. First, we argue that from existing measurements of $t\bar t$ spin entanglement one may already exclude classical LHVTs of spin-1/2 particle decays. Next, we derive a new witness for excluding…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-15174982 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-15174982 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-866603c8</span></div>
+          <h3>Learning to Control Topological Correlations in Superconducting Neural Fields</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We control vortex pairing in simulated multiterminal Josephson junction arrays while keeping the distribution of global coherence close to a prescribed target. A neural controller inspects each phase configuration before choosing a perturbation. Its task is to set how often every possible pairing of vortices and antivortices requires at least one long link. Near the ordering crossover, the controller can make this event more frequent in fields of lower coherence or reverse the ordering. For both requests at two gate settings, simultaneous error bounds establish an advantage over every field-independent mixture of the same perturbations. An affine softmax controller with the same inputs…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-866603c8 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-866603c8 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1d4be612</span></div>
+          <h3>Symmetry-Enhanced Detection of Entanglement in Quantum Spin Systems</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Entanglement depth measures how many microscopic degrees of freedom must be entangled together to account for quantum correlations. The quantum Fisher information (QFI) provides one of the few experimentally available routes from a measured response to a witness of entanglement depth. In this letter, we focus on ways to improve the QFI bounds on entanglement depth by imposing the symmetries that are known to be already present in the system, such as the $SU(2)$ symmetry or $U(1)$ symmetry. To certify entanglement depth at zero temperature, we consider QFI bounds for pure states carrying a definite representation of the symmetry. At wave vector $k=π$, the $SU(2)$-singlet bound on QFI…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-1d4be612 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1d4be612 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-3d3ebc00</span></div>
+          <h3>Fast Quantum Algorithms for Collision Finding Require Exponential Memory</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We prove that any quantum algorithm making \(T\) queries to a uniformly random function \(H:[N]\to[N]\) and using \(S\) qubits of workspace finds a collision with probability at most \(O(T^{5/2}S/N)\). From a standard reduction, this also gives a quantum time-space lower bound of \(T^{5/2}S=Ω(M^2)\) for solving element distinctness with constant probability on functions $f:[M]\rightarrow[M^2]$. Our work gives the first improvements in the space-bounded setting over the query-only lower bounds of $T=Ω(N^{1/3})$ and $T=Ω(M^{2/3})$, respectively, and the first time-space lower bounds against general quantum attacks for a natural short-output problem.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-3d3ebc00 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-3d3ebc00 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-da104797</span></div>
+          <h3>Programming Spatial Entanglement: A Compressed Distance for Fluctuation-Sensitive Discrimination</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Spatial entanglement provides a valuable resource for accessing high dimensional quantum correlations, with potential applications in quantum information processing and computing. Here, we experimentally demonstrate a measurement scheme for estimating the distance between different patterns, using the spatial correlations of spontaneous parametric down-conversion (SPDC) biphotons. We define a heuristic distance between randomly rotated Hermite--Gaussian mode bases, which is calculated by experimentally measuring the coincidence to accidental ratio and is consistent with the theoretical distance calculation. The protocol is sensitive to small fluctuations of the projected modes, and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-da104797 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-da104797 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-a5eb1d89</span></div>
+          <h3>Local determination of low-energy states and gap stability in quantum spin chains</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Consider a quantum spin chain on $\mathbb{Z}$ with a finite-range interaction $Φ_0$ of period $m$. Assume that $ω_0$ is its only $m$-periodic ground state and that the GNS Hamiltonian of $ω_0$ has a gap $γ&gt;0$ above a simple eigenvalue at zero. We prove quantitative local determination of low-energy states for any interaction $Ξ$ that agrees with $Φ_0$ in a region $U$. We allow arbitrary terms in $U^c$ and controlled changes across the boundary. Let $L\ge0$ be any Hamiltonian implementing the dynamics of $Ξ$, for example the GNS Hamiltonian of a ground state of $Ξ$. For any fixed $0\le E_*&lt;γ$, every state in the spectral window $[0,E_*]$ of $L$ agrees locally with $ω_0$ up to errors that…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-a5eb1d89 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-a5eb1d89 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-a1582299</span></div>
+          <h3>Graph Isomorphism in Parameterized Quantum Polynomial Time</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>A longstanding question is whether graph isomorphism for $n$-vertex graphs of maximum degree $d$ admits a fixed-parameter tractable (FPT) algorithm. The best known classical algorithms run in time $n^{O(\log d)}$. In this work, we resolve the quantum analogue of this question by giving a quantum FPT algorithm running in time $poly(n,d^{\log d})$. In particular, our algorithm solves graph isomorphism in quantum polynomial time for graphs of degree $2^{O(\sqrt{\log n})}$.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-a1582299 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-a1582299 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-2b936702</span></div>
+          <h3>Quantum Noise Locking an All-fiber Squeezer with a Laser Actuator</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We demonstrate quantum noise locking of a squeezed light source in which the laser frequency serves as the phase actuator. An effective delay between the squeezed and local oscillator paths of an all-fiber, single pass, type-0 PPLN waveguide squeezer at 1545 nm converts laser frequency tuning into homodyne angle control, eliminating the need for fiber stretchers, in-line phase modulators and auxiliary control fields. A loop with 40 Hz bandwidth locks to either quadrature, allowing for a direct measurement of 4.1 dB of squeezing and 12.1 dB of anti-squeezing from 1 MHz up to 1 GHz. Pump power scans for this measurement yield a total efficiency of 66\% and 38.9 mrad of residual phase noise.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-2b936702 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-2b936702 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-a1b87b13</span></div>
+          <h3>Quantum Fourier Transforms over Unitary Groups</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Efficient implementations of the quantum Fourier transform are known almost exclusively for finite or abelian groups, yet most fundamental symmetry groups of physics, such as $SU(2)$ and $SO(3)$, are neither. In this work, we construct efficient quantum Fourier transforms over all unitary groups $U(d)$ and $SU(d)$. On the irreducible representations whose highest weights have entries bounded by a bandlimit $B$, our circuits implement the transform up to error $\varepsilon$ with $\mathrm{poly}(d,\log B,\log(1/\varepsilon))$ gates. Our construction is based on an efficient quantum Howe transform, which generalizes the Schur transform from qudits to bosonic modes. Building on the structure…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-a1b87b13 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-a1b87b13 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d26bed2c</span></div>
+          <h3>Experimentally informed modeling of the ytterbium ${}^3\text{P}_1$ and ${}^1\text{P}_1$ states polarizability</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Polarizabilities of excited electronic states are of fundamental importance in experiments based on optically trapped atoms. In particular, non-alkali atomic species display rich level structures where the interplay between multiple optical transitions gives rise to tunable magic or state-dependent trapping conditions, providing a core tool for quantum simulation, computing and metrology. However, complex level structures complicate ab initio polarizability calculations, motivating the development of approximate models, whose parameters can be constrained by experimental measurements. In this work, we present an experimentally informed approach for modeling the polarizabilities of the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum simulation</p>
+          <pre class="code-block">python3 review.py approve arxiv-d26bed2c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d26bed2c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-42f790ea</span></div>
+          <h3>Isentropic doping as a cooling resource for Fermi-Hubbard quantum simulators</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Ultracold fermions in optical lattices realise the Hubbard model with microscopic control, yet accessing temperatures relevant to stripes and superconductivity remains a challenge. Because these systems are isolated, adiabatic manipulation conserves entropy rather than temperature. Here we show that isentropic doping itself provides a powerful cooling resource for Fermi-Hubbard quantum simulators. Using thermal tensor networks, we compute the entropy landscape of the doped Hubbard model, establishing a quantitative framework for predicting and optimising state preparation. At fixed temperature, entropy rises steeply upon doping. At fixed entropy, temperature therefore drops rapidly,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum simulation, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-42f790ea --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-42f790ea --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-75dda26c</span></div>
+          <h3>Orthogonal quantum Krylov diagonalization with time evolution and its relation to quantum phase estimation</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Quantum Krylov diagonalization (QKD) is a candidate for ground-state energy estimation on early fault-tolerant quantum computers, but suffers from an ill-conditioned generalized eigenvalue problem. Orthogonal QKD (OQKD) overcomes this challenge by preparing orthonormal Lanczos vectors, at the price of a block encoding of the Hamiltonian $H$. In this paper we propose an implementation of OQKD in which the only quantum operation is the unitary propagator $U=e^{-iτH}$. Applied to $U$ instead of $H$, the Lanczos construction is driven by the Szegő recursion for orthogonal polynomials on the unit circle, with one complex expectation value per iteration. We call this approach orthogonal quantum…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum communication</p>
+          <pre class="code-block">python3 review.py approve arxiv-75dda26c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-75dda26c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-21a23c68</span></div>
+          <h3>A witness of nonclassical information integration in artificial and living systems</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>A defining feature of many complex systems, from biological brains to artificial neural networks, is their ability to combine information distributed across their constituent parts into a coherent whole. Integrated information seeks to quantify this collective property. A fundamental question then is whether quantum mechanics allows physical systems to integrate information in ways that are inaccessible to classical systems with equivalent local resources. Establishing the presence of quantum processes within individual components is insufficient to answer this question, whilst characterising the complete dynamics of complex networks is generally impractical. Here we introduce an…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-21a23c68 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-21a23c68 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-3eddc05e</span></div>
+          <h3>Palindromic Dirac Walks: Quantum Circuits for Atoms and Molecules</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We show that Dirac quantum walks, which evolve spinors on a lattice in discrete steps, can simulate atoms and molecules in three dimensions, including their dynamics and their interaction with classical and quantum light. The key is the order of the operations in one step. We prove that in three dimensions a walk with one mass rotation per step has the structure of the Dirac equation if and only if this order is a palindrome, and that such a palindromic walk has a mass gap, in which bound states can live, in any number of dimensions. We implement the walks as quantum circuits and simulate them on classical computers. With 26 qubits we obtain the correct shell structure of the hydrogen atom…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-3eddc05e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-3eddc05e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-422c3c34</span></div>
+          <h3>Digital quantum simulation of thermal relaxation asymmetries and a quantum Otto engine on IBM quantum processors</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>However, digital quantum computers natively implement unitary gates, so simulating dissipative dynamics requires embedding non-unitary maps in a larger Hilbert space. Here we combine a Choi-Kraus decomposition of the thermal relaxation map, a unitary dilation of each Kraus operator, state purification and single-qubit tomography into a circuit pipeline, and run it on IBM Quantum superconducting processors. We compare the heating and cooling of a qubit in two- and three-temperature quench protocols, in which the initial states are equidistant from the final one, and we implement a single-qubit quantum Otto cycle. On IBM Aachen, heating is faster than cooling in all three heating-cooling…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum simulation, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-422c3c34 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-422c3c34 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-44c7750d</span></div>
+          <h3>Quantum learning of multiqubit coherence with adaptive local measurements</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We study a quantum learning task, certifying a property of an unknown state from measurements on its copies: how well can single-qubit measurements certify that $N$ qubits hold the coherence of a $W$ state (the single-excitation Dicke state), $ρ_1=c\ket{W_N}\bra{W_N}+(1-c)D_1$, rather than any incoherent state? Each qubit is measured once, and its basis may be chosen from the outcomes already seen. The figure of merit is the Chernoff exponent per prepared state against the worst incoherent state. For measurements in equatorial bases, every incoherent state produces uniformly random outcomes, and the likelihood ratio depends only on the modulus of a planar random walk built from the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-44c7750d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-44c7750d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-7fda3ba1</span></div>
+          <h3>Single-shot universal computation with high-rate codes in the gigaquop regime</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Quantum error correction is required for large-scale computation but comes with substantial overheads in both space and time. High-rate quantum low-density parity-check (qLDPC) codes reduce space overhead, but practical constructions for universal logic typically require O($d$) syndrome extraction rounds per gate, where $d$ is the code distance. Here, we use new finite instances of univariate quadracycle (UQ) codes to develop a high-rate fault-tolerant architecture supporting universal single-shot logic in which each required surgery and magic state injection may be performed in at most two syndrome extraction rounds. These new instances include codes with weight-$12$ checks and parameters…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-7fda3ba1 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-7fda3ba1 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-eddc3d07</span></div>
+          <h3>Probing CO Adsorption on $Rh_{1}Co_{3}-ZSM-5$ Hydroformylation Catalysts using Quantum-Classical Computation</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Design of high-performance catalysts requires accurate modeling of complex catalytic behavior at an atomic level, which remains challenging for traditional classical methods like density functional theory and ab-initio numerical techniques. Hybrid quantum-classical algorithms provide a complementary route for tackling this problem. Here, we present a quantum-classical workflow for the analysis of catalytic processes on current noisy quantum hardware. The workflow is benchmarked by computation of the carbon monoxide (CO) binding energy on $Rh_{1}Co_{3}-ZSM-5$, an effective descriptor to probe the hydroformylation behaviors. This calculation entails consistent basis and energy treatments…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-eddc3d07 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-eddc3d07 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-675608a5</span></div>
+          <h3>Complex-Plane Resonance Statistics Reveal Hidden Time-Reversal Symmetry Breaking in Open Chaotic Systems</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>Resonances of open chaotic systems are the complex eigenvalues of a non-Hermitian effective Hamiltonian. Nevertheless, their spectral statistics are often analyzed using only the resonance positions along the real axis. We demonstrate that such a simplified approach can lead to erroneous conclusions about the time-reversal symmetry of a system. To this end, we experimentally and numerically investigate a quantum graphs wave simulator consisting of a microwave network with a circulator that breaks time-reversal ($\mathcal T$) invariance. We show that its real-axis spectral statistics can mimic those of an incorrect symmetry class. In the dissipationless limit, the spectral statistics of the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-675608a5 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-675608a5 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-911b085f</span></div>
+          <h3>The Tails Matter: Thermal Phase Transitions in Quantum Spin Chains with Fast-Decaying Interactions</h3>
+          <div class="date">2026-12-22 · arXiv · arXiv</div>
+          <p>We show that a one-dimensional quantum spin chain with rapidly decaying interactions can undergo a thermal phase transition even when its Gibbs state is unique, its free-energy density is analytic and its correlations decay rapidly at every positive temperature. The transition is instead quantified by how much local expectation values are affected by conditioning on distant measurement outcomes, which we identify as the breakdown of the local topological quantum order (LTQO) condition for thermal states. For every $0&lt;γ&lt;1$, we construct a 2-body translation-invariant Hamiltonian with interactions decaying as $e^{-s^γ}$ for which LTQO breaks down below a constant temperature. This means…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-911b085f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-911b085f --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
