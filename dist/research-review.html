@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-24</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-6b08fdb7</span></div>
+          <h3>Qubit-Efficient Embedding of Parity-Encoded Hamiltonians in Quantum Annealers</h3>
+          <div class="date">2026-12-24 · OpenAlex · Journal of the Physical Society of Japan</div>
+          <p>The Sourlas–Lechner–Hauke–Zoller (SLHZ) scheme for quantum annealing uses the parity to encode logical variables and has several advantages, but it has not been implemented for large-scale quantum annealers. If the SLHZ-based approach can be implemented on currently available quantum annealers, we can evaluate its performance. An efficient method to embed the parity-encoded model into the hardware graphs of available quantum annealers is one of the key elements for this approach. We propose a qubit-efficient embedding scheme for parity-encoded Hamiltonians on quantum annealers with the Zephyr connectivity. We give an explicit constructive embedding of the interaction graph of an…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-6b08fdb7 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-6b08fdb7 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-61c43280</span></div>
+          <h3>Exceptional-point sensing below the standard quantum limit</h3>
+          <div class="date">2026-12-24 · OpenAlex · Photonics Research</div>
+          <p>Exceptional points (EPs) in non-Hermitian systems involving gain or loss have been shown to simultaneously enhance signals and amplify corresponding noises, resulting in considerably enhanced signal responsivity but finite improvement on the key metrics for sensing performance such as the signal-to-noise ratio (SNR). Here we show in the full quantum regime that the SNR can be drastically enhanced based on the EP in a quadrature squeezing process. In an open quantum system consisting of cavity squeezing, we find that the spectral splitting in the reflection spectrum scales as the square root of the perturbation at the EP-based reflection dip degeneracy (RDD), leading to divergently enhanced…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing, quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-61c43280 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-61c43280 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-f261018a</span></div>
+          <h3>KROME-X: A GPU-ready library for chemistry and microphysics in astrophysical simulations</h3>
+          <div class="date">2026-12-24 · OpenAlex · Astronomy and Astrophysics</div>
+          <p>is a Python pre-processor that writes a complete solver of chemistry and microphysics for each chemical network, widely used in astrophysical simulations. We introduce here ̨romevtwo, a complete rewrite of ̨rome in modern C++, which incorporates updated physics. A code generator translates a declarative network description into a compact core (rates, right-hand side, analytic Jacobian, thermal terms, and tables), which a fixed, header-only runtime integrates with a C++ port of the `backward differentiation formula&#x27; method of Fortran cvode ( ). The physics is validated against legacy ̨rome and independent references. On the legacy test cases, ̨romevtwo reproduces legacy ̨rome to the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-f261018a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-f261018a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-3eaba885</span></div>
+          <h3>Light-induced effective attraction and bound states of ultrafast free electrons</h3>
+          <div class="date">2026-12-24 · OpenAlex · Photonics Research</div>
+          <p>The performance of high-intensity ultrafast electron beams is fundamentally constrained by repulsive space-charge interactions, which degrade coherence and broaden pulses. Current mitigation strategies relying on low-flux beams inherently limit throughput. In this work, we treat the electron beam not as a classical ensemble or non-interacting degenerate Fermi gas, but as an interacting quantum system. We demonstrate that photon-mediated interactions can induce a net attraction between free electrons, supporting spatially correlated pairs within a maintained optical mode. Specifically, within the framework of photon-induced near-field electron microscopy (PINEM), we establish that photon…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-3eaba885 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-3eaba885 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-464038a3</span></div>
+          <h3>The Seduction of the &#x27;Grand Theory&#x27;</h3>
+          <div class="date">2026-12-24 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>How much of what happened between us can I leave out and still be right about what I owe you? Suppose I’m recording you and accidentally send a painfully loud signal through your headphones. You scream. I’m distressed by the sound of your screams. I turn down the volume. Which volume? This essay examines the relationship between abstraction and moral philosophy. Beginning with David Hume’s competing assessments of the virtues of explanatory simplicity, I consider a problem of universal normativity. Is there anything I could do to you that would wrong you regardless of how either of us had evolved, what either of us had been taught, or what sorts of beings we happened to be? The inquiry…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-464038a3 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-464038a3 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-daafbf7a</span></div>
+          <h3>QUANTUM-EFFICIENTNET FOR DUAL-ATTENTION CONVOLUTIONAL NEURAL NETWORK FOR BRAIN TUMOR ANALYSIS USING MULTI-MODALITY IMAGING BASED BANYAN TREE GROWTH OPTIMIZATION ALGORITHM</h3>
+          <div class="date">2026-12-24 · OpenAlex · Biomedical Engineering: Applications, Basis and Communications</div>
+          <p>Multi-modality imaging for Brain Tumor Analysis incorporates MRI, CT, and PET to enhance tumor detection, segmentation, and diagnosis. By combining structural, functional, and molecular data, this method improves accuracy in identifying tumor boundaries and predicting treatment outcomes, often employing advanced techniques like deep learning, GANs, and attention mechanisms. But the existing methods have a lot of disadvantages, such as low precision, low accuracy, and high error rate. To overcome these problems, a Quantum-EfficientNet for Dual-Attention Convolutional Neural Network-based Banyan Tree Growth Optimization Algorithm for Brain Tumor Analysis Using Multi-Modality Imaging…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-daafbf7a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-daafbf7a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-f0ce2618</span></div>
+          <h3>Minimum dissipation in Markov rings from relaxation and current fluctuations</h3>
+          <div class="date">2026-12-24 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>We prove that the dissipation–coherence bound σ ≥ λ_I²/λ_R holds for every finite single-cycle Markov network with positive bidirectional rates whose slowest nonstationary mode is a complex pair −λ_R ± iλ_I with λ_I ≥ λ_R. Here σ is the steady-state entropy production rate in units of k_B. This settles, for single cycles in this regime, the spectral bound conjectured by Oberreiter, Seifert and Barato (Phys. Rev. E 106, 014106, 2022), which is known to fail for general networks. The threshold is exact. For every ratio 0 &lt; λ_I/λ_R &lt; 1 there is a finite ring that violates the bound. Further results: For λ_I ≥ λ_R, the sharp minimum of σ at fixed ring size, attained only by rings with uniform…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-f0ce2618 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-f0ce2618 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ef67a950</span></div>
+          <h3>Morita Equivalence and Quantum Complementarity in M2-Branes</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>A perfect finite pairing associated with a level-restricted torsion in compactified M2-branes determines a marked Weyl--Heisenberg $*$-algebra. We establish its isomorphism with the Weyl algebra of the MUF formalism and construct explicit invertible Morita bimodules. The correspondence preserves correlators and quantum complementarity, yielding arithmetic constraints on MUB and real SIC fiducials. Tannakian reconstruction recovers the finite central extension and its tensor structure. Subgroup projection modifies holonomy observables and quantum overlaps while preserving ordinary Morita equivalence. We further obtain a sufficient criterion for torsion-induced spectral multiplicities in a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-ef67a950 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ef67a950 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-326ffd7d</span></div>
+          <h3>Explicit logarithmic-depth block encodings of the Fermi-Hubbard model</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Block encodings are fundamental building blocks of quantum algorithms and often dominate their implementation cost. We construct explicit block encodings of the Fermi-Hubbard model on open chains and rectangular lattices within the Fast One-Qubit Controlled Select LCU (FOQCS-LCU) framework. By encoding Pauli operators directly rather than their term indices, we reduce the SELECT oracle to two Clifford layers and exploit the structure of the fermionic Hamiltonian for efficient ancilla state preparation. Assuming all-to-all connectivity and parallel execution of disjoint gates, our block encodings for an $N$-site model achieve $O(\log N)$ depth on $O(N)$ qubits, reducing the space-time…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-326ffd7d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-326ffd7d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d28ded16</span></div>
+          <h3>Classical Simulation of Quantum Annealing via Coherent Cores</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>We employ coherent-core simulation (CCS) to study the dynamics of disordered quantum Ising magnets realized on D-Wave&#x27;s Advantage2 processor. The idea behind CCS is that predicting a physical quantity may only require retaining a subset of the quantum correlations generated during the evolution. Here, we investigate to what extent spin correlations can be recovered from the quantum dynamics of smaller regions of the lattice. At short annealing times, we reconstruct the correlators from independent simulations of overlapping regions by exploiting representations in which the correlations exhibit a more local structure. For a 64-spin lattice at annealing times of 2 and 7ns, we obtain mean…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-d28ded16 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d28ded16 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d0d3f175</span></div>
+          <h3>Where does the charge go? Encrypted quantum cloning under a conservation law</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Encrypted quantum cloning distributes an unknown qubit among several encrypted signals, each recoverable with a shared key. We ask what quantum confidentiality costs when the encoder must respect a conservation law and so be covariant under a $U(1)$ symmetry with a transversal charge, and answer it by following where the logical charge goes. A charge budget set by the access structure shows that perfect recovery confines the input-dependent charge to the intersection of the authorized sets, which in encrypted cloning is the key; covariance, perfect recovery and a secret key are therefore incompatible. Perfect secrecy of every individual share instead forces the whole logical charge into a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-d0d3f175 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d0d3f175 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-21fe9de0</span></div>
+          <h3>Complexity of Real-Time Quantum Impurity Dynamics</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Static properties of quantum impurity models are classically polynomial-time, whereas general real-time evolution is BQP-complete. We locate the boundary for real-time correlators in the correlated thermal state. For O(1) orbitals and piecewise-analytic fermionic baths, we give a $2^{O(\log^2((t+β)/δ))}$-time algorithm at all temperatures (including driven models) and an $Ω(\log^2)$ gapless $T=0$ mode lower bound. Contractive Bethe-lattice DMFT runs unconditionally--without smooth iterates, which fail at $U=0$--in time $((1+Λ_{\mathrm{imp}}+t_*)L_{\mathcal{C}}/δ)^{O(\log(1/δ)/\log\log(1/δ))}$. The cost is polynomial for gapped $T=0$ baths, Gaussian baths at any fixed $β\ge 0$, and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-21fe9de0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-21fe9de0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-9ed8a73a</span></div>
+          <h3>Universal multi-time correlations in non-conventional fluctuating hydrodynamics</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Time-ordered multi-time correlators characterize nonlinear response and higher-order fluctuations in quantum many-body systems and are now directly accessible in a variety of experimental platforms. At late times, multi-time cumulants of conserved densities are governed by classical hydrodynamics and display universal behavior, as recently obtained using effective field theory. Here, we show how to derive this behavior for time-ordered correlations directly from fluctuating hydrodynamics, beyond ordinary diffusion and for generic non-Gaussian initial states. As an illustrative example, we consider systems that conserve multipole moments of a charge, which exhibit subdiffusive…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-9ed8a73a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-9ed8a73a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1a10e5fe</span></div>
+          <h3>When convergence tests mislead: Truncated simulations of the 127-qubit kicked-Ising circuit graded against exact values through ten steps</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>How reliably does agreement between simulations predict accuracy? We use numerically exact values of $\langle Z_{62}\rangle$ through ten steps of the 127-qubit kicked-Ising circuit to grade the first estimate a stopping rule would return. On a dense sequence of Pauli term caps, three successive runs agree within $0.02$ at every interior angle yet give an inaccurate answer at five of six tested depths. Starting the same sweep at $10^5$ terms gives two wrong answers and one abstention. In a separate comparison, disagreement with a tensor network using belief-propagation readout flags inaccurate Pauli grids even when both methods fail. This check also rejects some accurate estimates. We…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum simulation, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-1a10e5fe --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1a10e5fe --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-4e030237</span></div>
+          <h3>Lossless Sequential Readout of Quantum Sensors</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Measuring ancillas sequentially after they interact with a quantum sensor can lose information about the parameter, even with an optimal final sensor measurement. For a pure joint sensor-ancilla state, this loss equals four times the variance of the conditional Berry connection across measurement records. Extracting all the information about the parameter at time $T$ requires measurement bases that keep this connection constant. For feedback-free interactions, backward propagation from $T$ pre-computes sensor operators, the compensators, which allow us to determine each lossless measurement basis without constructing unmeasured ancillas. For time-homogeneous mixing channels, a single…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-4e030237 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-4e030237 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-b10bf454</span></div>
+          <h3>Maximally universal quantum protocols</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Asymptotic rates in quantum information theory are usually derived for i.i.d. sources $ρ^{\otimes n}$ of a known state $ρ$, but protocols can often be made robust either against uncertainty in $ρ$, or a relaxation of the i.i.d. assumption. We ask, for a given task and rate: What is the largest class of sources, closed under permutations of the sites, on which a single universal protocol succeeds? For many tasks this has a surprisingly simple answer: It contains all (possibly non-i.i.d.) sources whose de Finetti measure after a random permutation is asymptotically supported on states for which the task is possible at the given rate in the i.i.d. setting. In particular, we show that an…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-b10bf454 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-b10bf454 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-7de75172</span></div>
+          <h3>Addressable T Gates on Good Quantum LDPC Codes via p-adic Chern--Simons Theory</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>We construct asymptotically good quantum LDPC and quantum locally testable codes supporting a linear number of parallelizable and addressable transversal $R_\ell$ phase gates at any level $\ell \ge 2$ of the Clifford hierarchy. Conceptually, the construction realizes a non-Archimedean abelian Chern--Simons theory with Kaluza--Klein compactification. Taking a compact Bott tower carrying the odd self-intersection of $\CP$ as the internal space, we fiber it over a Ramanujan cubical complex and tensor with a sheaf of $\SL_2$ spin representations, importing the self-intersection into the code complex. Iterated Pontryagin squaring realizes this self-intersection as a modulo-$2^\ell$ phase,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-7de75172 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-7de75172 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-46f84784</span></div>
+          <h3>Approximate Nash equilibria in zero-sum games via Heisenberg-scaling quantum estimation</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Approximate Nash equilibria of zero-sum games underlie linear programming, robust optimization and adversarial learning, with equilibrium error measured by the duality gap, the sum of the players&#x27; maximal gains from unilateral deviation. By exploiting the Heisenberg scaling of quantum expectation value estimation, we give a hybrid classical-quantum algorithm that computes an $ε$-approximate equilibrium of an $n\times m$ bounded-entry game with $\tilde{O}((n+m)ε^{-4/3})$ entry queries. To our knowledge, this is the first entry-query algorithm for general bounded-entry zero-sum games to improve on the $ε^{-2}$ accuracy dependence of classical sampling in a regime where its query bound is…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-46f84784 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-46f84784 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-00cf0032</span></div>
+          <h3>Shallow Cliffords and stabilizer states on the line</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>We propose new constructions for Clifford circuit synthesis and stabilizer state preparation when the qubits are connected in a line. Our constructions aim at reducing the two-qubit gate depth of circuits which is one of the main sources of error in near-term quantum advantage experiments. For $n$-qubit Clifford operators our construction achieves a depth of $6n$ ($5n$ up to qubit permutation), improving on the previous state-of-the-art result of $7n-4$ by Maslov and Yang. For stabilizer state preparation, our construction achieves a depth of $n+\lceil n/2 \rceil+3$ ($n+3$ up to qubit permutation), improving on the previous best result of $2n-2$ by Maslov and Roetteler. We show numerically…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-00cf0032 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-00cf0032 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-eedb0da2</span></div>
+          <h3>Quantum signal processing by nondemolition measurements</h3>
+          <div class="date">2026-12-23 · arXiv · arXiv</div>
+          <p>Can we identify the frequency of a quantum signal and still have the signal available after the measurement? We describe a quantum nondemolition measurement of discrete momentum using controlled translations and a single reusable ancilla. On a ring of $2^n$ sites, $n$ successive binary measurements identify an exact Fourier mode and leave it unchanged up to a global phase. The procedure requires neither a reference state nor access to the signal&#x27;s preparation unitary. For a superposition, one run selects one mode with its Born probability. Applied to the exponent register in quantum order finding, this readout reproduces Shor&#x27;s Fourier sampling distribution. The order must then be inferred…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-eedb0da2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-eedb0da2 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
