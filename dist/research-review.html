@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-25</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-8f00b19f</span></div>
+          <h3>Quantum optics with native excitations of a quantum magnet</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Controlled quantum excitations offer a way to investigate the dynamics of correlated matter. We construct a source of clean, propagating excitations native to a quantum-critical spin chain by driving a local Zeeman defect. In the ideal continuum theory, we show that a linear Zeeman-ramp protocol produces linear superpositions of outgoing Majorana modes propagating to the right and left. These modes represent clean excitations that are minimally entangled with the Majorana sea, namely, they do not leave behind additional particle--hole excitations. The long-range coherence and entanglement of these modes can enable nonclassical quantum-optical probes of spin dynamics. We determine driving…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-8f00b19f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-8f00b19f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-2d56be52</span></div>
+          <h3>Automating Coherent-Error Compensation with a Learned Quantum Compiler</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit. Existing context-aware compilers rely on manually chosen diagnostics and hand-derived correction rules that may require redesign when hardware changes. We present a learning-based quantum compiler that jointly learns what to measure on the hardware and how to use those measurements to correct a target circuit. For a given circuit, a learned selector chooses a bounded set of short probes, and a graph neural network combines their measured responses with circuit structure to select legal correction…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-2d56be52 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-2d56be52 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ae008ec5</span></div>
+          <h3>Classical Obfuscation of Quantum Channels</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An obfuscated program consists of a public string and hidden classical functions queried in superposition. Evaluation applies the circuit&#x27;s channel with exponentially small error, even on entangled inputs, and needs no quantum memory between uses. Prior obfuscators for general quantum circuits output a quantum state holding authenticated magic states. Our evaluator instead prepares a circuit-independent state by querying the classical functions and teleports every gate, including non-Clifford gates, through Bell…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-ae008ec5 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ae008ec5 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-35d8e003</span></div>
+          <h3>Continuous Symmetry Breaking and Multi-partite Entanglement Witness</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Quantum Fisher information (QFI) has emerged as a key quantum information tool to characterize multi-partite entanglement in condensed matter systems. In this work, we investigate the properties of QFI in ground states with spontaneously broken continuous symmetries. We derive a rigorous lower bound of the QFI, relating it directly to the dispersion of Goldstone modes. We show how this nonperturbative bound guides numerical calculations on finite-size clusters. This is done using two exemplary antiferromagnetic Heisenberg models, respectively defined on the square lattice and a one-dimentional comb lattice. Our results demonstrate a systematic way of finding local observables that maximize…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-35d8e003 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-35d8e003 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-7ff7a8fe</span></div>
+          <h3>Classifying transversal non-Clifford gates on quantum LDPC codes via cohomology operation and topology: generating the full diagonal Clifford hierarchies</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>We develop a classification of the constant-depth logical gates of quantum low-density parity-check (qLDPC) codes that arise from cohomology operations and topology. Its guiding principle is that a gate is determined by two pieces of data: the cohomology operation, which fixes the operator and the type of intersection of logical membranes that it counts, and the underlying topology. The topology enters through a topological primitive, a simple manifold on which the gate is read off, and a \emph{morphism}, an intersection-preserving map that carries the primitive into a code complex including a sheaf complex originated from category theory. We carry out the program for the higher Pontryagin…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-7ff7a8fe --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-7ff7a8fe --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-96b39dfe</span></div>
+          <h3>Trading qubit count for runtime in fermionic quantum computation and simulation</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Quantum computation and many-body simulation are limited by the number of qubits available in current quantum devices, making it highly desirable to reduce the number of qubits that quantum algorithms require. In this work, we consider circuits of matchgates (equivalent to non-interacting fermionic evolutions) supplemented with non-Gaussian gates acting on the first two qubits, which constitute a universal model of quantum computation. We propose two methods that remove qubits from such circuits (i.e., reduce their width) with the help of efficient classical processing. The first method identifies and removes all qubits that the non-Gaussianity does not reach under operator spreading. The…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum simulation</p>
+          <pre class="code-block">python3 review.py approve arxiv-96b39dfe --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-96b39dfe --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-01c215d5</span></div>
+          <h3>No Liouvillian Formula for the Relative Entropy of Entanglement of Two Qubits</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>For almost all full-rank two-qubit entangled states, within any nonempty open interval in which the state remains entangled, the relative entropy of entanglement as a function of the white-noise fraction admits no Liouvillian expression. We rotate a Bell-diagonal state while keeping its spectrum fixed. On a fixed entangled interval, the relative entropy of entanglement is an elementary function of the white-noise fraction at zero rotation. For any sufficiently small nonzero rotation parameter, it is non-Liouvillian. Nevertheless, the Taylor series in the rotation parameter still converges, and the coefficients of all orders are elementary functions of the white-noise fraction. When two…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-01c215d5 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-01c215d5 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-54657194</span></div>
+          <h3>Conditional Entanglement of Mutual Information is Dimension-Independent Faithful</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Let $T$ denote half the trace-norm distance from a bipartite state $ρ$ to the separable set. We prove that the conditional entanglement of mutual information in bits satisfies $E_I(ρ)\ge T^2/\ln 2$. The constant is optimal uniformly in dimension. In fact, $2E_I$ dominates the measured relative entropy of entanglement with unrestricted measurements. The main step is a weighted Hilbert--Schmidt inequality which retains the two auxiliary marginals in the definition of $E_I$. Its proof combines a cyclic trace identity for completely positive maps with a tensor-power theorem of Nilsson. We compute $E_I$ on the normalized antisymmetric projector and on an interval of Werner states. The ratio to…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-54657194 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-54657194 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-8d503b64</span></div>
+          <h3>A Superquadratic Quantum Speedup in the Random Oracle Model</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>We study classical simulation of quantum query algorithms in the random oracle model, where the input is a uniformly random bit string. Aaronson and Ambainis conjectured that such a simulation is possible on most inputs with only polynomial query overhead. Their conjecture has since been proved, leaving open the question of how large a polynomial speedup is possible. The TRIBES function gives a quadratic separation between quantum and classical query complexity in this setting. Do $O(T^2)$ classical queries always suffice to simulate a $T$-query quantum algorithm? We show that classical simulation can require $Ω(T^{2+δ})$ queries in expectation for an absolute constant $δ&gt;0$. This holds…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-8d503b64 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-8d503b64 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1f735333</span></div>
+          <h3>There is silence in the primes</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>We propose a quantum-measurement approach to the zeros of the Riemann zeta function and Dirichlet $L$ functions, in which arithmetic information is encoded in the detector rather than in the Hamiltonian. The universal reference dynamics is generated by the Berry--Keating dilation Hamiltonian, while normalizable arithmetic detectors exhibit dark spectral points that coincide exactly with the zeros on the critical line. The multiplicity of a zero governs the response at finite energy resolution, and certain deformations of the primes leave the dark points invariant. We propose a quantum Hall realization in which arithmetic zeros emerge from the suppression of coherent tunneling into an…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-1f735333 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1f735333 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-0096ed75</span></div>
+          <h3>Exact Locality Bound for Two-Qubit Werner States</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Whether general quantum measurements can reveal Bell nonlocality in states that are local under projective measurements is a long-standing open question. We prove that they cannot for two-qubit Werner states: a local hidden-variable (LHV) model for arbitrary positive operator-valued measures (POVMs) on both parties exists if and only if the visibility satisfies $v \leq 1/K_G(3)$, the exact projective threshold, where $K_G(3)$ is the Grothendieck constant of order three. These are the first entangled states whose nontrivial Bell-locality threshold is proved unchanged under POVMs. Our proof first explicitly lifts any projective LHV model, at the same visibility, to one in which one party…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-0096ed75 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-0096ed75 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ad39c93a</span></div>
+          <h3>Quantum theory from correlations</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Quantum mechanics describes nature through an abstract mathematical formalism, yet experiments record only the statistics of their outcomes. Do these statistics force the formalism, or could a different theory reproduce them? Here we show that the correlations of a single experiment can certify that a theory contains quantum mechanics. We work in a finite-dimensional framework in which a theory allows any deterministic operation it can approximate to arbitrary accuracy. We also assume information causality, under which the information a receiver can gain about independent random bits, summed over all possible requests, cannot exceed the number of bits sent. If such a theory reproduces the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-ad39c93a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ad39c93a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-f6636967</span></div>
+          <h3>And spacetime emerges as already being</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the wavefunction collapse, and the value-indefiniteness due to quantum contextuality. At the Fifth Spacetime Conference I proposed that the 4D spacetime is post-determined so that all past and future measurements have globally consistent results. This seems controversial since in the temporal picture it appears as requiring a conspiratorial fine tuning of the initial conditions. Apparently…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-f6636967 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-f6636967 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-641956e5</span></div>
+          <h3>Tunable Coupling Scheme with Control-Free Coupler for Two-Qubit Gates</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>The superconducting platform is a leading candidate for fault-tolerant quantum computing (FTQC), where tunable couplers are key to fast, high-fidelity two-qubit gates. Conventional tunable couplers require a dedicated control line, adding crosstalk, wiring and packaging complexity, and calibration overhead. Here we propose a mutual-inductance coupling model whose effective coupling is tuned by the qubit frequency rather than the coupler frequency, eliminating the coupler&#x27;s control line. A simple stepwise optimization suffices to identify the controlled-Z operating point, and the simulated gate reaches a fidelity exceeding 99.99\% within 47.5 ns in the absence of decoherence. Moreover, at…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-641956e5 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-641956e5 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-74802e4b</span></div>
+          <h3>Bandwidth Overshoot in Quantum Feature Maps Under Distribution Shift</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Quantum feature-map bandwidth controls the geometry and sensitivity of quantum representations, yet it is typically selected using validation data from the source distribution. Whether this bandwidth remains suitable under distribution shift is less understood. We investigate this question using periodic ($R_Y$) and Gaussian radial basis function (RBF) fidelity kernels across three medical imaging distribution shifts and four same-source controls. All experiments used noiseless simulations, with preprocessing fitted exclusively on source data and hyperparameters selected through source validation. Across all three shifts, both kernel families exhibited bandwidth overshoot. The…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-74802e4b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-74802e4b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d99e5496</span></div>
+          <h3>Deterministic nonlinear optics in the two-mode Rabi model using fast automated effective Hamiltonian generation</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Avoided crossings are central to understanding the Quantum Rabi Model and its generalizations in the ultrastrong coupling regime, where a wide variety of nonlinear optical phenomena emerge in the single- and few-photon limit. Such avoided crossings intrinsically involve treating nearly degenerate energy levels. Degenerate perturbation theory is ideally suited to constructing effective Hamiltonians for the degenerate subspace. We have developed and released python code that automatically constructs symbolic and numerical effective Hamiltonians to arbitrary order in perturbation theory, along with the Wynn/Padé re-summation, and non-perturbative methods for constructing the same effective…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-d99e5496 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d99e5496 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-875fac74</span></div>
+          <h3>Hiding and Revealing Spatial Bath Correlations in Local Spectra via Quantum Interference</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Spatial bath correlations govern path coherence and are often probed at two sites. In networks with real hopping, a local electron-addition spectrum is blind to all vibrational correlations between accessible arms if and only if interference cancels bare interarm transfer at all times. In an Aharonov-Bohm cage a static gate restores transfer at fixed flux. For real linear coupling to thermal harmonic modes at fixed temperature and local force spectra, one gated spectrum determines the cross spectrum and predicts the full two-arm visibility curve, including revivals, under pure dephasing. In a spring chain it reveals velocity correlations even when the equal-time force covariance vanishes.…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-875fac74 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-875fac74 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ea76f4f2</span></div>
+          <h3>An ancilla-assisted framework for frequency-encoded quantum information processing</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Frequency-encoded photonic systems offer a natural route to high-dimensional quantum information processing, but measurements of coherence between frequency bins often require fast modulation or time-resolved detection, together with a stable timing reference to avoid effective dephasing in the frequency-bin basis. In this work, we develop an ancilla-assisted framework for dephasing-free frequency measurements, in which the measurement is programmed by a reference optical field that shares the signal&#x27;s phase evolution and is implemented using linear optics and time- and frequency-non-resolving detectors. We derive the effective measurements induced by single-photon and coherent-state…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-ea76f4f2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ea76f4f2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-879567d3</span></div>
+          <h3>TimeLeap: Towards Real-Time Decoding of Atom Loss Using Revocable Belief Propagation</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Atom loss in neutral-atom quantum computers introduces correlated errors. Loss is detected only at readout, potentially after a significant delay and without revealing when it occurred, complicating real-time quantum error correction. We present TimeLeap, a streaming belief-propagation (BP) decoder that handles atom loss on a fixed decoding graph. TimeLeap reuses messages across windows, stops when the commit region is consistent, and can revise the most recently committed round. On a 256-round bivariate bicycle (BB144) memory circuit under depolarizing noise, TimeLeap with a four-round window reduces failures by 34-52% and edge updates by 95-98% relative to the best conventional sliding…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-879567d3 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-879567d3 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-3c3d9f20</span></div>
+          <h3>Pulsed optical gating of a semiconductor quantum dot</h3>
+          <div class="date">2026-12-24 · arXiv · arXiv</div>
+          <p>Controlling the charge state of an individual quantum dot (QD) is essential for realizing bright and coherent single-photon sources. This usually relies on electrical gating, which requires complex device architectures, or on continuous-wave (cw) optical gating, which leads to a continuous background photon emission. Here we stabilize the charge state of a single QD all-optically using pulsed non-resonant excitation in the wetting layer. We show that the QD can be initialized in a charged state that remains stable on a microsecond timescale. By combining this pulsed optical gating technique with phonon-assisted quasi-resonant excitation, we demonstrate the generation of single photons free…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-3c3d9f20 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-3c3d9f20 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
