@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-26</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a872338d</span></div>
+          <h3>MATCH-HSQC: A Broadband Multiplicity-Edited 2D HSQC NMR Experiment Tolerant to Wide 1 J CH Coupling Variations</h3>
+          <div class="date">2026-12-26 · OpenAlex · ACS Omega</div>
+          <p>Multiplicity-edited 2D HSQC NMR experiments represent the methods of choice for the rapid structural elucidation and carbon editing of small molecules. Typically, the delays during the editing step are optimized for an average heteronuclear coupling constant of around 145 Hz. When molecules exhibit significant heterogeneity with very different 1JCH coupling constants, severe signal attenuation and a high risk for structural misinterpretations exist. Although matched-sweep adiabatic pulses can partially mitigate 1JCH-mismatch errors, these limitations persist. Here, we introduce MATCH-HSQC (Multiplicity Assignment Tolerant to Coupling Heterogeneity HSQC), a modified edited-HSQC variant. By…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials, foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-a872338d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a872338d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-423d3da4</span></div>
+          <h3>Faithful action of braid group on bosonic extensions</h3>
+          <div class="date">2026-12-25 · OpenAlex · Proceedings of the Japan Academy, Series A, Mathematical Sciences</div>
+          <p>The braid group action on the bosonic extension $\widehat{\mathcal{A}}$ of the quantum group $\mathcal{U}_{q}(\mathfrak{g})$ has been introduced in recent works, and it can be regarded as a generalization of Lusztig’s symmetries on $\mathcal{U}_{q}(\mathfrak{g})$. In this note, we prove the faithfulness of this braid group action.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-423d3da4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-423d3da4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-e3907c22</span></div>
+          <h3>Spectral Duality and Thermodynamic Bounds on Finite-Frequency Fluctuation Responses</h3>
+          <div class="date">2026-12-25 · OpenAlex · Chinese Physics Letters</div>
+          <p>Fluctuation-response relations encode fundamental constraints on non-equilibrium systems. While time-domain static response is bounded by activity and entropy production, finite-frequency thermodynamic bounds for time-dependent perturbations remain largely unexplored. Here, we find a finite-frequency response-duality relation in non-equilibrium Markov jump processes. For state-current observables, the ratio between the spectral responses to kinetic-barrier and entropic-force perturbations is frequency-independent and gives the single-transition entropy production. The response-duality relation provides a method for measuring the single-transition entropy production from spectral response…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-e3907c22 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-e3907c22 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-32ca1ea2</span></div>
+          <h3>Primordial black holes spin from cosmological first-order phase transitions</h3>
+          <div class="date">2026-12-25 · OpenAlex · Communications in Theoretical Physics</div>
+          <p>The stochastic bubble nucleation during cosmological first-order phase transitions leads to variations in the phase transition initiation times across different Hubble volumes, thereby generating non-Gaussian density perturbations in regions with delayed transitions. Based on the accumulation mechanism and the false vacuum island model . This paper investigates the spin angular momentum of primordial black holes formed from nonspherical collapse. By introducing the nucleation history integration method, without assuming a Gaussian distribution, we calculate the expectation values and variances of the semi-axis lengths of overdense ellipsoidal regions, combined with the statistical…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-32ca1ea2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-32ca1ea2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-e1a1b9b9</span></div>
+          <h3>Klein–Gordon Oscillator Subjected to Time-like Aether-like Lorentz Symmetry Violation and to a Radial Space-like Background</h3>
+          <div class="date">2026-12-25 · OpenAlex · AppliedMath</div>
+          <p>We investigate bound-state solutions of the Klein–Gordon oscillator for spin-0 particles in the presence of aether-like Lorentz-symmetry violation. The Lorentz-violating effects are introduced through a nonminimal derivative coupling involving a fixed background vector field, and two physically distinct configurations are considered. We consider two background configurations: a uniform time-like aether-like background, vμ=(a,0), and a position-dependent radial space-like background, vμ=(0,b). The latter is not a uniform all-pervading aether field, but an effective radial background. In both cases, after separating the temporal, radial, and angular variables, the modified radial equation is…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-e1a1b9b9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-e1a1b9b9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-801320f4</span></div>
+          <h3>Computational Modeling of Functionalized Graphene Quantum Dots Binding to Tau Fibrils in Alzheimer’s Disease</h3>
+          <div class="date">2026-12-25 · OpenAlex · The Journal of Physical Chemistry B</div>
+          <p>The aggregation of Tau protein into straight filaments (SFs) and paired helical filaments (PHFs) is central to Alzheimer’s disease pathology and a key target for therapeutic inhibition. Graphene quantum dots (GQDs) are biocompatible nanomaterials that have shown promise in inhibiting amyloidogenic protein aggregation across related neurological pathologies. The effect of GQD functionalization on interactions with Tau aggregates (TAs) remains poorly understood, though recent evidence suggests that anionic GQDs are effective inhibitors of Tau aggregation. In this study, we survey how GQD functionalization influences binding to SFs and PHFs to guide future development of therapeutic GQDs. We…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-801320f4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-801320f4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-67829d40</span></div>
+          <h3>Topological surface altermagnets in SSH-stacked magnetic layers</h3>
+          <div class="date">2026-12-25 · OpenAlex · Chinese Physics Letters</div>
+          <p>Surface altermagnetism enables momentum-dependent spin splitting at the boundaries of conventional anti-ferromagnets, broadening the range of compensated magnetic systems available for spintronics. Here we study topological surface altermagnetism in a stack of two-dimensional magnetic layers coupled in a Su-Schrieffer-Heeger pattern. The bulk remains a spin-degenerate antiferromagnet, while the reduced symmetry of an individual boundary allows altermagnetic surface states to emerge within the projected bulk gap. The two surfaces have opposite spin polarizations with d -wave momentum dependence. We propose applying a perpendicular electric field to distinguish their spin-dependent transport…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-67829d40 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-67829d40 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-fcb2c398</span></div>
+          <h3>Metallic Gross-Neveu criticality and superconductivity on the SO(3) SLAC fermion</h3>
+          <div class="date">2026-12-25 · OpenAlex · Communications in Theoretical Physics</div>
+          <p>The realization of Dirac criticality beyond the conventional Gross-Neveu-Yukawa (GNY) paradigm has become a major frontier in condensed matter physics. In this work, we introduce an SO(3)-symmetric bilayer SLAC fermion model with tunable inter-layer interactions that exhibits a rich quantum phase diagram. As the interaction strength increases, the system undergoes two distinct phase transitions. The primary transition is a continuous boundary separating a Dirac semimetal (DSM) from an SO(3)-broken ordered phase. Crucially, this transition evades the standard GNY universality class because the emergent order only gaps out a subset of the itinerant fermions. Using large-scale quantum Monte…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-fcb2c398 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-fcb2c398 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-d0654727</span></div>
+          <h3>Probing and Manipulating Quantum Materials with Strong-field Terahertz and Mid-infrared Radiation</h3>
+          <div class="date">2026-12-25 · OpenAlex · Chinese Physics B</div>
+          <p>Emergent phenomena in quantum materials arise from interactions among different degrees of freedom. Identifying these interactions and establishing their roles in ordered states are central problems in condensed-matter physics and provide a basis for controlling material properties. Many relevant low-energy excitations and gaps lie in the terahertz (THz) and mid-infrared (MIR) range, where intense phase-stable fields can both interrogate nonlinear dynamics and drive selected degrees of freedom far from equilibrium. This review surveys recent progress in probing and manipulating quantum materials with strong-field THz and MIR radiation, with emphasis on nonlinear electronic dynamics,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-d0654727 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-d0654727 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-1d35a85d</span></div>
+          <h3>A comparative study on the immobilization of organic-inorganic polyoxometalates hybrids onto gold electrodes: Direct versus indirect, covalent versus electrostatic grafting</h3>
+          <div class="date">2026-12-25 · OpenAlex · Polyoxometalates</div>
+          <p>We explored the conditions of the covalent grafting of organic-inorganic polyoxometalate hybrids onto gold using two basic reactions: the peptide-type coupling between a functionalized POM and a preformed organic self-assembled monolayer and the direct attachment of a thiol-terminated POM. We aimed at demonstrating that the variability of the POM loading is an inherent parameter of chemical reactions carried out under heterogeneous conditions that should be systematically assessed. Mitigation measures include a careful preparation and characterization of the substrates at every step before the final POM anchoring. Moreover, a very fast electron transfer across a gold microelectrode and a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-1d35a85d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-1d35a85d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-68a46725</span></div>
+          <h3>The Acridine Polymorph Landscape: Characterization and Selective Control by Additives</h3>
+          <div class="date">2026-12-25 · OpenAlex · Crystal Growth &amp; Design</div>
+          <p>Polymorphism in molecular crystals presents a major challenge for controlling crystallization. Here, we combine experiment and theory to characterize the polymorph landscape of acridine and investigate its selective control by additives. Melt crystallization experiments resolve the previously unknown structure of form VIII, while topological crystal structure prediction recovers all seven known unsolvated polymorphs with determined crystal structures. Combining a fine-tuned machine-learned interatomic potential with anharmonic free energy calculations reproduces the experimentally observed stability relationships and reveals a shallow free energy landscape. Finally, experimentally observed…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-68a46725 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-68a46725 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-7290cb73</span></div>
+          <h3>Quantum Computing and the Future of Data Security: Opportunities and Challenges for Digital Infrastructure</h3>
+          <div class="date">2026-12-25 · OpenAlex · ACADEMIA Tech Frontiers Journal</div>
+          <p>The swift advancement of quantum computing poses considerable promise and worry to the security of digital infrastructure. Quantum machines promise tremendous advances in computation, optimisation and simulation, but a strong enough fault-tolerant quantum computer would be capable of cracking the public-key cryptographic systems used to safeguard online banking, communications between governments, cloud services and critical infrastructure in general. This study focused on the implications of quantum computing for the current digital security infrastructure by exploring professionals&#x27; awareness of quantum computing, their perception of threats to classical encryption, and their…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum communication</p>
+          <pre class="code-block">python3 review.py approve openalex-7290cb73 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-7290cb73 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a6b3da3c</span></div>
+          <h3>Design and Numerical Optimization of High-Efficiency BaTiO3 Perovskite Solar Cells via Dual Charge-Transport Architecture</h3>
+          <div class="date">2026-12-25 · OpenAlex · Journal of Applied Engineering Science &amp; Technology</div>
+          <p>Lead-free ferroelectric oxide photovoltaics present a promising pathway toward environmentally sustainable and chemically stable solar energy conversion. In this study, we designed and simulated a novel lead-free barium titanate (BaTiO3) heterostructure incorporating dual electron-transport layers (i-ZnO/SnO2) and dual hole-transport layers (NiO/Cu2O) using the Solar Cell Capacitance Simulator (SCAPS-1D). The baseline device architecture (FTO/i-ZnO/SnO2/SrTiO₃/BaTiO3/NiO/Cu2O/Au) yields 13.12% efficiency, with an open-circuit voltage (Voc) of 1.2479 V, a short-circuit current density (Jsc) of 12.23133 mA/cm2, and a fill factor (FF) of 85.94% under standard conditions. Systematic parametric…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-a6b3da3c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a6b3da3c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-9f4e1f85</span></div>
+          <h3>Leveraging Quantum Algorithms Used for Optimization</h3>
+          <div class="date">2026-12-25 · OpenAlex · Journal of Applied Engineering Science &amp; Technology</div>
+          <p>Quantum optimization has surfaced as a significant field of study due to the capability of quantum computers to tackle complex optimization challenges. However, the performance and practical applicability of quantum optimization methods vary considerably according to the problem structure, algorithm, hardware platform, implementation strategy, and limitations of current Noisy Intermediate-Scale Quantum (NISQ) devices. This study presents a structured comparative analysis of representative quantum optimization approaches, including the Quantum Approximate Optimization Algorithm (QAOA), Variational Quantum Eigensolver (VQE), quantum annealing, Quantum Adiabatic Algorithm (QAA), Grover&#x27;s…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-9f4e1f85 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-9f4e1f85 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-690f59b6</span></div>
+          <h3>Coplanar QCA circuit evaluation and Boolean validation for RGB image masking</h3>
+          <div class="date">2026-12-25 · OpenAlex · Next Energy</div>
+          <p>Digital image processing applies repeated transformations to pixel data. In red, green, and blue (RGB) image masking, these transformations can be expressed as bitwise operations on the color components. As complementary metal–oxide–semiconductor (CMOS) devices scale, power density, heat removal, and interconnect resistance complicate the design of compact image-processing hardware. To evaluate a locally coupled logic approach, we study reported coplanar quantum-dot cellular automata (QCA) building blocks and test the corresponding RGB masking and reconstruction algorithm in software. The circuit evaluation covers a generator candidate based on cross-coupled XNOR feedback and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-690f59b6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-690f59b6 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-c055d7fa</span></div>
+          <h3>Back-to-Back Dual-Schottky Junction Enhanced CNTA@PPV/MXene Core–Shell Arrays for Selective Detection of Illicit Drug Adulterant Vapors</h3>
+          <div class="date">2026-12-25 · OpenAlex · Nanomaterials</div>
+          <p>Non-contact vapor detection of illicit drugs remains a persistent challenge in public security due to the low vapor pressure of most controlled substances and the scarcity of sensors combining high sensitivity with molecular specificity. A gas sensor based on vertically aligned carbon nanotube array@poly(p-phenylene vinylene)/Ti3C2Tx MXene (CNTA@PPV/MXene) core–shell architectures with back-to-back dual-Schottky junctions is reported. An ultra-low-temperature cryogenic casting strategy preserved the three-dimensional array morphology while forming two discrete Schottky interfaces at the CNTA/PPV and PPV/MXene boundaries. Unlike asymmetric single-Schottky devices, this series-connected…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-c055d7fa --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-c055d7fa --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-df3cc1c9</span></div>
+          <h3>APK Build Process: A Mathematical Framework for Android Application Packaging, Cryptographic Integrity, and Post-Quantum Verification</h3>
+          <div class="date">2026-12-25 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Technical thought experiment and mathematical framework (Revision 3.0) formalizing the Android APK build process as a composite function of compilation, resource packaging, assembly, signing, and verification. Distinguishes what Android enforces, what cryptography independently verifies, and a speculative ESQET analogy that is explicitly separated from established engineering. Explores an optional ML-DSA (NIST FIPS 204) detached post-quantum signature layer for external verification. Conceptual framework; implementation and reproducibility remain independently testable. Prepared with AI assistance, declared openly.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-df3cc1c9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-df3cc1c9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-d40e6290</span></div>
+          <h3>Remediation of Trifluoroacetic Acid (TFA) in Water: Mechanisms, Performance, and Scale-Up Challenges</h3>
+          <div class="date">2026-12-25 · OpenAlex · Environmental Contamination: Causes and Solutions</div>
+          <p>Trifluoroacetic acid (TFA) is an ultrashort-chain perfluoroalkyl acid with high persistence and aqueous mobility. Its limited removal by conventional treatment motivates the development of alternative remediation strategies. Earlier reviews have examined TFA occurrence, toxicity and treatment limitations. This critical narrative review examines what the reported measurements establish about TFA destruction and readiness for scale-up. Direct TFA-feed experiments were evaluated separately from precursor studies and broader demonstrations involving per- and polyfluoroalkyl substances (PFAS). In selected experiments, the fraction of TFA lost exceeded the fraction of initial fluorine released…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-d40e6290 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-d40e6290 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-0fb9350b</span></div>
+          <h3>Technosymbiotic Pedagogical Systems in the Context of the Topological Theory of Consciousness: GenAI as a Cognitive Partner Rather Than a Tool</h3>
+          <div class="date">2026-12-25 · OpenAlex · Education &amp; Pedagogy Journal</div>
+          <p>Generative AI (GenAI) is no longer merely a tool that supports learners. It is increasingly becoming an active participant in the learning process, fundamentally reshaping how knowledge is constructed in ways that traditional pedagogical models cannot fully explain. This article examines learning in the context of the topological theory of consciousness. According to this theory, thinking involves a series of discrete choices between semantic nodes. At the same time, understanding emerges as a sudden shift that occurs only when a cognitive system maintains a certain balance between order and chaos. This perspective offers a new way to explain the nature of attention, errors, motivation,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-0fb9350b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-0fb9350b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-09b04d05</span></div>
+          <h3>\(\mathbf{BQP}\not{\subset }\mathbf{NP}\longrightarrow \mathbf{BQP}\subseteq \mathbf{NP}\): Fourier Correlation (Forrelation) Paradox and Incompressibility of Multiparticle Interference into Classical Witnesses via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.</h3>
+          <div class="date">2026-12-25 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>عنوان کامل مقاله و فرضیه: گزاره ۴ از ۲۷: $\mathbf{BQP}\not\subset \mathbf{NP}\longrightarrow \mathbf{BQP}\subseteq \mathbf{NP}$: پارادوکس همبستگی فوریه (Forrelation)، عدم فشرده‌سازی تداخل چندذره‌ای به گواه کلاسیک (BQPnotSubNP-Forrelation4-Hamzah 1155D Equation)؛ تدوین قطعی بازنویسی گزاره چهارم از ۲۷ گزاره روی شبکه گسسته HamzahXcell و منیفولد ۱۱۵۵ بعدی با تزریق مانع کف خلأ ($\epsilon_{\text{floor}} = 1.155 \times 10^{-20}$)، تحلیل داده‌های مرجع $n=20 \implies N = 1{,}048{,}576$ و ارتقای لگاریتمی از $\mathcal{H}_{4,4} = 8.1096339665$ به $\mathcal{H}_{4,5} = 11.0593256787$ ($\Delta\mathcal{H}_4 = +2.9496917611$)، سوپر-لاگرانژی ۱۱۵۵D حمزه، دترمینان ژاکوبین ۱۱۵۵ بعدی و ژاکوبین بلوکی ۴×۴، ۱۰…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-09b04d05 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-09b04d05 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
