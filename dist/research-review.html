@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-27</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-93c6a3ec</span></div>
+          <h3>Machine Learning Hamiltonians for Topological Surface State Prediction and Visualization</h3>
+          <div class="date">2026-12-27 · OpenAlex · International Journal of Advanced AI Applications</div>
+          <p>Machine learning models of electronic Hamiltonians provide a route to accelerating the analysis of topological materials while retaining access to wavefunctions and boundary spectra. Their usefulness for surface states, however, depends on more than agreement with bulk band energies. This review examines the connection between Hamiltonian learning, topological verification, and surface spectral visualization, with emphasis on topological semimetals. We distinguish topology classification, interatomic potential learning, and electronic Hamiltonian prediction, and discuss the roles of DeepH, DeepH-E3, HamGNN, and recent extensions including universal spin–orbit-coupled models and many-body…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-93c6a3ec --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-93c6a3ec --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-580626bb</span></div>
+          <h3>The N16 Plane in Two Dimensions: A Fibonacci Plane Inside a Non-Fibonacci Host, Fourteen Checks on a Staircase of Laws, and the Family&#x27;s Cheapest Photon at 0.390181 of a Planck Energy</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: Abstract. The N16 plane — the sixteen-ray plane of the Vieta Family at the non-Fibonacci count 16, the square of the four-ray count (16 = 4 squared = 2 to the fourth) and the top of the doubling chain 2 | 4 | 8 | 16 — is worked in two dimensions through the family&#x27;s full foundation battery. The source study (N16_PLANE_STUDY.md) files 44 numbered results (NF2-16-1–NF2-16-44), 7 definitions (DN16-1–DN16-7), 10 open questions (NFQ2-16-1–NFQ2-16-10), 5 backfit candidates (NFBF2-16-1–NFBF2-16-5), none applied, and candidate first claims recounted honestly in Section 14: this pack&#x27;s direct recount finds 16 results carrying the star flag in their headings, of which 13…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-580626bb --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-580626bb --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-415c9f69</span></div>
+          <h3>The N12 Plane in Two Dimensions: The Containment Lattice of Depth Three, a Refused Taint Lattice with Two Hosted Sub-Lattices, and a Photon at 0.5176380902 of a Planck Energy</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: The N12 plane (PROVISIONAL designation) — the twelve-ray non-Fibonacci plane of the Vieta Family, the Phase 6 count of the Non-Fibonacci Programme — is built in two dimensions and run through the full 2D analysis battery. The source study (N12_PLANE_STUDY.md) files 41 results (NF2-12-1–NF2-12-41), 12 open questions (NFQ2-12-1–NFQ2-12-12), 14 candidate first claims (★), 6 backfit candidates (none applied) and 6 definitions (D12-1–D12-6); three of the 41 results are break-or-negative results printed as results (NF2-12-8, NF2-12-20, NF2-12-36). Headline results: (1) the containment champion — 12 = 2²·3 has proper divisors 2, 3, 4, 6, every one a family system, and N12…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-415c9f69 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-415c9f69 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-e8824c36</span></div>
+          <h3>The N15 Plane in Two Dimensions: Two Parents on One Grid — the Triad and F5 Contained Jointly, a Native Pair of Laws, and a Photon at 0.415823 of a Planck Energy</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: The N15 plane — the fifteen-ray plane of the Non-Fibonacci Programme &quot;The Non-Fibonacci Planes Up To 20&quot; — is the programme&#x27;s first TWO-PARENT plane: 15 = 3 × 5, and the Triad (3 | 15) and F5 (5 | 15) are contained in it at once, crossing on a single grid. The source study (N15_PLANE_STUDY.md) files 42 results (NF2-15-1–NF2-15-42), 6 definitions (D15-1–D15-6), 13 open questions (NFQ2-15-1–NFQ2-15-13) and 5 backfit candidates (NFBF2-15-1–NFBF2-15-5), NONE applied. Headline results: (1) the two parents coexist without fusing — the thirteen reading laws decompose by proof as 13 = 3 shared + 2 Triad-only + 6 F5-only + 2 N15-native, the native pair (the m = 4 harmonic)…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-e8824c36 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-e8824c36 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-3dad6bb0</span></div>
+          <h3>Only with the Fully Functioning Medium Does the Universe Make Sense</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>What if space does not merely provide a place for physics to happen, but physically participatesin what happens? Space-Phase (SP3) Theory proposes that nature&#x27;s recurring forms oforganization and their variety reflect the capacities and conditioning of one Space-Phase Medium(SPM). The medium is proposed to govern accessible energy transfer, respond to electric andmagnetic influences, organize energy-bearing matter, and retain or relax conditioning over time. Electromagnetism can feed gravity through this medium: transferred energy can change theenergy-bearing participant on which the steady gravitational mechanism acts. Despite itsremarkable predictive successes, established physics is…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-3dad6bb0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-3dad6bb0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-38597606</span></div>
+          <h3>The N11 Plane in Three Dimensions: The Carried Prime, a Quintic Field Through Cubic Atoms at Degree 33, and a Taint Shell of 11.67 Per Cent</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: The N11 plane — the eleven-ray prime non-Fibonacci plane of the Vieta Family, whose coupling field is quintic — is lifted into the three-dimensional fabric. The source study (N11_3D_STUDY.md) files 40 numbered results (NF3-11-1–NF3-11-40) plus one inserted result (NF3-11-27A), 12 open questions (NFQ3-11-1–NFQ3-11-12), 5 backfit candidates (NFBF3-11-1–NFBF3-11-5), NONE applied, and a collected list of 10 candidate first claims (FC-NF3-11-1–FC-NF3-11-10). COUNT NOTE, printed honestly and not silently resolved: a recount of the study&#x27;s result headings finds a ★ in only 8 headings (NF3-11-5, NF3-11-6, NF3-11-23, NF3-11-24, NF3-11-25, NF3-11-26, NF3-11-28, NF3-11-33);…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-38597606 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-38597606 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-5860fcd8</span></div>
+          <h3>The N14 Plane in Two Dimensions: Two N7 Planes Fused in One, the Contained Prime&#x27;s Diagonal as a Radius, and a Photon at 0.445042 of a Planck Energy</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: The N14 plane — the fourteen-ray plane of the Vieta Family at the non-Fibonacci count 14, the first double-of-a-prime count in the programme — is worked in two dimensions through the family&#x27;s full foundation battery. The source study (N14_PLANE_STUDY.md) files 42 numbered results (NF2-14-1–NF2-14-42), 5 definitions (D14-1–D14-5), 13 open questions (NFQ2-14-1–NFQ2-14-13), 13 candidate first claims (FC-NF2-14-1–FC-NF2-14-13; the count note in Section 14 prints the recount: the ★-flagged result headings, the study&#x27;s collected FC list and its front summary all give 13, in agreement) and 5 backfit candidates (NFBF2-14-1–NFBF2-14-5), none applied; its companion…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-5860fcd8 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-5860fcd8 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-8b87574d</span></div>
+          <h3>Agency cannot be a purely quantum phenomenon</h3>
+          <div class="date">2026-12-26 · OpenAlex · Studies in History and Philosophy of Science Part A</div>
+          <p>What are the physical requirements for agency? We investigate whether a purely quantum system (one evolving unitarily in a coherent regime without decoherence or collapse) can satisfy three minimal conditions for agency: an agent must be able to create a world-model, use it to evaluate the likely consequences of alternative actions, and reliably select and perform the preferred action. We show that the first two conditions conflict with the no-cloning theorem, which forbids copying unknown quantum states: world-model construction requires copying information from the environment, and deliberation requires copying the world-model to assess multiple actions. Approximate cloning strategies do…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-8b87574d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-8b87574d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-9637eb70</span></div>
+          <h3>Spontaneous emission as a bridge from lindbladian to nonreciprocal reservoirs</h3>
+          <div class="date">2026-12-26 · OpenAlex · Physical Review Research</div>
+          <p>We study an out-of-equilibrium quantum system in which a state connecting two reservoirs is also coupled by stimulated and spontaneous emission of photons to an antitrapped state, thus implementing particle loss. After revisiting the spontaneous emission process, we show that the proper effective description of such a system requires one to go beyond the usual Lindbladian formalism and includes a nonreciprocal (“non-Hermitian”) coupling to the reservoir modeling the untrapped state. The presence of both, the reservoirs and the nonreciprocal coupling, have observable consequences that we compute, for example, by looking at the quantum Zeno effect in the loss current. We discuss the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-9637eb70 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-9637eb70 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-1c3685f7</span></div>
+          <h3>Spin-orbit-enabled near-arbitrary two-qubit gates on moving spin</h3>
+          <div class="date">2026-12-26 · OpenAlex · Physical Review Research</div>
+          <p>Shuttling spin qubits in the presence of spin-orbit interaction (SOI) is often treated as a coherence challenge. Here we show theoretically that the same ingredients can be used as a control resource for two-qubit (2Q) gates performed during conveyor-mode transport. Using a two-electron model and an effective four-state Hamiltonian, we analyze gates generated by approach–wait–separate trajectories controlled by the shuttling speed and waiting time. For each trajectory, we classify the generated operation in the Weyl chamber through Makhlin invariants and evaluate a nonlocal-equivalence fidelity to target gates. For moderate SOI we obtain access to a broad set of gate families, including…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-1c3685f7 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-1c3685f7 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-51925903</span></div>
+          <h3>Controlling the lifetime of chaos and recovering coherence with dissipation</h3>
+          <div class="date">2026-12-26 · OpenAlex · Physical Review Research</div>
+          <p>Dissipation, traditionally associated with decoherence and loss of quantum information, is increasingly being harnessed as a resource. Here, we demonstrate how dissipation can be used to control the lifetime of chaotic dynamics and the long-time fate of quantum coherence. Guided by the classical limit, we uncover a general mechanism underlying this control. In classical systems, dissipation can suppress long-time chaos through the emergence of stable attractors, converting persistent chaos into transient chaos. Here, we exploit the quantum counterpart of this mechanism. We show that, following the rapid initial scrambling of quantum information, dissipation can suppress long-time…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-51925903 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-51925903 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-fc226adb</span></div>
+          <h3>A superconducting quantum controller at millikelvin temperatures achieving 99.9% average single-qubit Clifford fidelity</h3>
+          <div class="date">2026-12-26 · OpenAlex · National Science Review</div>
+          <p>The development of large-scale superconducting quantum computing requires efficient in-situ control methods that allow high-fidelity operations at millikelvin temperatures. Superconducting circuits based on Josephson junctions offer a promising solution due to their high speed, low power dissipation, and cryogenic nature. Here, we report a superconducting quantum controller that enables direct chip-to-chip interconnection with qubits at cryogenic temperatures and high-fidelity, all-digital manipulation. Benefiting from the effective suppression of phonon-mediated and photon-assisted quasiparticle poisoning as well as leakage to higher qubit levels, the controller achieves an average…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-fc226adb --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-fc226adb --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-748dbf8e</span></div>
+          <h3>Time crystals in coupled exciton-polariton condensates</h3>
+          <div class="date">2026-12-26 · OpenAlex · Physical Review Research</div>
+          <p>In this paper, we show that a time crystal can be realized in a pair of identical coupled exciton-polariton condensates under time-independent incoherent gain, together with linear and nonlinear dissipation channels inherent to semiconductor microcavities. We present a full quantum description of these processes that recovers the established effective theory at the mean-field level. We analytically determine the mean-field phase diagram for the time-crystalline phase and find that its emergence requires the ratio of Kerr nonlinearity to nonlinear dissipation to exceed 5 / 4 . Within this regime, the periodic oscillation of the particle numbers forms an attractor that is insensitive to the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-748dbf8e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-748dbf8e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-5d992fba</span></div>
+          <h3>Spectral characterization of short-wave infrared tissue chromophores and tissue-mimicking phantom optical properties</h3>
+          <div class="date">2026-12-26 · OpenAlex · Journal of Biomedical Optics</div>
+          <p>SignificanceShort-wave infrared (SWIR) sensors promise to expand the capabilities of optical sensing technologies, but the lack of robust data characterizing tissue-constituent optical properties in the SWIR makes instrument design challenging. Aim We characterize and evaluate the optical properties of the dominant chromophores in tissue and tissue-mimicking phantoms, from visible to SWIR wavelengths. ApproachUsing single-integrating sphere systems, we measured the optical properties of single-component chromophores (H2O, hemoglobin, corn oil, synthetic melanin) and multicomponent tissues (whole blood, lard), to decouple contributions from optical scattering, H2O absorption, and other…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-5d992fba --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-5d992fba --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-c1b8999b</span></div>
+          <h3>Beating the bad-cavity limit via auxiliary-emitter linewidth squeezing</h3>
+          <div class="date">2026-12-26 · OpenAlex · Physical Review Research</div>
+          <p>Strong coupling in cavity QED is conventionally achieved at the expense of either high cavity quality factors or ultrasmall mode volumes, a trade-off that fundamentally constrains practical implementations. Here, we circumvent this limitation by introducing two nonidentical auxiliary emitters with opposite detunings into a bad cavity. This hybrid system supports a subradiant mode that significantly squeezes the effective cavity linewidth, creating an ultra-narrow transmission window at the cavity frequency. As a result, a target emitter placed in this engineered environment exhibits prolonged vacuum Rabi oscillations and resolved spontaneous-emission splitting, which are clear signatures…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing, quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-c1b8999b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-c1b8999b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-4b9b071c</span></div>
+          <h3>Efficient Spin–Orbit Coupling in Algebraic Diagrammatic Construction Theory: A State-Interaction Approach</h3>
+          <div class="date">2026-12-26 · OpenAlex · Journal of Chemical Theory and Computation</div>
+          <p>Spin–orbit coupling and electron correlation play important roles in a broad range of chemical and physical phenomena. In this work, we systematically assess the performance of single-reference algebraic diagrammatic construction combined with state interaction (SI-ADC) for describing electronic structure in the presence of spin–orbit coupling. We find that second-order SI-ADC methods (SI-ADC(2)) achieve zero-field-splitting accuracies comparable to those of higher-level and more computationally demanding approaches, including variational four-component ADC and two-component ADC methods based on spin–orbit effective Hamiltonians. We further demonstrate the broad applicability of SI-ADC by…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-4b9b071c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-4b9b071c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-6d10a3c9</span></div>
+          <h3>Observation of correlations beyond the single-particle picture in fermionic counting statistics</h3>
+          <div class="date">2026-12-26 · OpenAlex · Physical Review Research</div>
+          <p>The analysis of charge fluctuations in a mesoscopic device can shed light on the fundamental question of whether or not a single-particle picture of electron transport is appropriate, even in the presence of Coulomb interaction. It has been shown on general grounds that mapping the interacting system onto a fermionic single-particle description is subject to strict constraints on the charge-transfer statistics. These constraints can be formulated in terms of a sign rule for the factorial cumulants of the full counting statistics. We report here on the experimental observation of a sign-rule violation in a most elementary model system, i.e. a single-level quantum dot, and provide…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-6d10a3c9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-6d10a3c9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-81522de4</span></div>
+          <h3>Chiral Organic Semiconductor Single Crystals as a Platform for Chirality-Induced Spin Selectivity Studies</h3>
+          <div class="date">2026-12-26 · OpenAlex · Journal of the American Chemical Society</div>
+          <p>The chirality-induced spin selectivity (CISS) effect has attracted increasing attention for its unique ability to generate spin-polarized currents without magnetic components, with promising applications in spintronics, optoelectronics, and electrocatalysis. Although a wide range of chiral materials have been demonstrated to exhibit the CISS effect, most reported systems are based on amorphous films, self-assembled monolayers, or supramolecular assemblies, where structural disorder and aggregative traps compromise reliable evaluation of the CISS effect and obscure the structure–property relationship. Here, we overcome these limitations by constructing high-quality single crystals of a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-81522de4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-81522de4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-b22c230a</span></div>
+          <h3>Urgent Challenges for Improving Competition Policy</h3>
+          <div class="date">2026-12-26 · OpenAlex · London Journal of Research in Management &amp; Business</div>
+          <p>The author proposes the participation of specialists from antitrust authorities of each country in cooperation with international structures to develop an adequate joint policy against unfair collusions. This work presents a paradigm-shifting “atomic” model of perfect competition, positing that market efficiency is governed not by the sheer quantity agents, but by the structural, bipolar balance within the market core. For practical recommendations for maximally fast economic improvement, driving a theoretical parallel with physics electrodynamics, we adapt Ohm’s Law to formalize the natural strength of competition. We demonstrate that artificial market oversaturation with countless…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-b22c230a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-b22c230a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-8aad7eb1</span></div>
+          <h3>On-Surface Synthesis and Electronic Structures of π-Extended Porphyrins with Atomically Precise Graphitic-N Incorporation in the Second Coordination Sphere</h3>
+          <div class="date">2026-12-26 · OpenAlex · CCS Chemistry</div>
+          <p>The peripheral microenvironment surrounding the metal center and macrocyclic core of porphyrins, namely, the second coordination sphere (SCS), has emerged as an effective handle for regulating porphyrin reactivity. Herein, using on-surface synthesis strategy, we successfully constructed a series of tetrapyridine-fused porphyrins with variable numbers and arrangements of graphitic-N atoms within the SCS. By combining highresolution scanning tunneling microscopy/spectroscopy and non-contact atomic force microscopy with density functional theory simulations, the chemical structures and electronic properties of the graphitic-Nincorporated π-extended porphyrins were revealed at the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-8aad7eb1 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-8aad7eb1 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
