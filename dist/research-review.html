@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-28</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-21750671</span></div>
+          <h3>Aggregation-Induced Circularly Polarized Phosphorescence from Cyclometalated Platinum(II) Complexes with Four-Membered Pt−S−P−S Chelating Rings</h3>
+          <div class="date">2026-12-28 · OpenAlex · Inorganic Chemistry</div>
+          <p>Chiral Pt(II) complexes have emerged as promising candidates for circularly polarized luminescence (CPL) applications. However, developing chiral Pt(II) emitters that simultaneously exhibit aggregation-induced phosphorescence and CPL activity remains challenging. Herein, we report a pair of enantiomeric Pt(II) complexes (R-Pt and S-Pt) constructed from a cyclometalating 2-phenylpyridine ligand and chiral ancillary (R)/(S)-4-mercaptodinaphtho[2,1-d:1&#x27;,2&#x27;-f][1,3,2]dioxaphosphepine 4-sulfide ligand. These complexes feature a unique four-membered Pt-S-P-S chelating ring, which may contribute to the enhanced molecular rigidity. Both complexes are almost non-emissive in dilute solution but…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-21750671 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-21750671 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-2aa8ba03</span></div>
+          <h3>Integer Principal Quantum Numbers, Core-Penetration Effective Charge, and Rydberg Quantum Defects in the Concentric Multi-Ring Architecture</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>In standard quantum-defect theory of alkali atoms, the principal quantum number n ∈ ℤ⁺ serves as an integer spectroscopic label while energy shifts below the hydrogenic limit are parameterized via an effective quantum number n* = n − δ_ℓ in E_{nℓ} = −R_M / (n − δ_ℓ)². Within the Concentric Multi-Ring Architecture (CMRA), where closed tracks carry integer winding numbers (2πR = nλ), we establish an exact algebraic reparameterization that expresses the quantum-defect energy shift through an energy-equivalent effective nuclear charge Z_eff(n, ℓ) = n / (n − δ_ℓ) = 1 + ΔZ_eff(n, ℓ) in E_{nℓ} = −R_M Z_eff(n, ℓ)² / n², where the excess effective charge ΔZ_eff(n, ℓ) = δ_ℓ / (n − δ_ℓ) decays as δ_ℓ…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-2aa8ba03 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-2aa8ba03 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-78ac63c2</span></div>
+          <h3>ADVANCED DATA MINING AND MACHINE LEARNING FOR SOCIAL MEDIA DEFENCE: PREVENTING CYBER THREATS AND FRAUD</h3>
+          <div class="date">2026-12-28 · OpenAlex · Noventia Journal</div>
+          <p>Cybercrime has become a significant global challenge, necessitating advanced technological interventions. This paper explores the application of algorithmic methodologies in addressing cybercrime threats. Machine learning and artificial intelligence techniques enhance cyber security by detecting anomalies, predicting potential attacks, and automating threat response. Cryptographic techniques such as AES and RSA provide robust data security, ensuring confidentiality and integrity. AI-driven intrusion detection systems (IDS) further bolster cyber defences by identifying complex attack patterns in real time. This paper presents a comparative analysis of these methodologies, evaluating their…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum communication</p>
+          <pre class="code-block">python3 review.py approve openalex-78ac63c2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-78ac63c2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-9c8ba5f2</span></div>
+          <h3>Temporal Quantum Intelligence for Detecting Coordinated Insider Threats through Behavioural Dependency Analysis</h3>
+          <div class="date">2026-12-28 · OpenAlex · Shifra</div>
+          <p>Insiders who collude can keep each account’s activity close to normal while the group still completes a harmful objective, and detectors that score accounts one at a time are weakest against exactly this pattern. This paper proposes Temporal Quantum Intelligence (TQI), an unsupervised method that looks for the dependence between accounts instead of the deviation of a single account. Each account-day of six audit-log activity counts is encoded as the state of a six-qubit circuit. The fidelity kernel of an account’s state sequence is compared with the kernels of other accounts at lags of one to five days through a Hilbert–Schmidt correlation, standardised against circular-shift nulls. The…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-9c8ba5f2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-9c8ba5f2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-39e56f35</span></div>
+          <h3>Hamzah Informational Formal Logic Theory, Set Theory, and Informational Type Theory via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements. (7).</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>مجموعه ششم حدس‌ها و پارادوکس‌های بنیادین یکپارچه سه‌گانه (حدس‌های ۵۱ تا ۶۰ از ۱۰۰ — آغاز نیمه دوم: منطق صوری اطلاعاتی، نظریه مجموعه‌های اطلاعاتی و نظریه انواع اطلاعاتی در منیفولد ۱۱۵۵ بعدی HIP-1155) با تمرکز مطلق بر سه مؤلفه مقاله، همراه با ۱۰ برهان خلف مستقل، ۱۰ اصل طرد شق ثالث و زنجیره کامل ۵ کدی (Lean 4 بدون sorry + سه موتور ۱۵۰ رقمی و حساب بازه‌ای mpmath.iv + گواهی SHA-256 در Python + شبیه‌ساز بلادرنگ C++20/23) به صورت یکپارچه و بدون هیچ‌گونه انقطاع ارائه می‌شود. بخش اول: تشریح توصیفی، فرمولی و پارادایم‌شکن حدس‌ها و پارادوکس‌های ۵۱ تا ۶۰ از ۱۰۰ حدس و پارادوکس ۵۱ از ۱۰۰: پارادوکس هم‌ارزی هموتوپیک رشته‌های تصادفی (Martin-Löf Randomness) و تصادفی‌بودن الگوریتمی در فضای ۱۱۵۵ بعدی…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-39e56f35 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-39e56f35 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-bd88f436</span></div>
+          <h3>Blind Empirical Validation of First-Order Adjacent Orbital Nodes</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>AbstractWe present a strict, assumption-free blind empirical validation of the Relativistic-Kinematic Vortex Formulation and Universal Elastic-Network Framework across multi-planet and single-planet anchor systems from the 5,000-system Exoplanet Orbital Address Catalog. Governed by the stellar kinematic vortex passport P = (1/2) × r_s × c² = μ × P_☉ = G × M = v² × r and grounded in the Universal Elastic-Network constants (structural frame stiffness κ_m = 6.733177 × 10^26 kg m^-1, half-Planck restoring tension F_net = 6.051278 × 10^43 N, emergent Milgrom acceleration threshold a_0 = 0.5 × c² / R_U = 1.0213 × 10^-10 m s^-2, and holographic quantum scaling N ≈ 2.72 × 10^61), we evaluate three…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-bd88f436 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-bd88f436 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a0b0e046</span></div>
+          <h3>Universal Elastic-Network Resolution of Famous Astrophysical Anomalies</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>AbstractThis study applies the Relativistic-Kinematic Vortex Formulation and Universal Elastic-Network Framework—originally calibrated across 5,000 planetary systems and 15,000 targeted orbital address nodes in the Exoplanet Orbital Address Catalog—to resolve eight of the most celebrated and anomalous stellar-planetary systems in modern astrophysics: KIC 8462852 (Tabby’s Star), TRAPPIST-1, HD 110067, V1400 Centauri (J1407), WASP-12, WD 1145+017, TOI-5205, and PSR B1257+12 (Lich). Governed by the stellar kinematic vortex passport P = (1/2) × r_s × c² = μ × P_☉ = G × M = v² × r and grounded in the Universal Elastic-Network constants (structural frame stiffness κ_m = 6.733177 × 10^26 kg m^-1,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-a0b0e046 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a0b0e046 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-87d8ad03</span></div>
+          <h3>Exoplanet Orbital Address Catalog Part 0</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This Master Benchmark Edition (Part 0) of the Exoplanet Orbital Address Catalog presents the complete, updated census of all 100 confirmed planetary systems containing five or more planets (8-planet, 7-planet, 6-planet, and 5-planet architectures, anchored by the Solar System as Benchmark System #001). Governed by the stellar kinematic vortex passport P = (1/2) × r_s × c² = μ × P_☉ = G × M = v² × r and grounded in the Universal Elastic-Network Formulation (κ_m = 6.733177 × 10^26 kg m^-1, F_net = 6.051278 × 10^43 N) and Universal Vortex Stability Threshold (s = 1.31–1.59), each entry maps the host star&#x27;s geometric indentation depth r_s, kinematic passport P, surface acceleration g_*, first…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-87d8ad03 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-87d8ad03 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-4b593868</span></div>
+          <h3>Exoplanet Orbital Address Catalog (3101-3500)</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>AbstractThis Part expansion of Series II of the Exoplanet Orbital Address Catalog presents standardized adjacent orbital address predictions across 400 additional confirmed single-planet systems (Single-Planet #3,101–#3,500) exhibiting radial-velocity (RV) residuals, photometric scatter, or transit-timing variation (TTV) anomalies. The systems are organized sequentially across four observational cohorts: Cohort DQ (Single-Planet #3,101–#3,125, Kepler late-release warm sub-Neptune and super-Earth anchor hosts from Kepler-1266 b through Kepler-1325 b), Cohort DR (Single-Planet #3,126–#3,150, K2 ecliptic campaign confirmed anchor hosts from K2-346 b through K2-380 b), Cohort DS (Single-Planet…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-4b593868 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-4b593868 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-c3562384</span></div>
+          <h3>Assumptions and Open Questions Sheet: Spacetime Emergence and an Integrated Cosmological Theory</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This document presents a structured overview of the fundamental assumptions, open research questions, and potential conditions that could challenge the conceptual model developed by thekai232025 (D.H. Kim), titled Spacetime Emergence and an Integrated Cosmological Theory. The purpose of this document is to organize the model&#x27;s central ideas into clearly identifiable assumptions and research questions, providing a framework for further conceptual development, theoretical investigation, and future scientific exploration. The document addresses several interconnected topics, including: The emergence of space and time from a fundamental quantum relational structure. The possible relationship…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-c3562384 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-c3562384 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-4a21b9c3</span></div>
+          <h3>The Universal Elastic Network Formulation</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>In conventional physics, the macroscopic universe (stars, black holes, and galaxies governed by General Relativity) and the microscopic realm (electrons and elementary particles governed by Quantum Mechanics) remain isolated in separate theoretical domains with incompatible mathematical rules. This paper presents a unified elastic-network formulation in which inertial mass M is an emergent mechanical illusion and the constant G is not an attractive force acting across empty space, but the inverse restoring spring elasticity of a continuous, tensioned vacuum lattice. Governed by a structural frame stiffness modulus κ_m = c² / (2 × G) ≈ 6.733177 × 10^26 kg m^-1 and a baseline vacuum tension…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-4a21b9c3 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-4a21b9c3 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-ca031129</span></div>
+          <h3>The Philosophy of the Universality of Natural Laws: A Philosophical Declaration</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This document presents The Philosophy of the Universality of Natural Laws: A Philosophical Declaration, developed by thekai232025 (D.H. Kim). The declaration explores the philosophical perspective that nature constitutes a unified reality governed by universal principles, extending beyond the boundaries of human perception, intuition, and current scientific knowledge. It proposes that understanding nature requires more than explaining observable phenomena. It also requires investigating the deeper principles, relationships, and fundamental structures that may underlie the diverse phenomena of the universe. The declaration develops this perspective through several interconnected themes: The…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-ca031129 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-ca031129 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-c6b5effb</span></div>
+          <h3>Exoplanet Orbital Address Catalog (3501_3800)</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>AbstractThis Part expansion of Series II of the Exoplanet Orbital Address Catalog presents standardized adjacent orbital address predictions across 300 additional confirmed single-planet systems (Single-Planet #3,501–#3,800) exhibiting radial-velocity (RV) residuals, photometric scatter, or transit-timing variation (TTV) anomalies. The systems are organized sequentially across four observational cohorts: Cohort EG (Single-Planet #3,501–#3,525, Kepler late-release warm sub-Neptune and super-Earth anchor hosts from Kepler-1591 b through Kepler-1655 b), Cohort EH (Single-Planet #3,526–#3,550, Kepler late-release warm sub-Neptune and terrestrial anchor hosts from Kepler-1656 b through…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-c6b5effb --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-c6b5effb --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-390dd988</span></div>
+          <h3>PROJECT SOVEREIGN GENESIS — GENERATION ZERO (GEN-0) COMMERCIAL MVP &amp; MANUFACTURING BLUEPRINT Universal Gen-Hex Orthodontic System, Generation Zero (Gen-0) Architecture</h3>
+          <div class="date">2026-12-28 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This technical omnibus presents the Generation Zero (Gen-0) Commercial Minimum Viable Product (MVP) &amp; Manufacturing Blueprint derived from the Universal Gen-Hex Orthodontic &amp; Biomimetic Dental Architecture (DOI: 10.5281/zenodo.25699816) and the foundational Universal Gen-Hex Design &amp; System Methodology (DOI: 10.5281/zenodo.24615939). Designed for immediate fabrication using existing 2026 dental-laboratory equipment, Gen-0 isolates the core geometric, aesthetic, and biomechanical innovations of the Gen-Hex framework without requiring futuristic quantum dots, noble-gas micro-chambers, or active bio-chips. Replacing bulky metal brackets (1.8–2.5 mm thick) and rigid archwires, the Gen-0…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-390dd988 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-390dd988 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-67017f39</span></div>
+          <h3>Operational agreement theorem for quantum and general probabilistic theories</h3>
+          <div class="date">2026-12-27 · OpenAlex · Physical Review Research</div>
+          <p>Agreement theorems are usually formulated in classical Bayesian settings, where agents reason about an underlying state of the world. This raises the question of whether such theorems survive in quantum and more general operational theories, where probabilities are assigned directly to measurement outcomes and no underlying ontology need be assumed. We answer this question by deriving an operational version of Aumann’s agreement theorem that relies only on a joint probability distribution over possible outcomes and Bayesian conditioning. The result applies to classical probability theory, quantum theory—including incompatible measurements—process-matrix scenarios with indefinite causal…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-67017f39 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-67017f39 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-38c799bb</span></div>
+          <h3>Security of quantum conference key agreement with two-way classical communication</h3>
+          <div class="date">2026-12-27 · OpenAlex · Physical Review Research</div>
+          <p>Quantum conference key agreement (QCKA) enables multiple users to establish a common secret key with information-theoretic security and is regarded as a key primitive for secure communication in future quantum networks. However, practical implementations of QCKA typically suffer from higher noise levels than conventional bipartite quantum key distribution (QKD), making the improvement of the tolerable error threshold an important challenge. Gottesman and Lo proposed two preprocessing procedures for QKD with two-way classical communication, known as the B-step and the P-step, which enhance the tolerable error threshold. In this paper, we analyze the asymptotic security against collective…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum communication</p>
+          <pre class="code-block">python3 review.py approve openalex-38c799bb --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-38c799bb --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-93c6a3ec</span></div>
+          <h3>Machine Learning Hamiltonians for Topological Surface State Prediction and Visualization</h3>
+          <div class="date">2026-12-27 · OpenAlex · International Journal of Advanced AI Applications</div>
+          <p>Machine learning models of electronic Hamiltonians provide a route to accelerating the analysis of topological materials while retaining access to wavefunctions and boundary spectra. Their usefulness for surface states, however, depends on more than agreement with bulk band energies. This review examines the connection between Hamiltonian learning, topological verification, and surface spectral visualization, with emphasis on topological semimetals. We distinguish topology classification, interatomic potential learning, and electronic Hamiltonian prediction, and discuss the roles of DeepH, DeepH-E3, HamGNN, and recent extensions including universal spin–orbit-coupled models and many-body…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-93c6a3ec --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-93c6a3ec --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a3b60ef7</span></div>
+          <h3>The N12 Plane in Three Dimensions: Prismatic Carriage, the Unit-Free Lift, and Settlement Through the Latitudes</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: The N12 plane — the twelve-ray non-Fibonacci plane of the Vieta Family, the most composite count in the programme (12 = 2²·3), filed in two dimensions with 41 results (NF2-12-1–NF2-12-41), 14 candidate first claims, 12 open questions and 6 backfit candidates — is lifted into the three-dimensional fabric and run through the full 3D analysis battery. The source study (N12_3D_STUDY.md) files 40 results (NF3-12-1–NF3-12-40), 12 open questions (NFQ3-12-1–NFQ3-12-12) and 6 backfit candidates, NONE applied; its collected list files 11 candidate first claims (FC-NF3-12-1–FC-NF3-12-11) and its front summary also states 11, while a recount of the ★ flags in the result…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-a3b60ef7 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a3b60ef7 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-580626bb</span></div>
+          <h3>The N16 Plane in Two Dimensions: A Fibonacci Plane Inside a Non-Fibonacci Host, Fourteen Checks on a Staircase of Laws, and the Family&#x27;s Cheapest Photon at 0.390181 of a Planck Energy</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: Abstract. The N16 plane — the sixteen-ray plane of the Vieta Family at the non-Fibonacci count 16, the square of the four-ray count (16 = 4 squared = 2 to the fourth) and the top of the doubling chain 2 | 4 | 8 | 16 — is worked in two dimensions through the family&#x27;s full foundation battery. The source study (N16_PLANE_STUDY.md) files 44 numbered results (NF2-16-1–NF2-16-44), 7 definitions (DN16-1–DN16-7), 10 open questions (NFQ2-16-1–NFQ2-16-10), 5 backfit candidates (NFBF2-16-1–NFBF2-16-5), none applied, and candidate first claims recounted honestly in Section 14: this pack&#x27;s direct recount finds 16 results carrying the star flag in their headings, of which 13…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-580626bb --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-580626bb --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-415c9f69</span></div>
+          <h3>The N12 Plane in Two Dimensions: The Containment Lattice of Depth Three, a Refused Taint Lattice with Two Hosted Sub-Lattices, and a Photon at 0.5176380902 of a Planck Energy</h3>
+          <div class="date">2026-12-27 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>First reported findings: The N12 plane (PROVISIONAL designation) — the twelve-ray non-Fibonacci plane of the Vieta Family, the Phase 6 count of the Non-Fibonacci Programme — is built in two dimensions and run through the full 2D analysis battery. The source study (N12_PLANE_STUDY.md) files 41 results (NF2-12-1–NF2-12-41), 12 open questions (NFQ2-12-1–NFQ2-12-12), 14 candidate first claims (★), 6 backfit candidates (none applied) and 6 definitions (D12-1–D12-6); three of the 41 results are break-or-negative results printed as results (NF2-12-8, NF2-12-20, NF2-12-36). Headline results: (1) the containment champion — 12 = 2²·3 has proper divisors 2, 3, 4, 6, every one a family system, and N12…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-415c9f69 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-415c9f69 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
