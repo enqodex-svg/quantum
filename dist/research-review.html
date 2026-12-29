@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-29</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-70d795a0</span></div>
+          <h3>Constraining jet parameters in M87 with multifrequency very long baseline interferometry images</h3>
+          <div class="date">2026-12-29 · OpenAlex · Astronomy and Astrophysics</div>
+          <p>The relation between the central accreting region and the innermost jet within the inner few hundred microarcseconds in M87 remains a central open question in horizon-scale astrophysics. While the Event Horizon Telescope (EHT) resolves the black hole shadow at 230,GHz, further centimeter to millimeter very long baseline interferometry (VLBI) observations with the Global Millimeter VLBI Array (GMVA), the Very Long Baseline Array (VLBA), and RadioAstron constrain the jet geometry on scales of 0.1 - 1 mas . A self-consistent framework connecting these regimes is required to constrain the physical conditions near the jet base. We investigated which accretion-jet configurations are…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-70d795a0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-70d795a0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-b332a7f0</span></div>
+          <h3>Development of Quantum Sphere: A Website-Based Interactive Simulation for Quantum Physics Learning</h3>
+          <div class="date">2026-12-29 · OpenAlex · Jurnal Pendidikan Fisika</div>
+          <p>Quantum physics involves high conceptual abstraction that frequently causes learning difficulties for undergraduate students. This study aimed to develop and evaluate the initial feasibility of Quantum Sphere, a web-based interactive simulation designed with the potential to support learning through dynamic visualization. The study utilized a Research and Development (R&amp;D) approach based on the ADDIE model, restricted to the Development stage. The platform was built using HTML, CSS, JavaScript, and hosted on GitHub Pages. Distinct from existing tools, Quantum Sphere uniquely integrates 10 installation-free browser-native simulations, theoretical content, and usage instructions within a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-b332a7f0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-b332a7f0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-02ee3d9e</span></div>
+          <h3>A variational quantum residual framework for chickenpox transmission with weakened immunity and breakthrough infection, calibrated to United States surveillance data</h3>
+          <div class="date">2026-12-29 · OpenAlex · Advances in Differential Equations and Control Processes</div>
+          <p>Chickenpox persists in the United States despite two-dose vaccination, with 4,070 cases notified in the first 40 weeks of 2026, while kindergarten exemptions from required vaccines have reached a record 4.2%. This study develops a variational quantum residual framework for an SEIWRV chickenpox model with weakened-immune individuals, vaccination and treatment, calibrated to the weekly national notifiable disease tables for 2024 to October 2026. The framework is tested in exact state-vector simulation: a three-qubit circuit with data re-uploading generates logarithmic trial functions for the infected classes, and the residual of the model equations is minimized at collocation points. A…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-02ee3d9e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-02ee3d9e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-1f4bf202</span></div>
+          <h3>Operational Convex GPT Geometry Beyond Unitary Hilbert Continua: Capacity-Bounded Quantum Channels, Hardware Polytope Anomalies, and Zero-Training Error Suppression</h3>
+          <div class="date">2026-12-29 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Reversible unitary Hilbert mechanics and continuum quantum field theory occupy an idealized, unbounded-capacity, self-dual sub-cone of a broader convex operational geometry of states and effects. This paper formulates that operational geometry in standard generalized probabilistic theory (GPT) language, records three hardware-facing anomaly classes that linear Hilbert post-processing does not absorb, and describes the black-box production interfaces that implement capacity-bounded recovery. Appendix A records a dated cryptographic priority commitment for a sealed Lean 4 archive of 980 machine-checked theorems, without disclosing proof bodies or internal mechanisms.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-1f4bf202 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-1f4bf202 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-2f708fe0</span></div>
+          <h3>A ledger view of uncomputation: peak coverage, deferred phase corrections and break-even rules for width cuts in reversible circuits</h3>
+          <div class="date">2026-12-29 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Technical note, version 1.0; not peer reviewed. We describe a bookkeeping layer for reading reversible circuits, applied to circuits from the Google Quantum AI Verifiable Quantum Circuit Compilation competition, and report what it did and did not predict between October and December 2026. The layer is not a new theory. Underneath it are measurement-based uncomputation (MBU) with deferred phase corrections, the spooky pebble game, rematerialisation, and a spacetime-volume cost that bills width at its peak, as in peak-load pricing. Its central point is that width is a maximum. A width cut is therefore a minimum-cost hitting set over the circuit&#x27;s full-width runs, not a sum of per-value idle…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-2f708fe0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-2f708fe0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-0b30a32a</span></div>
+          <h3>A Structured MinRank and Multiplicative-Complexity Benchmark from a Verified Quantum Lookup</h3>
+          <div class="date">2026-12-29 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Technical note, version 1.0, not peer reviewed. In October 2026 the inverse-square-root circuit that led the public field of the Google Quantum AI Verifiable Quantum Circuit Compilation competition (Kaggle; 63 qubits, design by mrmeows, main lookup re-synthesised by busyaprime) contained a table lookup from an 8-bit address to 35 coefficient bits, built with 172 AND gates on 40 time-shared scratch wires. Each AND costs one Toffoli in the competition&#x27;s metric. This note extracts the lookup as a fixed, verified object and turns it into a family of benchmark problems with exact parameters: per-output MinRank over GF(2) (alternating form MinRank(D, K, 2k) with D = 40 to 47 and K = 565 to 873;…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-0b30a32a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-0b30a32a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-ef8509ea</span></div>
+          <h3>DF-THC Leaves in Motion: Coverage, Same-Group Twins, Rounding and a Certified Weights-Only Floor</h3>
+          <div class="date">2026-12-29 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Technical note, version 1.0. In the chemistry task of the Google Quantum AI Verifiable Quantum Circuit Compilation competition (Kaggle), a submission factorises the two-electron integrals of FeMoCo into sums of squared matrices built from unit vectors over 76 orbitals, the leaves, which its circuits load as 7-bit Givens angle words. We decoded, with the verifier&#x27;s own function, the leaves of the public frontier table, of the 31 public tables before it and of several of our own fits, and asked why our fits, which reach low two-body error before rounding, do not become passing tables. Coverage is not the gap: measured in the original space, our cold fit at the frontier&#x27;s shape covers the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-ef8509ea --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-ef8509ea --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-94a213f8</span></div>
+          <h3>Circuit Surgery for Verifiable Quantum Circuits: Interface-Checked Module Transplant, an 888-Qubit DQI Decoder, and Lessons Learned</h3>
+          <div class="date">2026-12-29 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Technical note, version 1.0. A dated record of a method and its limits, written after the circuits it produced had been overtaken by public designs. In the Google Quantum AI Verifiable Quantum Circuit Compilation competition on Kaggle, every circuit runs in the kickmix simulator as a classical trajectory with a sign and a record of mid-circuit measurements. The note treats circuit surgery (hengck23&#x27;s name for cutting a module out of one public circuit and pasting it into another) as translation validation: a substitution is accepted only if an interface at each cut, covering live wires and their values, the accumulated phase and the classical record, matches on the host&#x27;s reachable states.…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-94a213f8 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-94a213f8 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-9fa6e8d2</span></div>
+          <h3>Arbitrated quantum digital signature based on a secret sharing protocol</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>In this work we propose a new quantum digital signature protocol based on the quantum secret sharing protocol and Grover&#x27;s search. We describe the protocol in detail and analyze its security against disavowal and forgery attacks. Our analytical and numerical calculations show that the protocol is secure against both types of attacks for sufficiently long keys.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-9fa6e8d2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-9fa6e8d2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-12622007</span></div>
+          <h3>A New Exactly Solvable Model of a Linear Harmonic Oscillator with Position-Dependent Mass and a Limiting Relation between Laguerre and Hermite Polynomials</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>We constructed a new exactly solvable model of the non-relativistic quantum linear harmonic oscillator with a position-dependent mass $M(x) = m_{0}\exp( - αx)$. For this model, we solved the Schrödinger equation in the absence and presence of a deformed external homogeneous field. It is shown that, in both cases, the wave functions of the bound states are expressed in terms of Laguerre polynomials, and the corresponding energy spectra are equidistant. It is also demonstrated that, in the limit $α\rightarrow 0$ the wave functions and energy spectra reduce to the corresponding expressions for the linear harmonic oscillator with the constant mass $m_{0}$ in the absence and presence of an…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-12622007 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-12622007 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d6b4bca4</span></div>
+          <h3>Emergence of Programmable Hydrodynamics from Qubit Decoherence</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it through unitary gates and postselection. We show how kinetic transport emerges naturally in a superconducting qubit, with the hardware itself supplying the required dissipation. Experiments on IBM Chicago, together with an analysis of the underlying Lindblad dynamics, reveal a family of discrete-velocity kinetic equations in which coherent rotations implement streaming and decoherence supplies the collisions. Remarkably, the coherence that survives each collision makes the resulting transport properties programmable. Measurements of…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-d6b4bca4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d6b4bca4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-7c127038</span></div>
+          <h3>Fast Learning Requires Good Memory, Even Quantum Memory: A Tight Time-Space Lower Bound for Parity Learning</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>We study the problem of learning an unknown string $x\in\mathbb{F}_2^n$ from a stream of classical samples, each a random linear equation $a\cdot x=b$ satisfied by $x$. We prove that a learner whose memory consists of at most $n^2/10$ qubits in total finds $x$ with exponentially small probability, even after observing $2^{cn}$ samples, for a constant $c&gt;0$. Previously, such a quadratic lower bound on the memory was known only for classical memory, by a theorem of Raz (FOCS 2016, JACM 2019), and for classical-quantum hybrid memory with at most $δn$ qubits for a small constant $δ&gt;0$, by a result of Liu, Raz and Zhan (STOC 2023). Our proof treats classical and quantum memory alike. It…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-7c127038 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-7c127038 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-62c14723</span></div>
+          <h3>Geometric Resummation, Coherent Krylov Return, and Non-Gaussian Correlations in a Gauge-Invariant Chiral-Current Ensemble</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>We introduce a gauge-invariant return diagnostic for a one-dimensional random ensemble of chiral-current flavours. Repeated flavour-space transitions form an operator-valued geometric series which, after removal of the stationary mode, gives the connected resolvent \(\mathcal R_{\rm c}=(I-P+Π)^{-1}-Π\). For the power-law profile \(w(r)=[1+(r/b)^{2α}]^{-1}\), the integrated connected return stays bounded for \(1/2&lt;α&lt;1\), grows as \(\ln M\) at \(α=1\), and grows as a power of \(M\) for \(α&gt;1\). Direct diagonalization independently shows a flow from Gaussian-unitary level statistics and extended eigenvectors toward Poisson statistics and localization. A coherent Krylov resolvent detects loop…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-62c14723 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-62c14723 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-4afa6651</span></div>
+          <h3>MonSobel: Quantum-Assisted Sobel Edge Detection on NISQ Hardware</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>We present MonSobel, a quantum-assisted approach to edge detection that implements the Sobel operator with angle-encoded quantum circuits. This operator uses a smoothed finite difference to estimate the first-order spatial gradients of the image intensity in two orthogonal directions, and MonSobel computes either gradient for all pixels in an image region in parallel within a single circuit. The pipeline encodes six shifted copies of the input image onto parallel data qubits in a single angle-encoded QCrank circuit, and then performs Sobel weighted-summation arithmetic directly on the encoded pixel values. To accommodate the limited circuit depth of current noisy intermediate-scale quantum…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-4afa6651 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-4afa6651 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-a29b121e</span></div>
+          <h3>Quantum thermometry, geometric quantum speed limits, and nonlinear qubits</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>We investigate the interplay between thermometric precision and geometric quantum speed limits (QSLs) in single-qubit and two-qubit systems governed by Gross-Pitaevskii-type nonlinear dynamics. Using QSL velocities associated with the quantum Fisher information, Wigner-Yanase skew information, and Kubo-Mori-Bogoliubov metrics, together with the trace speed approach, we characterize the geometric response of the system to nonlinear interactions. For single-qubit equilibrium states, we identify a temperature-dependent crossover beyond which increasing the nonlinearity no longer improves thermometric precision. In coupled two-qubit systems with $XY$ interaction, the nonlinear strength,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-a29b121e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-a29b121e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ff0a26df</span></div>
+          <h3>Partial Accessibility and Nonlocal Magic in Long-Range Spin Systems</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>Long-range interacting quantum systems provide a setting in which each spin can interact with many other spins across the system, leading to a nontrivial spatial distribution of quantum correlations and resources. Understanding these properties from measurements on the complete many-body state can be challenging, particularly for large systems. This motivates the question of whether partial access to a quantum state, through measurements on a small number of spins, can nevertheless provide useful information about its global properties. Here, we investigate this question in a one-dimensional long-range spin-$1/2$ XXZ model, focusing on quantum magic, or nonstabilizerness, and its relation…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-ff0a26df --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ff0a26df --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-b7e3cd0e</span></div>
+          <h3>Every pair of non-classical systems is entangleable: Barker&#x27;s conjecture in infinite dimensions</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>Understanding the physical and mathematical origins of entanglement is a fundamental problem in the foundations of quantum theory. We show that, within the framework of general probabilistic theories, any pair of non-classical systems admits entanglement, even in infinite dimensions. More precisely, for two Archimedean order unit spaces, the minimal and maximal tensor products coincide if and only if at least one of the two state spaces is a Choquet simplex. Mathematically, this statement is known as Barker&#x27;s conjecture, which had previously been settled only in finite dimensions by Aubrun, Lami, Palazuelos and Plávala. We prove it in full generality. Moreover, entanglement can always be…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-b7e3cd0e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-b7e3cd0e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-0d584c8d</span></div>
+          <h3>Complex Nature of Time-like Entanglement Entropy</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>We clarify the quantum-information-theoretic meaning of the complex-valued time-like entanglement entropy (TEE). For a subsystem $A$ at two times related by a unitary evolution, we prove that the imaginary part of TEE is bounded by the geometric mean of the initial and final entanglement negativities. This bound is saturated when the unitary is local, implying that the imaginary part of TEE measures causal influence in the presence of quantum entanglement between $A$ and its complement $B$. Local quenches in the 2d free scalar CFT reproduce this behavior via a quasiparticle picture.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-0d584c8d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-0d584c8d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-7af09c6e</span></div>
+          <h3>Classical shadows from untrusted devices</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>Classical shadows are compact records of random Pauli measurements, from which many properties of a many-qubit state can be predicted with a number of copies that grows only logarithmically with the number of properties. They have become a standard tool for reading out quantum processors, yet every shadow protocol rests on a hidden assumption, namely that the measuring device is trusted. This cannot be granted when a skeptical party has to be convinced, and what a shadow proves without it has not been determined. We show that an untrusted shadow is merely the record of a Bell experiment, so that classical devices fake the shadow test of multipartite entanglement for…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations, quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-7af09c6e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-7af09c6e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-777fee13</span></div>
+          <h3>Decoding high-rate quantum LDPC codes by Pauli-frame adjudication</h3>
+          <div class="date">2026-12-28 · arXiv · arXiv</div>
+          <p>Quantum low-density parity-check (qLDPC) codes promise scalable, low-overhead quantum memories, yet fast and accurate decoding remains a key bottleneck. In multi-round decoding, a significant source of logical errors is the difficulty of identifying the correct logical class among available candidates. Here we introduce Pauli-frame adjudication, a general spacetime scheme for boosting decoding accuracy under circuit-level noise. Rather than requiring a more accurate underlying decoder, it refines candidate error configurations in the Pauli frame, both within and across logical classes, before comparing their costs. Combined with lightweight tiered belief propagation (BP), it yields a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-777fee13 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-777fee13 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
