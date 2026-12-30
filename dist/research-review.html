@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-30</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-cf1ebcb2</span></div>
+          <h3>Beyond rational choice: AI–quantum probability for adaptive policy design in Korea’s demographic crisis</h3>
+          <div class="date">2026-12-30 · OpenAlex · Humanities and Social Sciences Communications</div>
+          <p>South Korea’s persistently low fertility raises questions about how population policy can respond to context-dependent public attitudes. This study develops an artificial intelligence–quantum probability (AI–QP) framework using 5430 public comments from government platforms, civic forums, and policy-related comment sections. KoBERT embeddings and k-means clustering identify seven thematic states, which inform simulations of responses to policy combinations. Against the specified classical benchmarks, the reported analyses yield preference-reversal reconstruction of approximately 72% and a cross-validated F1 score of 0.74. Regional simulations compare housing, healthcare, education, and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-cf1ebcb2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-cf1ebcb2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-ec44f054</span></div>
+          <h3>A mixed-culture quantitative model of the restoration priority of traditional dwellings using Grover’s search</h3>
+          <div class="date">2026-12-30 · OpenAlex · npj Heritage Science</div>
+          <p>Traditional building conservation requires balancing quantitative indicators and qualitative cultural attributes, yet existing methods struggle with ambiguous cultural values and multi-criteria evaluation. This study proposes a hybrid quantum–cultural framework using Grover’s algorithm, where quantitative and humanistic features are encoded into a Boolean Oracle and amplified by quantum search. A case study of 143 traditional dwellings in Yunnan Province demonstrates that the model identifies 18 candidate buildings with an average protection value of 66.8, reflecting both structural and cultural priorities. Comparison with TOPSIS highlights the framework’s emphasis on rule-based cultural…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-ec44f054 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-ec44f054 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-70ce104a</span></div>
+          <h3>Quantum integral Berwald and related inequalities</h3>
+          <div class="date">2026-12-30 · OpenAlex · Journal of Inequalities and Applications</div>
+          <p>We establish quantum-integral analogues of Berwald-type inequalities on finite intervals. Starting from a generalized q -Favard inequality for nonnegative, nondecreasing functions whose \(1/k\) -th power is concave, we derive a q -Berwald inequality and weighted and product-type extensions. The arguments use integral comparison principles developed in earlier work on quantum Favard inequalities. Three explicit power-function examples illustrate the estimates and their dependence on the quantum parameter \(q\in (0,1)\) . We also identify the classical limits as \(q\to 1^{-}\) . The scope of the results is determined by the stated concavity and monotonicity hypotheses; no corresponding…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-70ce104a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-70ce104a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-120cf5c7</span></div>
+          <h3>Evolutionary Arctic Fox Algorithm-Optimized Lightweight Fractal-Ghost Temporal Networks for Real-Time Network Intrusion Detection</h3>
+          <div class="date">2026-12-30 · OpenAlex · Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications</div>
+          <p>Real-time intrusion detection in modern high-volume network environments requires lightweight yet accurate low-resource computing models. Traditional deep learning intrusion detection systems have strong performance; their high computational cost restricts their practical deployment. This paper presents the Lightweight Fractal-Ghost Temporal Intrusion Detection Network (FGTIN-IDS), which was designed using the Evolutionary Arctic Fox Algorithm (EAFA). The FGTIN-IDS has a unique fractal-ghost backbone model, which allows for more efficient reuse of input features by building a fractal-like model using shallow networks and making extensive use of ghost features. Furthermore, it developed a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-120cf5c7 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-120cf5c7 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-fe559d2a</span></div>
+          <h3>Discourse frames and their temporal associations with media attention under technological uncertainty: evidence from bitcoin–quantum discourse</h3>
+          <div class="date">2026-12-30 · OpenAlex · Humanities and Social Sciences Communications</div>
+          <p>This study examines how fear, hype, and neutral frames are organized and temporally expressed in online discourse concerning an anticipated technological risk, using the Bitcoin–quantum computing debate as an empirical case. Reddit and YouTube comments posted between September 2023 and August 2025 were analyzed through a multi-stage framework combining large language model (LLM)-based relevance filtering, embedding-based topic structure analysis, repeated few-shot frame classification, human validation, and temporal modeling. The analysis identified 17 topic clusters organized into four broader narrative domains: direct financial and security threats, technical cryptographic vulnerability,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-fe559d2a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-fe559d2a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-bea53644</span></div>
+          <h3>Bound states and non-Hermitian skin effects on ordinary lattice defects</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Crystalline defects are ubiquitous in real materials. Yet their role in non-Hermitian (NH) systems remains largely unexplored. Here, combining theoretical analysis with acoustic lattice-based experiments, we showcase that ordinary lattice defects can host both topological bound states and NH skin effects. We investigate five common defect configurations, namely vacancies, Schottky pairs, substitutions, interstitials, and Frenkel pairs, and uncover a remarkable localization phenomenon: the entire spectrum can accumulate around a defect, even under periodic boundary conditions. Beyond the conventional directional (asymmetric) NH skin effect, we reveal an unconventional symmetric variant in…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve arxiv-bea53644 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-bea53644 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-c2e011b6</span></div>
+          <h3>Quantum Simulation of Heavy Element Chemistry with the X2C Hamiltonian</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Quantum algorithms for chemistry have mostly targeted the nonrelativistic Coulomb Hamiltonian, which fails for heavy elements, where strong correlation and spin-orbit coupling require a nonperturbative treatment. The exact two-component (X2C) Hamiltonian captures relativistic effects but breaks $S^2$ and $S_z$ symmetry, requires complex-valued algebra, and reduces two-electron integral symmetry from eightfold to fourfold. These changes heavily penalize classical multireference solvers but add no qubits under standard fermion-to-qubit mappings such as Jordan-Wigner. This favors quantum simulation if compact representations and efficient algorithms keep gate counts low. We generalize…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum simulation</p>
+          <pre class="code-block">python3 review.py approve arxiv-c2e011b6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-c2e011b6 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-0a6956c6</span></div>
+          <h3>New Characterization of the Minimum Distance of Matrix-Product Codes and Related Quantum Error-Correcting Codes</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Matrix-product (MP) codes have been widely used in the construction of various types of quantum error-correcting codes (QECCs). A fundamental result in the theory of MP codes, due to Ozbudak and Stichtenoth, states that for any $N\times M$ matrix $A$ over $\mathbb{F}_q$ with rank $N$, the minimum distance $d_{\mathcal{C}(A)}$ of the MP code $\mathcal{C}(A):=[\mathcal{C}_1,\ldots,\mathcal{C}_N]\cdot A$ satisfies $d_{\mathcal{C}(A)}\geq\min\{D_{i}(A)d_{i}\mid 1\leq i\leq N\}$, where $D_{i}(A)$ denotes the minimum distance of the linear code on $\mathbb{F}_{q}^{M}$ generated by the first $i$ rows of $A$, and $d_i$ denotes the minimum distance of the constituent code $\mathcal{C}_i$ for $1\leq…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-0a6956c6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-0a6956c6 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-852ec2b4</span></div>
+          <h3>Page entanglement without ergodicity: exact results for sparse and multifractal random states</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys. Rev. Lett. 124, 200602 (2020)]. For sparse random pure states, which are random on a support of $N^D$ out of $N$ configurations, and a generic bipartition, $N_A = N^{1/s}$, the state is almost maximally entangled, as Haar-random states, for $D &gt; 1/s$, i.e. as long as its support is larger than the smaller subsystem, while for $D &lt; 1/s$ its entanglement is bounded by the support. For instance, for a bipartition into two halves, $s = 2$, the Rényi entropies are $S_q \simeq \log N_A - \log C_q/(q-1)$ for $D &gt; 1/2$, where $C_q$ are the Catalan numbers, and $S_q \simeq D \log N - \log…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-852ec2b4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-852ec2b4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-9494159b</span></div>
+          <h3>Query-Optimal Simulation of Non-Unitary Dynamics with Noncommuting Transport and Dissipation via Passive Quantum Feedback</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Real-time evolution $e^{-iHT}$ and imaginary-time evolution $e^{-KT}$ each admit efficient quantum algorithms. Can a single circuit simulate $e^{-(iH+K)T}$ while retaining their individual query complexities when $H$ and $K$ do not commute? Low and Somma [arXiv:2508.19238] posed whether a linear combination of Hamiltonian simulations can achieve a square-root dependence on the dissipation scale given square-root access to $K$. Using passive quantum feedback, we attain their proposed query bound and sharpen its precision dependence, even for time-dependent generators. For Hermitian $H(t)$ with $\|H(t)\|\leα$ and $0\preceq K(t)\preceqβI$, we block encode the propagator of $-iH(t)-K(t)$ with…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-9494159b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-9494159b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-eaf9ea2b</span></div>
+          <h3>Exact multiplicativity under conjugate pairing: $\mathsf{QMA}(k)$ parallel repetition, channel norms, and entanglement</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>When unentangled parties repeat a test or a sender reuses a channel, entangling inputs across copies breaks multiplicativity of acceptance probabilities and additivity of output entropies. Pairing a channel or operator with its complex conjugate yields the strongest known violations, yet we prove that the separable support function $h_{\mathrm{sep}}$, the maximum separable expectation, is multiplicative across conjugate test pairs. For multipartite tests, this gives weak multiplicativity of $h_{\mathrm{sep}}$ with sharp exponent $1/2$, optimal threshold repetition, and direct $\mathsf{QMA}(k)$ amplification without a product test. Via integer output moments and interpolation, we settle…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-eaf9ea2b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-eaf9ea2b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-d25d953a</span></div>
+          <h3>Projective Quantum Phase Estimation and Corresponding Fault Tolerant Cost</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>In this work, we combine symmetry projection with quantum phase estimation (QPE) and its iterative version (IQPE) to estimate the ground-state energies of many-body systems. The projection algorithm was originally formulated for spin systems. Here, we extend it to fermionic systems, where both spin and charge degrees of freedom need to be considered. The extension includes modified spin filters and rotations as well as an additional particle-number projection. The resulting algorithm is formulated using both the Jordan-Wigner and Derby-Klassen encodings. For the antiferromagnetic Heisenberg model on a $2\times4$ lattice, the probability of obtaining the ground-state energy in QPE increases…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-d25d953a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-d25d953a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-dc62d023</span></div>
+          <h3>Exponential Predictive Advantage of Qubits over Bits</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>A learner that keeps $q$ qubits after training can outscore the best learner with $2^{q/2}$ classical bits by exponentially many correct answers on average, although its gain in accuracy at any specified step is exponentially small. Both learners train on the same classical data and answer yes-or-no questions without feedback. We draw the questions independently from a known distribution common to all labelling rules and training samples. Four classical bits per qubit suffice to keep the gain in accuracy below one third at any one step. Keeping the expected lead below one third of an answer over the whole test takes order $2^q$ bits in the worst case. Over finite problems and test lengths,…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-dc62d023 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-dc62d023 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-6dbc067f</span></div>
+          <h3>Universal Exact Unitary Synthesis with Programmable Multi-Qubit Gates</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>With single-qubit gates and two-qubit controlled gates, exact three-qubit synthesis without ancillas requires at least 11 entangling steps in the worst case. We show that eight entangling steps suffice when the three pairwise $ZZ$ couplings can act simultaneously with independently tunable angles. Our Coplanar-$ZZ$ Decomposition (CZZD) realizes every $U\in\mathrm{SU}(8)$ exactly without ancillas. By choosing suitable bases and coplanar rotation axes, we fold one two-qubit rotation from each outer block of the cosine--sine decomposition into the middle block. The fixed circuit uses 63 real parameters, matching the dimension of $\mathrm{SU}(8)$. Given a sufficiently accurate $O(p)$-bit…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-6dbc067f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-6dbc067f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-fdf45b61</span></div>
+          <h3>Parallel Entanglement Buffering with Staged Purification for Quantum Networks</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Entanglement buffering can reduce application waiting times, but stored pairs lose fidelity and cannot be consumed during purification. We develop the mGnB architecture, which organizes quantum memories into parallel buffers, and staged DEJMPS, which purifies background pairs and limits simultaneous purification of pairs stored for consumption. We also develop a circuit timing framework that derives entanglement demand from distributed circuit mappings, gate durations, and operation dependencies during distributed execution. Using SeQUeNCe, we evaluate twelve workload configurations derived from eight circuits. We show that, under fixed memory budgets, a single buffer can be faster without…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum communication, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-fdf45b61 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-fdf45b61 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-6a58b906</span></div>
+          <h3>Quantum Networks in Time</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Quantum theory predicts correlations that no classical model can explain, both between distant particles and between measurements on one particle at different times. For distant particles, network nonlocality has shown that such correlations become far more constraining when independent sources are connected through joint measurements. For measurements in time, no comparable network picture exists. Here we introduce networks whose links run through time. Independent particles are measured once, stored, and later measured together, so that each particle carries information from the first measurement to the second. We show that the correlations of these temporal networks are determined by…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum communication</p>
+          <pre class="code-block">python3 review.py approve arxiv-6a58b906 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-6a58b906 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-0d3985dc</span></div>
+          <h3>Quantum polarization in the full natural regime</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>The complexity class Quantum Statistical Zero-Knowledge ($\sf QSZK$) consists of promise problems that admit quantum interactive proof systems with the statistical zero-knowledge property, where closeness is measured by the trace distance. The Quantum State Distinguishability Problem (QSD), introduced by Watrous (FOCS 2002), is thus widely regarded as the canonical $\sf QSZK$-complete problem. For more than two decades, the $\sf QSZK$ containment for ${\rm QSD}[a,b]$ in the constant-parameter regime was known only for $a^2&gt;b$. Very recently, this containment was strengthened to cover the natural regime $a&gt;b$ in Hu and Liu (STACS 2027, to appear), and the same approach automatically extends…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-0d3985dc --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-0d3985dc --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-eb68a757</span></div>
+          <h3>Quantum key distribution using high-dimensional photonic entanglement in the presence of broadband noise</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>We investigate the information-theoretic limits on the efficiency of entanglement-based quantum key distribution (QKD) protocols employing high-dimensional encoding under realistic noise conditions. Operating in $d$-dimensional (qudit) Hilbert spaces, such protocols enable the extraction of multiple secret key bits from individual photon-pair detection events. This approach is particularly relevant in the photon-starved communication regime, typical to satellite communication, where the performance is limited by the received photon flux and the inherently present background radiation generates uncorrelated detection events. By optimizing the photon key efficiency (PKE), defined as the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum communication</p>
+          <pre class="code-block">python3 review.py approve arxiv-eb68a757 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-eb68a757 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-961ccec0</span></div>
+          <h3>On Parameterized Families of Critical Lattice Systems</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>The topological classification of parameterized families of Hamiltonians has so far been studied mainly in gapped quantum systems, where their nontriviality can be detected by Berry phases and their many-body generalization, higher Berry phases. In this work, we extend this perspective to critical systems and construct topologically nontrivial families of gapless Hamiltonians with a fixed infrared conformal field theory. Our construction starts from a critical lattice model with a continuous onsite symmetry $G$. Using symmetry interpolation, we construct a $ΣG$-parameterized family of critical Hamiltonians. We then introduce a spatial texture along the suspension direction, which converts…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-961ccec0 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-961ccec0 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ab54b2a6</span></div>
+          <h3>Equilibrium From the Inside Out: The Exact Hamiltonian of Mean Force and the Relativistic Structure of Quantum Thermodynamics</h3>
+          <div class="date">2026-12-29 · arXiv · arXiv</div>
+          <p>Seen from the inside, a quantum subsystem in equilibrium with strongly coupled surroundings is not in the Gibbs state of its own Hamiltonian, but in that of its Hamiltonian of mean force. This state reproduces every observable of the system, including its effective temperature, its coherence and the work it can deliver. Finding it requires the logarithm of a partial trace, and beyond weak coupling and a few solvable cases it has been accessible only to approximation or numerics. We obtain the Hamiltonian of mean force exactly for any finite-dimensional system coupled linearly to a harmonic bath. Tracing out the bath before expanding the system propagator fixes its operatorial form, and a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum thermodynamics, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-ab54b2a6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ab54b2a6 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
