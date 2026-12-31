@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2026-12-31</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-406be0fc</span></div>
+          <h3>Artificial Intelligence in Human Resource Management: Opportunities for Digital Transformation and Administrative Performance Improvement among Employees in the Palestinian Health Sector</h3>
+          <div class="date">2026-12-31 · OpenAlex · Global Journal of Research and Studies</div>
+          <p>This study examines the role of artificial intelligence (AI) in human resource management within the Palestinian healthcare sector, focusing on opportunities for digital transformation and improvements in employees&#x27; administrative performance. It addresses a gap in understanding how the strategic use of AI can support administrative efficiency, institutional communication, employee motivation, and productivity. The study adopted a convergent parallel mixed-methods design using concurrent triangulation. Quantitative data were collected through an electronic questionnaire completed by 75 participants from human resource departments and hospitals. The qualitative component comprised 43 Delphi…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-406be0fc --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-406be0fc --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-62acce44</span></div>
+          <h3>Principles of the Quantum World: The Vaiśeṣika Categories as an Ontology for Quanta, Composition, and Persistence</h3>
+          <div class="date">2026-12-31 · OpenAlex · Vedic Science</div>
+          <p>The six categories of the Vaiśeṣika Sūtra of Kaṇāda, substance, attribute, action, generality, particularity and inherence, are used as a comparative ontology for quantum theory. Twelve principles are taken from sūtras of the critical edition, each paired with established physics and with the finding that would count against the reading as distinct from the physics. They include a substrate with measurable properties; one rule of potentiality, neither attribute nor action (the Born rule, the same for every kind); a least measure that is eternal while its bearers are created and destroyed; composition by number, magnitude and arrangement, checked for hydrogen to 1 × 10 !&quot;&quot; u; persistence in…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-62acce44 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-62acce44 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-3b7455a2</span></div>
+          <h3>Perspectives on Cryptographically Relevant Quantum Computing: Integer Factoring, Discrete Logarithm Problems</h3>
+          <div class="date">2026-12-31 · OpenAlex · Galois Journal of Algebra</div>
+          <p>We present our perspectives on the current status of, integer factoring and discrete logarithm, algorithms underlying the strength of classical public-key cryptography protocols used in key-exchange, encryption and digital signatures. We present an expository overview of the algebraic, number-theoretic and algorithmic principles behind the canonical, powerful algorithms used in the factoring of large, composite RSA modulii. These cover the two main ideas of group order based methods, and quadratic congruence based methods. We provide the resource estimates for the record breaking factoring based on the general number field sieve. Next we present an overview of the algorithmic theory of…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum sensing</p>
+          <pre class="code-block">python3 review.py approve openalex-3b7455a2 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-3b7455a2 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-87207085</span></div>
+          <h3>Adaptive Cognitive Graph Fusion Framework for Proactive APT Defense in Federated Edge Networks</h3>
+          <div class="date">2026-12-31 · OpenAlex · International journal of intelligent engineering and systems</div>
+          <p>The increase in the rate of federated edge ecosystems growth has enlarged the targets of Advanced Persistent Threats (APTs), which penetrate distributed and heterogeneous infrastructures in stealthy, multi-stage attacks. In order to overcome the shortcomings of centralised and reactive intrusion-detection systems, the research presents the adaptive cognitive graph fusion (ACGF) framework, a privacy-preserving, neuro-symbolic and federated method of proactive APT defence. ACGF employs Graph Neural Networks (GCNs) and Bidirectional LSTMs together with a Threat Intelligence Knowledge Graph (TIKG) in a Graph Contrastive Transformer (GCT) that aligns spatiotemporal representations with…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-87207085 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-87207085 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-115f14ba</span></div>
+          <h3>A Review of Encryption Technologies for Electronic Medical Records</h3>
+          <div class="date">2026-12-31 · OpenAlex · CPS Digital Library - Series of Conferences</div>
+          <p>The digital storage and networked sharing of electronic medical records (EMRs) improve the efficiency of healthcare services, but they also create serious challenges for data security and privacy protection. Encryption is a fundamental means of ensuring the confidentiality of EMRs. Three principal technical routes have become major research topics in this field: attribute-based encryption (ABE), searchable encryption, and blockchain-integrated encryption. This paper systematically retrieves and analyzes 40 representative studies on EMR encryption technologies published between 2020 and 2025 and indexed in databases such as the China National Knowledge Infrastructure (CNKI) and Web of…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum communication</p>
+          <pre class="code-block">python3 review.py approve openalex-115f14ba --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-115f14ba --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-6f3c6ae4</span></div>
+          <h3>Practical Research on the Synergy of CV/DV Quantum Key Distribution and Physical-Layer Security: Device Defect Tolerance, Optical-Fiber Chaotic Keys, and QNSC Synchronized Scheduling</h3>
+          <div class="date">2026-12-31 · OpenAlex · CPS Digital Library - Series of Conferences</div>
+          <p>The rapid development of quantum computing poses a severe challenge to traditional cryptographic systems, and quantum secure communication has become a core technical direction for safeguarding the security of critical information infrastructure. Existing discrete-variable/continuous-variable quantum key distribution (DV/CV-QKD), optical-fiber chaotic key distribution, and quantum noise stream cipher (QNSC) technologies have mostly been developed independently and suffer from bottlenecks such as sensitivity to device imperfections, imbalance in synchronization security, insufficient multi-technology collaboration, and low network-scheduling flexibility. This paper proposes a full-link…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum communication, quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-6f3c6ae4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-6f3c6ae4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ed836c87</span></div>
+          <h3>Azimuthal Hanbury Brown--Twiss effect</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>We provide a comprehensive description of the founding effect of quantum optics---the Hanbury Brown--Twiss (HBT) effect of photon bunching from thermal light---in terms of a coalition of statistical confounders, as opposed to the textbook picture of bosonic correlations. Relying on the rich topology of vortices, we do so for the particular case of angular correlations of photons detected on the rim of a donut produced by admixing optical vortices of varying orbital angular momentum. This leads us to express the Azimuthal HBT (AHBT) as a product of its Harsanyi dividends, i.e., identifying synergies in correlations played as a cooperative but classical game.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-ed836c87 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ed836c87 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-23131708</span></div>
+          <h3>The Full Diagonal Clifford Hierarchy for Any Prime-Dimensional Qudit from Cyclotomic Quantum Double Codes</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>We realize the full diagonal Clifford hierarchy of a single logical qudit of arbitrary prime dimension $p$ using a family of two-dimensional quantum double codes. Our construction is based on a cyclotomic family of finite $p$-groups $G_{p,r}$, indexed by an integer $r \geq 1$, and encodes a logical qudit on a triangular patch with three gapped boundaries. The cyclotomic structure enables independent control of the $p-1$ relative phases in increments of $2π/p^r$ through local operations along a single boundary, realizing all diagonal gates through level $r(p-1)$ of the Clifford hierarchy. By coupling a symmetry-protected topological (SPT) layer on a spatial slice to the bulk gauge field and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-23131708 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-23131708 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-72cc2f81</span></div>
+          <h3>Agentic exploration of topological quantum matter</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Topological quantum matter exhibits anyons with fractional statistics, which has potential applications in topological quantum computation. The fusion and braiding of these anyons are mathematically described by tensor categories and physically verifiable in microscopic lattice models. However, constructing such categories systematically and identifying microscopic interactions that realize a target topological order remain challenging. Here, we couple large language model agents with rule-based verification and numerical investigation to guide method development and candidate construction. We demonstrate the power of this system via several breakthroughs in topological quantum matter. In…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-72cc2f81 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-72cc2f81 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ce766379</span></div>
+          <h3>Spacetime states, temporal entanglement and the Unruh effect</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>We study the Unruh effect through spacetime states, operators encoding quantum correlations across space and time. To this end, we first extend the recent framework of spacetime quantum mechanics from inertial to non-inertial observers, exploiting the fact that the spacetime quantization does not single out a preferred time direction. We then address the apparent obstruction posed by the Rindler horizon through two complementary constructions. First, we consider a spacetime state defined on a strip with compactified Euclidean time and show that its normal modes are off-shell. Using their discrete index, we recover Unruh thermality, the thermofield double state as a time-reversed spacetime…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-ce766379 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ce766379 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1c792b27</span></div>
+          <h3>Against PVM-fundamentalism: On the philosophy of generalized measurements</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>This article examines the claim that POVMs are reducible to projective measurements (PVMs). The classic textbook presentation of quantum mechanics poses two forms of state update: continuous unitary evolution and discontinuous projection conditional on a measurement outcome. The tension between these two famously generates the measurement problem. More modern texts, however, emphasize the role of generalized quantum measurements (POVMs) and quantum instruments, which provide a more flexible state update rule. Two disparate philosophical pictures emerge: whereas PVMs encourage the imagery of wave collapse, POVMs encourage a more information-theoretic point of view. Nevertheless, the Naimark…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-1c792b27 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1c792b27 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-9e121fb9</span></div>
+          <h3>When Do Topological $\mathbb Z_N$ CSS Codes Decompose into Toric Codes?</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Under what conditions can a finite-depth local unitary (FDLU) circuit convert a translation-invariant topological Calderbank-Shor-Steane (CSS) code on cyclic $\mathbb Z_N$ qudits into decoupled toric codes? We prove that whenever a stable decomposition exists, one can be chosen in which all circuit rounds and all toric factors preserve translations after a common finite coarse graining. Neither the original circuit nor the toric factors need be periodic. Such a decomposition exists if and only if every excitation layer in one Pauli sector is finite. A prescribed unit cell admits a translation-preserving decomposition precisely when its translations fix every excitation type and the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-9e121fb9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-9e121fb9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-8da14091</span></div>
+          <h3>Accelerating Neural Quantum States learning with Hamiltonian geometry</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Neural Quantum States have achieved state-of-the-art accuracy in solving quantum many-body problems. To accelerate calculations, optimization algorithms are undergoing renewed scrutiny. In this work, we design a novel geometry capturing the global shape of the energy landscape to guide the optimization process. We demonstrate the versatility of the resulting Decisional Gradient Descent on discrete spin lattices and continuous nuclear systems, finding more robust and faster convergence than Stochastic Reconfiguration, with up to an order of magnitude fewer iterations for atomic nuclei. This demonstrates its potential to accelerate Neural Quantum States in realistic physics applications.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-8da14091 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-8da14091 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-ce83a63f</span></div>
+          <h3>On the Problem of Three-Qubit Unitary Synthesis with CNOT Gates</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Exact synthesis of an arbitrary three-qubit unitary using CNOT and single-qubit gates requires 14 CNOTs in the worst case---a sharp bound recently proved for two fixed patterns---whereas constructive methods still require at least 17. Here we lower the constructive upper bound to 16 CNOTs and generalize the topological theory of universal 14-CNOT patterns. Our constructive algorithm restricts the pivot-frame spectral conditions to the algebraic curve where one unitary block is singular, reducing both equations to a root of a cubic polynomial lying on the unit circle. Exchanging orthogonal pivot frames maps the interior root count $N$ to $3-N$, guaranteeing a solution for every unitary and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve arxiv-ce83a63f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-ce83a63f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-b496f372</span></div>
+          <h3>Quantum limit on fringe narrowing in interferometry with photon-number-resolving detection</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Photon-number-resolving, parity and on-off detection can make interference fringes much narrower than the classical fringe. This is called super-resolution. We ask how narrow a fringe can be and what the narrowing is good for. The width of any detection fringe is limited by the quantum Fisher information $F_Q$ of the probe. A fringe with full contrast has a full width at half maximum of at least $π/\sqrt{F_Q}$, which is a form of the Mandelstam-Tamm bound. We show that the narrowest full-contrast fringe of a pure probe is its fidelity fringe. N00N states reach $π/\sqrt{F_Q}$. Coherent light cannot reach it. Its optimum is $3.33/\sqrt{F_Q}$, and simple on-off detection attains this optimum…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve arxiv-b496f372 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-b496f372 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-860d6f07</span></div>
+          <h3>The Steep Approach to Haar: Resource flows of typical superpositions</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>We develop a general framework that describes how quantum resources grow when random states are superposed. We apply this framework to typical superpositions of three classes of states: product, stabilizer, and fermionic Gaussian states. From a few class-specific inputs, our framework yields growth laws for the standard resource measures of entanglement, non-stabilizerness, and fermionic non-Gaussianity. Whenever a resource grows, it does so logarithmically in the number of components, over a window determined by the properties of the ensemble. These growth laws place the three classes into a single three-dimensional resource volume, which similarly includes random matrix-product states…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-860d6f07 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-860d6f07 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-33968e25</span></div>
+          <h3>Efficient design of quantum repeater protocols under realistic noise</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Quantum repeater chains form the backbone of quantum networks, motivating the study of their performance in realistic settings. Such studies typically resort to simplified error models or to computationally expensive simulations. This makes it challenging to study chains in which entanglement is generated according to recent demonstrations (e.g., using trapped ions), where noise is best described as a combination of amplitude damping and Pauli noise. Here, we show that such noise processes can still be tracked efficiently, by generalizing the Pauli-Fourier representation often used for Pauli noise to also include amplitude damping, and implementing it in an efficient algorithm. This allows…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum communication, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-33968e25 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-33968e25 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-1890d4b6</span></div>
+          <h3>Optimal quantum dissipative linear ordinary differential equation solver</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>Simulating dissipative linear ordinary differential equations is an important application of quantum computing across classical and quantum dynamical systems. Given block-encodings of a Hamiltonian and a factor of a positive-semidefinite dissipation operator, Hamiltonian evolution alone requires queries linear in time, while dissipation alone admits square-root-time fast-forwarding. A central question is whether a quantum algorithm can achieve both scalings together without assuming the Hamiltonian and the dissipation operator commute. We resolve this problem by constructing a transducer-based quantum algorithm that independently controls queries to the two block-encodings. Our algorithm…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum simulation</p>
+          <pre class="code-block">python3 review.py approve arxiv-1890d4b6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-1890d4b6 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-cb6151d4</span></div>
+          <h3>Optimal sequential unitary inversion</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>How many applications of a black-box unitary does one need to reverse it exactly? This has been a fundamental question in the theory of higher-order quantum transformations, and while the quadratic scaling with dimension was known, the exact minimum remained open beyond qubits. For qubits, four sequential forward queries were already known to be necessary and sufficient for exact deterministic inversion. We identify the representation-theoretic structure of optimal inversion protocols and prove that the minimum is $d^2+1$ queries for every dimension $d\geq3$. If the circuit must reset its memory, the optimum is $d^2+d-1$ for every $d\geq2$. For $d\geq3$ the optimal Haar-average…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, foundations</p>
+          <pre class="code-block">python3 review.py approve arxiv-cb6151d4 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-cb6151d4 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge amber">Preprint</span><span class="badge amber">Pending review</span><span class="badge blue">ID: arxiv-3b211455</span></div>
+          <h3>Lieb-Schultz-Mattis-Oshikawa-Hastings anomalies in quasicrystalline quantum magnets</h3>
+          <div class="date">2026-12-30 · arXiv · arXiv</div>
+          <p>The presence of a projective symmetry charge in a unit cell obstructs the realization of a featureless ground state in crystalline systems due to the presence of a Lieb-Schultz-Mattis-Oshikawa-Hastings anomaly. What replaces the projective charge per unit cell in a quantum magnet without translation symmetry? We develop a microscopic framework for studying such anomalies in general quasicrystalline systems. The distribution of on-site projective representations of a global symmetry $G$ defines a pattern-equivariant cohomological obstruction $[q]\in\check H^d(Ω;H^2(G,U(1)))$, where $Ω$ is the continuous hull of a quasicrystal. In one dimension, for any given quasicrystalline system, $[q]=0$…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present; preprint, not peer-reviewed<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve arxiv-3b211455 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject arxiv-3b211455 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
