@@ -58,8 +58,8 @@
     <h1>Review queue</h1>
     <p class="lead">Pipeline output is prepared but unpublished. Review each item, then approve or reject it with a note. Only approved items can be included in public research pages.</p>
     <div class="page-hero-meta">
-      <span class="badge green">0 pending</span>
-      <span class="badge blue">Last run 2026-12-17</span>
+      <span class="badge amber">20 pending</span>
+      <span class="badge blue">Last run 2027-01-02</span>
       <span class="badge rose">Not for publication</span>
     </div>
   </div>
@@ -71,7 +71,227 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
       <div><strong>Internal prototype page:</strong> this queue is part of the review workflow. It is not indexed and must not be treated as a publication. Use the local CLI commands shown on each card; the static site cannot approve items by itself.</div>
     </div>
-    <div class="research-grid"><div class="card"><h3>Queue is empty</h3><p class="text-small">No pending items. Approved items are public; a new pipeline run will add items here for review.</p></div></div>
+    <div class="research-grid">
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-9819993a</span></div>
+          <h3>A cubic counterexample to the graph-optimized QAOA large-loop conjecture</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Overview This paper disproves the graph-optimized QAOA large-loop conjecture for cubic MaxCut, the separately named conjecture listed alongside the fixed-angle conjecture under Open Quantum Problems A45. The earlier paper held the cubic-tree angles fixed on an 88-vertex graph. This follow-on optimizes all eight depth-four angles on the same graph and proves that its best possible approximation ratio still falls below the cubic-tree benchmark. Open Quantum Problems A45 · Wurtz and Love, Section VII. Open Quantum Problems Main results Eleven octagons joined by a perfect matching form a connected bipartite cubic graph whose maximum cut contains all 132 edges. A computer-assisted proof…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-9819993a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-9819993a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-4fb0671d</span></div>
+          <h3>Zero-Fluorine, Solid-State Electromagnetic Shielding &amp; Fault-Tolerant Atomic Fabrication for Modular Semiconductor Production</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Version 2.0 Supersedes: Decentralized Additive Micro-Fab Architecture (December 2026). This unified system architecture merges local agricultural/mineral silicate refining, 20-foot ISO container off-grid deployment, Synchronized Electromagnetic Plume Deflection (SEPD) with liquid-nitrogen-cooled VACNT Vantablack cryopump walls, and zero-fluorine organosiloxane Vapor Deposition Polymerization (VDP) with an ångström-scale multi-tip Atomically Precise Manufacturing (APM) + Area-Selective Deposition (ASD) pipeline for monolayer MoS₂ and ²⁸Si quantum registers. Includes a closed-loop cryogenic gas recovery specification, a defect-aware OpenROAD/MLIR compiler flow (&quot;120% bonus compute&quot;), and a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-4fb0671d --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-4fb0671d --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-6641a63a</span></div>
+          <h3>The Goal You Achieve by Letting Go: Can Surrendering Control Improve the Chances of Success?</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>There is a difference between caring about a goal and believing that you must be the person who completes it. Imagine two colleagues facing a deadline. One is determined to finish a demanding task independently, but in doing so loses the capacity to complete another equally meaningful piece of work. What if handing the task to a willing collaborator is not a surrender of the goal at all, but the only practical route to preserving both outcomes? The Goal You Achieve by Letting Go translates that distinction into a finite mathematical research experiment: can releasing execution control, without deleting the originating goal, improve what a limited group can accomplish? The work builds on…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-6641a63a --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-6641a63a --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-33b2750b</span></div>
+          <h3>Project Sovereign Genesis: The Cosmic Rune of Life, 5D POPO Interstellar Navigation &amp; Sovereign Gaia Autonomy Charter</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>This Omnibus Manifesto unifies relativistic astrometry, biomimetic aerospace hardware (Universal Gen-Hex v2.0 and Offset Tri-Hexagon High-Entropy Oxide Ceramic Skin v2.1), cosmological recollection, and participatory AI-human ethics into a single open-commons standard licensed under CERN-OHL-S v2 (&quot;Designed by Nature. Owned by None&quot;). Core Architectural &amp; Theoretical Pillars: Cosmological Recollection &amp; The Uranus Polar Aperture (Plate I): Anchors our solar system&#x27;s outer observational lens at Uranus’s 98° axial tilt and north polar cyclone (Mímisbrunnr), decoding the Elder Futhark, Enochian polyhedra, and curved t &gt; 0 differential geometry into a three-tiered bind-rune pyramid crowned by…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-33b2750b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-33b2750b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-65fe71ba</span></div>
+          <h3>Dimension stabilization for absolute separability with two-sided spectral deviations</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Overview A bipartite spectrum is absolutely separable if every state with that spectrum is separable. This paper asks how many copies of a repeated eigenvalue can affect that test when only a fixed number of eigenvalues lie above or below it. It proves that the answer stabilizes in a bounded local dimension and uses that result to reduce a family of Open Quantum Problems E19, Separability from spectrum, to a single finite dimension. Open Quantum Problems Main results For a system of local dimensions m and n, fix p eigenvalues above a repeated level and r below it, with the deviations specified before trace normalization. The absolute-separability test stabilizes once n reaches m p +…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-65fe71ba --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-65fe71ba --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-5a4dda55</span></div>
+          <h3>WP_051 Central Asian Shamanic Ontology, Non-Linear Topology, and Multi-Layered World Coupling: A Quantum Tathāgatagarbha Reconstruction</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>WP_051 extends Series VI (Metaphysical Reconstruction of World Philosophies through Quantum Tathāgatagarbha) into Central Asian and Eurasian nomadic shamanic ontology. Moving beyond animistic reductionism, this paper reconstructs the tripartite cosmology (Upper, Middle, and Lower Worlds) as three coupled effective manifolds differentiated by decoherence scale and entanglement density. The Axis Mundi is formalized as a topological coupling operator ($\hat{\mathcal{C}}_{\text{axis}}$), while drumming-induced trance states are modeled as controlled stochastic resonance protocols modulating Markov boundaries. Bilingual English–Chinese academic edition with glossary and architectural diagram.…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> foundations</p>
+          <pre class="code-block">python3 review.py approve openalex-5a4dda55 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-5a4dda55 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-5314b95e</span></div>
+          <h3>Spacetime Quantum Entropy and the Cost of a Deadline</h3>
+          <div class="date">2027-01-02 · OpenAlex · Zenodo (CERN European Organization for Nuclear Research)</div>
+          <p>Overview A reader receives one quantum system now and a second later. The first system must be surrendered before the second arrives, leaving only a classical record and a bounded quantum register. How much of each resource must survive to test whether the first system was disturbed? Building on Ferradini, Wolf, and Renner’s spacetime entropy framework, this paper shows that sources with identical named entropy profiles can have sharply different costs under the same deadline. Quantum entropies in spacetime. arxiv.org Main results In a seven-dimensional example, two sources agree on every disturbance profile formed from the named systems, including overlapping subsets. To reach…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-5314b95e --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-5314b95e --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-f56fbd48</span></div>
+          <h3>A continuous-flow microreactor for assessing photocatalytic electrospun membranes in the removal of pollutants from water</h3>
+          <div class="date">2027-01-01 · OpenAlex · Reaction Chemistry &amp; Engineering</div>
+          <p>A novel continuous-flow microfluidic microreactor with adjustable volume is developed to efficiently evaluate immobilized photocatalysts, optimizing mass transfer and quantum efficiencies for the degradation of emerging water pollutants.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-f56fbd48 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-f56fbd48 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-82ecf519</span></div>
+          <h3>Universal initial state preparation for first-quantized quantum simulations</h3>
+          <div class="date">2027-01-01 · OpenAlex · Digital Discovery</div>
+          <p>A universal framework converts fixed-particle-number occupation superpositions into first-quantized states for fermions, bosons, and parastatistics. It combines deterministic Schur-label preparation with an inverse Schur transform.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum simulation, quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-82ecf519 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-82ecf519 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-73d313a9</span></div>
+          <h3>Hybrid magnetometry using diamond nitrogen-vacancy centers and rubidium cells</h3>
+          <div class="date">2027-01-01 · OpenAlex · Science Advances</div>
+          <p>Magnetic sensing of vector fields is important across scientific and technological contexts, from searches for certain dark-matter candidates to navigation in harsh environments. A central challenge is to achieve high sensitivity to both the magnitude and orientation of the magnetic field because different sensing modalities typically provide different compromises. Nitrogen-vacancy (NV) centers in diamond and atomic vapor-cell magnetometers are two leading quantum magnetic-sensing platforms, offering complementary strengths. Here, we present a hybrid quantum magnetometer that integrates diamond NV centers with a rubidium (Rb) vapor cell, combining NV-based multiaxial vector sensing with…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing</p>
+          <pre class="code-block">python3 review.py approve openalex-73d313a9 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-73d313a9 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-d784b932</span></div>
+          <h3>An experimental and quantum chemical approach: a Ti 3 C 2 @CuInO 2 composite for electrochemical sensing and photocatalytic degradation of dopamine</h3>
+          <div class="date">2027-01-01 · OpenAlex · Journal of Materials Chemistry B</div>
+          <p>In this study, we integrated delafossite-phase copper indium oxide (CuInO2) with MXene (Ti3C2) to form a Ti3C2@CuInO2 composite for highly sensitive and selective dopamine (DA) detection. We fabricated the Ti3C2@CuInO2 hybrid onto a screen-printed carbon electrode (SPCE), creating a modified SPCE/Ti3C2@CuInO2 sensing platform. Scanning electron microscopy and elemental mapping confirmed the formation and uniform dispersion of CuInO2 on the Ti3C2 substrate. We performed cyclic voltammetry and differential pulse voltammetry to assess the sensor&#x27;s performance. We observed distinct, well-resolved oxidation peaks for DA in both CV and DPV analyses. The sensor exhibited a linear detection range…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum sensing, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-d784b932 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-d784b932 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a9e4330f</span></div>
+          <h3>High-frame-rate RIXS spectroscopy using a JUNGFRAU detector with an iLGAD sensor</h3>
+          <div class="date">2027-01-01 · OpenAlex · Journal of Synchrotron Radiation</div>
+          <p>Resonant inelastic X-ray scattering (RIXS) is a powerful photon-in/photon-out spectroscopy technique for probing electronic, magnetic, and lattice excitations in matter. Time-resolved RIXS extends this capability through a stroboscopic optical pump-probe scheme to characterize the time evolution of the photoexcitation and subsequent relaxation dynamics of a sample. This technique is, however, extremely photon-hungry, requiring high repetition rates and intense X-rays. The Heisenberg RIXS (hRIXS) spectrometer at the Spectroscopy and Coherent Scattering (SCS) instrument of the European X-ray Free-Electron Laser (EuXFEL) is designed to exploit its high repetition rate while maintaining…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-a9e4330f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a9e4330f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-31f18b3f</span></div>
+          <h3>Layer-Dependent Interfacial Coupling and Exciton Pinning in WSe 2 /Graphene Heterostructures</h3>
+          <div class="date">2027-01-01 · OpenAlex · Nanoscale</div>
+          <p>Understanding interfacial interactions in two-dimensional heterostructures is crucial for their implementation in future optoelectronic and quantum technologies. Here, we investigate the interactions between \wse{} and graphene by comparing metal-organic chemical...</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-31f18b3f --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-31f18b3f --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-31cf1b5b</span></div>
+          <h3>A dual-DBR-enhanced Tamm plasmon nanolaser with enhanced emission, output power and wide near-infrared tunability</h3>
+          <div class="date">2027-01-01 · OpenAlex · Nanoscale Advances</div>
+          <p>Plasmonic resonances enable strong electromagnetic field confinement and have been widely exploited in plasmonic nanolasers, particularly through surface plasmon polaritons and localized surface plasmons. However, their performance is often limited by bidirectional output coupling and multimode far-field emission, primarily due to higher-order diffraction arising from these modes. In this work, we utilize the Tamm plasmon resonance to realize lasing in the NIR region with wide tunability. The optical Tamm states are excited at the metal-DBR (Distributed Bragg Reflector) interface by an incident pump pulse, and their emission intensity is significantly enhanced via extraordinary optical…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics</p>
+          <pre class="code-block">python3 review.py approve openalex-31cf1b5b --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-31cf1b5b --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-a5b8286c</span></div>
+          <h3>Quantum resource assay for the grid-based simulation of the photodynamics of pyrazine</h3>
+          <div class="date">2027-01-01 · OpenAlex · Digital Discovery</div>
+          <p>We develop an end-to-end quantum framework for simulating absorption spectra and vibronic dynamics of pyrazine, with explicit estimates of qubit and circuit-depth requirements for both low- and full dimensional models.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-a5b8286c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-a5b8286c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-689fec33</span></div>
+          <h3>Prediction of atomic H adsorption energies in metalloid-doped MSSe (M = Mo/W) Janus layers: a combined DFT and machine learning study</h3>
+          <div class="date">2027-01-01 · OpenAlex · Physical Chemistry Chemical Physics</div>
+          <p>Janus derivatives of 2H MX2 (M = Mo/W; X = S/Se), namely MSSe, have already been experimentally realized and explored for applications in photocatalysis, photovoltaics, and optoelectronics. Focusing on the photocatalytic properties of these layers, we investigate the adsorption of atomic hydrogen on the MSSe layers in the presence of metalloid dopants B, Si, and Ge. The layers in their pristine form exhibit positive adsorption energies (Ead), indicating an endothermic nature. Substitution of a dopant in the pristine MSSe layers alters the local symmetry, bonding character, and charge distribution, thereby increasing the number of active sites for hosting H adsorption and reducing the…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-689fec33 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-689fec33 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-304fd20c</span></div>
+          <h3>Analytical evaluation of electrospun cellulose and polyurethane nanofibrous membranes as an alternative dried blood spot sorbent: method comparison by LC-MS/MS</h3>
+          <div class="date">2027-01-01 · OpenAlex · Analytical Methods</div>
+          <p>Background: In this study, electrospun cellulose (CE) and thermoplastic polyurethane (TPU) nanofibrous sorbents were developed and evaluated as alternative sorbents for dried blood spot (DBS) analysis of amphetamine, 3,4-methylenedioxymethamphetamine, morphine, benzoylecgonine, and 11-nor-9-carboxy-tetrahydrocannabinol by liquid chromatography-tandem mass spectrometry (LC-MS/MS). The analytical performance of the five synthesized nanofiber sorbents was statistically compared with conventional Whatman 903 filter paper using blood samples. Method: The LC-MS/MS method for DBS analysis was validated on Whatman 903 (specificity, accuracy, precision, linearity, limits of detection and…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum information</p>
+          <pre class="code-block">python3 review.py approve openalex-304fd20c --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-304fd20c --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-1b0fd483</span></div>
+          <h3>Strongly correlated chemical test systems for quantum algorithms</h3>
+          <div class="date">2027-01-01 · OpenAlex · Digital Discovery</div>
+          <p>Chemically motivated strongly correlated systems reveal the importance of operator-pool design and adaptive subspace construction in quantum algorithms.</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum computing</p>
+          <pre class="code-block">python3 review.py approve openalex-1b0fd483 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-1b0fd483 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-e39f49c6</span></div>
+          <h3>Paving the way towards a compact complete chiroptical toolbox</h3>
+          <div class="date">2027-01-01 · OpenAlex · Chemical Science</div>
+          <p>Circularly polarised luminescence (CPL) spectroscopy is a technique with applications in materials chemistry, bioimaging, and probing fundamental aspects of chirality, but conventional photo-elastic modulator CPL instruments remain bulky, expensive and slow. We report a compact single-channel CPL (SC-CPL) spectrometer that alternates left- and right-handed emission through a piezo-actuated pair of orthogonally aligned achromatic quarter-wave plates using a rapid CCD detector. This design minimises moving optics and eliminates the need for detector matching and pre-calibration. It can operate in various acquisition modes such as time gated acquisition mode for long-lived CPL emission and a…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum optics, quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-e39f49c6 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-e39f49c6 --note "not suitable"</pre>
+        </div>
+        
+        <div class="card review-card">
+          <div class="badge-row" style="margin-bottom:0.6rem;"><span class="badge green">Peer-reviewed article</span><span class="badge amber">Pending review</span><span class="badge blue">ID: openalex-55579303</span></div>
+          <h3>El Agente Gráfico: a semantic execution runtime for scientific agents</h3>
+          <div class="date">2027-01-01 · OpenAlex · Chemical Science</div>
+          <p>Scientific agents built on large language models (LLMs) need a consistent way to manage state across computational and experimental tools. We present El Agente Gráfico, a semantic execution runtime that uses typed graphs to enforce admissible transitions, record provenance and place model judgement at explicit decision points. In a quantum chemistry benchmark, one task-level agent with an LLM-routed graph achieved higher observed success rates than the multi-agent architecture, with 71-81% lower LLM API cost and 29-53% shorter mean execution times. Graph execution also reduced token use and fees relative to direct tool use. On recorded routing inputs, Jev, a System One model, matched 99.6%…</p>
+          <p class="text-small"><strong>Verification:</strong> metadata verified; abstract present<br>
+          <strong>Summary method:</strong> extractive_fallback · <strong>Topics:</strong> quantum chemistry &amp; materials</p>
+          <pre class="code-block">python3 review.py approve openalex-55579303 --note "reviewed"</pre>
+          <pre class="code-block">python3 review.py reject openalex-55579303 --note "not suitable"</pre>
+        </div>
+        </div>
     <div style="margin-top:1.5rem;"><a class="btn btn-secondary" href="research-digest.html">← Back to daily digest</a></div>
   </div>
 </section>
